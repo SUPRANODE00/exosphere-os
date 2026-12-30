@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syzygy-Aero Rev 1.0 (SYZ-AERO-01) — Exosphere OS Board</title>
+<style>
+  body { margin:0; background:#07090d; color:#e8e4d8; font-family:system-ui,sans-serif; line-height:1.55; }
+  main { max-width:760px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { color:#d4af37; font-size:1.6rem; margin-bottom:4px; }
+  h2 { color:#d4af37; font-size:1.15rem; margin-top:28px; }
+  .sku { color:#9a958a; font-family:monospace; }
+  .notice { border:1px solid #8b0015; background:rgba(139,0,21,.12); padding:12px 14px; border-radius:8px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.95rem; }
+  td, th { border-bottom:1px solid #2a2f38; padding:7px 6px; text-align:left; vertical-align:top; }
+  label { display:block; margin:12px 0 4px; font-weight:600; }
+  input, select, textarea { width:100%; box-sizing:border-box; padding:12px; border-radius:8px;
+    border:1px solid #2a2f38; background:#0e1218; color:#e8e4d8; font-size:1rem; }
+  button, a.btn { display:inline-block; margin:14px 10px 0 0; padding:13px 18px; border-radius:8px;
+    border:1px solid #d4af37; background:#141a22; color:#d4af37; font-size:1rem; cursor:pointer;
+    text-decoration:none; min-height:48px; }
+  pre { background:#0e1218; border:1px solid #2a2f38; border-radius:8px; padding:12px;
+    overflow-x:auto; font-size:.85rem; white-space:pre-wrap; }
+  .muted { color:#9a958a; font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Syzygy-Aero Rev 1.0</h1>
+  <div class="sku">SKU SYZ-AERO-01 · Exosphere OS board · Maker: D3M13N CAPSULECRAFT</div>
+
+  <p>A credit-card-size computer board (85 × 56 mm) with two processors that
+  check each other's work every 2 milliseconds, distance and Bluetooth radios
+  for mapping the space around the board, and a switch that can reflect radio
+  waves already in the room. Exosphere OS emulates the board today, so you can
+  use the full computer screen before physical hardware exists.</p>
+
+  <div class="notice"><strong>Design-stage product — not for sale yet.</strong>
+  This board is not certified and not ready to manufacture. Compliance rows
+  below are design targets, not approvals. There is no FCC ID and no CE
+  marking. Do not connect it to a person's body; it is not a medical device.</div>
+
+  <h2>Honest specifications</h2>
+  <table>
+    <tr><th>Item</th><th>Fitted part (design)</th><th>Real capability</th></tr>
+    <tr><td>Left processor</td><td>ESP32-P4</td><td>Dual-core 32-bit RISC-V, up to 400 MHz
+      (600 MHz 64-bit is a design target needing different silicon)</td></tr>
+    <tr><td>Right processor</td><td>STM32H747</td><td>ARM Cortex-M7 at 480 MHz + Cortex-M4</td></tr>
+    <tr><td>Shared memory</td><td>CY7C026AV</td><td>32 KB (256 Kbit) — not 256 KB, not 2 MB</td></tr>
+    <tr><td>Distance radio</td><td>DW3110 family</td><td>Ultra-wideband ranging class; 15 m zone is a design target</td></tr>
+    <tr><td>Bluetooth radio</td><td>nRF5340</td><td>Bluetooth LE / 802.15.4</td></tr>
+    <tr><td>Sensor reader</td><td>ADS1299</td><td>24-bit biopotential front end; safety review required</td></tr>
+  </table>
+
+  <h2>Compliance status</h2>
+  <table>
+    <tr><th>Rule set</th><th>Status</th></tr>
+    <tr><td>FCC Part 15 (2.4 GHz and ultra-wideband)</td><td>Design target — not certified</td></tr>
+    <tr><td>CE radio rules (Europe)</td><td>Design target — not certified</td></tr>
+    <tr><td>RoHS materials rules</td><td>Design target — declarations not collected</td></tr>
+    <tr><td>IEC 62368-1 safety</td><td>Design target — safety review outstanding</td></tr>
+  </table>
+
+  <h2>Request a quote / register interest</h2>
+  <p class="muted">This form runs entirely in your browser. It builds a request
+  summary you can send by email, or open as a prefilled GitHub issue (that route
+  works once the public repository exists). Nothing is sent automatically and
+  no server receives your details from this page.</p>
+
+  <form id="rfq">
+    <label for="name">Your name</label>
+    <input id="name" autocomplete="name" required>
+    <label for="org">Organization (optional)</label>
+    <input id="org" autocomplete="organization">
+    <label for="email">Your email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="qty">Quantity of interest</label>
+    <select id="qty">
+      <option>1–10 (evaluation)</option>
+      <option>11–100 (pilot)</option>
+      <option>101–1000</option>
+      <option>1000+</option>
+      <option>Just following the project</option>
+    </select>
+    <label for="use">Intended use</label>
+    <textarea id="use" rows="4" placeholder="What would you build with it?"></textarea>
+    <button type="submit">Build my request summary</button>
+  </form>
+
+  <div id="result" hidden>
+    <h2>Your request summary</h2>
+    <pre id="manifest"></pre>
+    <a class="btn" id="mailto" href="#">Send by email</a>
+    <a class="btn" id="ghissue" href="#" target="_blank" rel="noopener">Open prefilled GitHub issue</a>
+    <p class="muted">Email goes to erik@houstonsataniccouncil.com. The GitHub
+    route opens a prefilled issue in SUPRANODE00/syzygy-aero-rev1 and works
+    once that repository exists; you review and submit it yourself.</p>
+  </div>
+</main>
+<script>
+document.getElementById('rfq').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var manifest = [
+    'RFQ — Syzygy-Aero Rev 1.0 (SKU SYZ-AERO-01)',
+    'Status understood: design-stage, not certified, not for sale yet.',
+    'Name: ' + v('name'),
+    'Organization: ' + (v('org') || '(none)'),
+    'Email: ' + v('email'),
+    'Quantity: ' + v('qty'),
+    'Intended use: ' + (v('use') || '(not stated)'),
+    'Generated: ' + new Date().toISOString()
+  ].join('\n');
+  document.getElementById('manifest').textContent = manifest;
+  var subject = 'RFQ SYZ-AERO-01 — ' + v('name');
+  document.getElementById('mailto').href =
+    'mailto:erik@houstonsataniccouncil.com?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(manifest);
+  document.getElementById('ghissue').href =
+    'https://github.com/SUPRANODE00/syzygy-aero-rev1/issues/new?title=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(manifest);
+  document.getElementById('result').hidden = false;
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
