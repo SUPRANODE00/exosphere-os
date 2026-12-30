@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mira Vale — Intelligence Secretary</title>
+<meta name="description" content="Mira Vale, Chief Calendar Officer for PENTACYCLE operations.">
+<style>
+:root{--bg:#05070d;--panel:#0b101c;--panel2:#101827;--gold:#f3d27a;--gold2:#b98a2e;--cyan:#8fe3ff;--red:#b3122e;--text:#f2ead8;--muted:#a9b2c3;--line:#26334d;--good:#62e6a7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 75% -10%,#1b2b4d 0,#05070d 42%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--cyan)}button,input,select,textarea{font:inherit}button{min-height:48px;border:1px solid var(--gold2);background:#141d2e;color:var(--gold);border-radius:12px;padding:11px 16px;cursor:pointer}button:hover,button:focus-visible{background:#1d2a42;outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{width:min(1240px,100%);margin:auto;padding:18px clamp(14px,3vw,34px) 56px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:8px 0 18px}.brand{letter-spacing:.24em;font-weight:800}.brand span{color:var(--gold)}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:.9rem}.pill b{color:var(--good)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:18px}.card{background:linear-gradient(160deg,rgba(16,24,39,.96),rgba(7,11,20,.96));border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden}.stage{position:relative;min-height:620px}#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.stage-ui{position:absolute;left:18px;right:18px;bottom:18px;display:flex;flex-wrap:wrap;gap:10px;z-index:3}.stage-label{position:absolute;top:18px;left:18px;z-index:3;background:rgba(5,7,13,.72);border:1px solid rgba(243,210,122,.45);border-radius:16px;padding:12px 14px;backdrop-filter:blur(8px)}.stage-label strong{display:block;color:var(--gold);letter-spacing:.12em}.stage-label span{color:var(--muted);font-size:.92rem}
+.side{padding:24px}.eyebrow{color:var(--cyan);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:800}h1{font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4.8rem);line-height:.95;margin:10px 0;color:#fff3cf}h2{font-family:Georgia,serif;color:#fff0bd;margin:0 0 12px}h3{margin:0 0 8px;color:var(--gold)}.lead{font-size:1.08rem;line-height:1.65;color:#dbe4f3}.speech{border-left:4px solid var(--red);background:rgba(179,18,46,.12);padding:14px 16px;border-radius:0 14px 14px 0;line-height:1.55;margin:18px 0}.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meta div{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.025)}.meta b{display:block;color:var(--gold);font-size:1.25rem}.meta span{color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}.section{padding:22px}.wide{grid-column:span 2}.event{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:start;border-top:1px solid var(--line);padding:15px 0}.event:first-of-type{border-top:0}.when{color:var(--cyan);font-weight:800}.when span{display:block;color:var(--muted);font-weight:500;font-size:.86rem;margin-top:3px}.event p{margin:4px 0;color:var(--muted);line-height:1.45}.lane{border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--gold);font-size:.8rem;white-space:nowrap}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filters button{min-height:42px;padding:8px 12px}.filters button.active{background:var(--gold);color:#171106}
+.hardware{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hw{border:1px solid var(--line);border-radius:14px;padding:13px;background:#08101d}.hw b{color:var(--cyan)}.bar{height:8px;background:#1b2740;border-radius:999px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));width:70%;transition:width .6s}.hw small{color:var(--muted)}
+form{display:grid;gap:10px}label{font-weight:700;color:#e9dfc9}input,select,textarea{width:100%;border:1px solid var(--line);background:#070d18;color:var(--text);border-radius:12px;padding:13px;min-height:48px}textarea{min-height:82px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:13px 0}.check input{width:24px;height:24px;min-height:24px;accent-color:var(--gold)}.check span{color:var(--muted);line-height:1.45}.check b{color:var(--text);display:block}
+.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.arch div{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.025)}.arch p{color:var(--muted);line-height:1.55}.notice{border:1px solid rgba(243,210,122,.5);background:rgba(243,210,122,.08);border-radius:14px;padding:14px;line-height:1.55;color:#f5e8c4}.footer{color:var(--muted);text-align:center;padding:28px 10px 0;line-height:1.6}
+@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.wide{grid-column:auto}.stage{min-height:560px}.arch{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.stage{min-height:500px}.event{grid-template-columns:76px 1fr}.lane{grid-column:2}.row,.meta,.hardware{grid-template-columns:1fr}.side,.section{padding:18px}.stage-ui button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">PENTA<span>CYCLE</span> · D3M13N CAPSULECRAFT</div>
+    <div class="pill"><b>●</b> Secretary online · America/Chicago</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="card stage" aria-label="3D emulated reality office with Mira Vale">
+        <canvas id="scene"></canvas>
+        <div class="stage-label"><strong>MIRA VALE</strong><span>Chief Calendar Officer · emulated-reality office</span></div>
+        <div class="stage-ui">
+          <button id="saluteBtn" type="button">Salute</button>
+          <button id="briefBtn" type="button">Give brief</button>
+          <button id="hardwareBtn" type="button">Inspect hardware</button>
+          <button id="orbitBtn" type="button">Orbit view</button>
+        </div>
+      </div>
+
+      <aside class="card side">
+        <div class="eyebrow">Reflective-potential intelligence secretary</div>
+        <h1>Mira Vale</h1>
+        <p class="lead">Torque builds and investigates. Mira keeps time, protects focus, watches deadlines, and makes sure nothing important silently disappears.</p>
+        <div class="speech" id="speech">Good day, Erik. I have organized the calendar into command, build, filing, funding, maintenance, and personal lanes. Private details stay in IONOS; GitHub carries only the public operating rhythm.</div>
+        <div class="meta">
+          <div><b id="nextTime">—</b><span>Next public duty</span></div>
+          <div><b id="openCount">—</b><span>Upkeep items open</span></div>
+          <div><b>2</b><span>Calendar faces: IONOS + GitHub</span></div>
+          <div><b>1</b><span>Canonical calendar brain</span></div>
+        </div>
+        <p><a href="calendar.ics">Subscribe to the public calendar feed</a> · <a href="calendar.json">View public calendar data</a></p>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <article class="card section wide">
+        <div class="eyebrow">Public operating calendar</div>
+        <h2>Next duties</h2>
+        <div class="filters" id="filters"></div>
+        <div id="events"></div>
+      </article>
+
+      <article class="card section">
+        <div class="eyebrow">Emulated hardware</div>
+        <h2>Officer workstation</h2>
+        <div class="hardware" id="hardware"></div>
+        <p class="notice">The board, processors, memory, radios, and projection ring are emulated in the browser. They represent the design; they are not certified physical hardware.</p>
+      </article>
+
+      <article class="card section">
+        <div class="eyebrow">Calendar upkeep</div>
+        <h2>Mira's checklist</h2>
+        <div id="checks"></div>
+      </article>
+
+      <article class="card section">
+        <div class="eyebrow">Add a local entry</div>
+        <h2>Schedule with Mira</h2>
+        <form id="eventForm">
+          <label>Title<input id="title" required placeholder="Sponsor call"></label>
+          <div class="row">
+            <label>Date<input id="date" type="date" required></label>
+            <label>Time<input id="time" type="time" required value="10:00"></label>
+          </div>
+          <label>Lane
+            <select id="lane"><option>Command</option><option>Build</option><option>Filing</option><option>Funding</option><option>Maintenance</option><option>Personal</option></select>
+          </label>
+          <label>Next action<textarea id="action" placeholder="What must happen next?"></textarea></label>
+          <button type="submit">Add to this device</button>
+          <button type="button" id="exportBtn">Export my local entries (.ics)</button>
+        </form>
+        <p class="notice">Entries added here stay in this browser until exported. Import the exported file into IONOS for the private master calendar.</p>
+      </article>
+
+      <article class="card section">
+        <div class="eyebrow">Best suggestion</div>
+        <h2>One brain, two faces</h2>
+        <div class="arch">
+          <div><h3>IONOS — private master</h3><p>Deadlines, account maintenance, sponsor follow-up, filing blockers, and personal rhythm.</p></div>
+          <div><h3>GitHub — public mirror</h3><p>Public-safe operating cadence, build reviews, and project milestones only.</p></div>
+          <div><h3>Mira — reflective officer</h3><p>Briefs, conflict watch, deadline escalation, follow-up preparation, and public/private separation.</p></div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="footer">Mira Vale · Chief Calendar Officer<br>Prepared for Erik · D3M13N CAPSULECRAFT · PENTACYCLE</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const publicEvents=[
+ {title:"Mira Vale — Morning Brief",lane:"Command",days:[1,2,3,4,5],time:"08:00",duration:20,desc:"Review today's objective, deadlines, blockers, and first action."},
+ {title:"Weekly Objectives and Blockers",lane:"Command",days:[1],time:"09:00",duration:45,desc:"Set weekly outcomes and assign blockers."},
+ {title:"Build, GitHub, and IONOS Maintenance",lane:"Build",days:[4],time:"10:00",duration:90,desc:"Check pages, repositories, hosting, mail, backups, and emulated hardware."},
+ {title:"Weekly Review and Next-Week Plan",lane:"Command",days:[5],time:"15:00",duration:60,desc:"Review outcomes, risks, and next week's calendar."}
+];
+const checklist=[
+ ["Confirm today's main objective","Mira protects one primary outcome before adding more work."],
+ ["Check deadline horizon","Look 30 days, 7 days, and 1 day ahead."],
+ ["Review sponsor and partner replies","Prepare follow-ups; Erik approves external messages."],
+ ["Review filing blockers","Close the smallest blocker first."],
+ ["Verify one live system","GitHub Pages, IONOS mail, hosting, or backup."],
+ ["Separate public from private","Nothing private enters the GitHub mirror."]
+];
+let activeLane="All";
+const $=id=>document.getElementById(id);
+function nextOccurrences(){
+ const out=[],now=new Date();
+ for(let add=0;add<21;add++){
+  const d=new Date(now);d.setDate(now.getDate()+add);
+  publicEvents.forEach(e=>{
+   if(!e.days.includes(d.getDay()))return;
+   const [h,m]=e.time.split(":").map(Number),start=new Date(d);start.setHours(h,m,0,0);
+   if(start>now)out.push({...e,start});
+  });
+ }
+ return out.sort((a,b)=>a.start-b.start).slice(0,10);
+}
+function renderEvents(){
+ const lanes=["All",...new Set(publicEvents.map(e=>e.lane))];
+ $("filters").innerHTML=lanes.map(l=>`<button type="button" class="${l===activeLane?'active':''}" data-lane="${l}">${l}</button>`).join("");
+ document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{activeLane=b.dataset.lane;renderEvents()});
+ const list=nextOccurrences().filter(e=>activeLane==="All"||e.lane===activeLane);
+ $("events").innerHTML=list.map(e=>`<div class="event"><div class="when">${e.start.toLocaleDateString([], {weekday:"short"})}<span>${e.start.toLocaleDateString([], {month:"short",day:"numeric"})}<br>${e.start.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</span></div><div><h3>${e.title}</h3><p>${e.desc}</p></div><span class="lane">${e.lane}</span></div>`).join("");
+ const next=nextOccurrences()[0];
+ $("nextTime").textContent=next?next.start.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"—";
+}
+function renderChecks(){
+ const saved=JSON.parse(localStorage.getItem("mira-checks")||"{}");
+ $("checks").innerHTML=checklist.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${saved[i]?"checked":""}><span><b>${c[0]}</b>${c[1]}</span></label>`).join("");
+ document.querySelectorAll("#checks input").forEach(box=>box.onchange=()=>{
+  const state=JSON.parse(localStorage.getItem("mira-checks")||"{}");state[box.dataset.i]=box.checked;
+  localStorage.setItem("mira-checks",JSON.stringify(state));updateOpen();
+ });
+ updateOpen();
+}
+function updateOpen(){
+ const saved=JSON.parse(localStorage.getItem("mira-checks")||"{}");
+ $("openCount").textContent=checklist.filter((_,i)=>!saved[i]).length;
+}
+const hardwareData=[
+ ["Planner processor","Calendar reasoning",72],["Verifier processor","Conflict and privacy check",64],
+ ["Shared memory","Events, blockers, follow-ups",58],["Projection ring","Officer and calendar display",81],
+ ["Mail bridge","IONOS private master",67],["Public mirror","GitHub Pages feed",76]
+];
+function renderHardware(boost=0){
+ $("hardware").innerHTML=hardwareData.map(h=>`<div class="hw"><b>${h[0]}</b><br><small>${h[1]}</small><div class="bar"><i style="width:${Math.min(98,h[2]+boost)}%"></i></div><small>${Math.min(98,h[2]+boost)}% emulated load</small></div>`).join("");
+}
+function localEvents(){return JSON.parse(localStorage.getItem("mira-events")||"[]")}
+$("eventForm").onsubmit=e=>{
+ e.preventDefault();
+ const events=localEvents();
+ events.push({title:$("title").value,date:$("date").value,time:$("time").value,lane:$("lane").value,action:$("action").value});
+ localStorage.setItem("mira-events",JSON.stringify(events));
+ $("speech").textContent=`Scheduled locally: ${$("title").value}. Export it when you are ready to import it into your private IONOS calendar.`;
+ e.target.reset();$("time").value="10:00";
+};
+$("exportBtn").onclick=()=>{
+ const events=localEvents();
+ if(!events.length){$("speech").textContent="No local entries yet. Add one first, then I will prepare the ICS export.";return}
+ const stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+ const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mira Vale//Calendar//EN"];
+ events.forEach((e,i)=>{
+  const start=(e.date+"T"+e.time+":00").replace(/[-:]/g,"");
+  body.push("BEGIN:VEVENT",`UID:mira-local-${Date.now()}-${i}@pentacycle`,`DTSTAMP:${stamp}`,`DTSTART;TZID=America/Chicago:${start}`,`SUMMARY:${e.title}`,`DESCRIPTION:${e.action||""}`,`CATEGORIES:${e.lane}`,"END:VEVENT");
+ });
+ body.push("END:VCALENDAR");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body.join("\r\n")],{type:"text/calendar"}));a.download="mira-vale-calendar.ics";a.click();URL.revokeObjectURL(a.href);
+};
+$("briefBtn").onclick=()=>{
+ const next=nextOccurrences()[0];
+ $("speech").textContent=next?`Briefing: next public duty is ${next.title} on ${next.start.toLocaleString([], {weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})}. Private deadlines remain in IONOS, where they belong.`:"Briefing: the public calendar is clear.";
+};
+$("hardwareBtn").onclick=()=>{renderHardware(14);$("speech").textContent="Hardware inspection complete. Planner and verifier are balanced, shared memory is stable, and the public mirror is separated from the private master.";setTimeout(()=>renderHardware(0),2400)};
+
+/* 3D officer and emulated-reality office */
+let saluteUntil=0,orbit=false;
+$("saluteBtn").onclick=()=>{saluteUntil=performance.now()+2200;$("speech").textContent="At your service, Erik. Calendar organized, private details protected, next action ready."};
+$("orbitBtn").onclick=()=>{orbit=!orbit;$("orbitBtn").textContent=orbit?"Stop orbit":"Orbit view"};
+(function(){
+ const canvas=$("scene");
+ if(!window.THREE){canvas.style.background="radial-gradient(circle at 50% 35%,#24365e,#05070d 65%)";return}
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x05070d,9,24);
+ const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,2.5,9.5);
+ scene.add(new THREE.AmbientLight(0xffffff,.55));
+ const key=new THREE.DirectionalLight(0xffe2a0,1.5);key.position.set(4,7,6);scene.add(key);
+ const cyan=new THREE.PointLight(0x55d9ff,2,12);cyan.position.set(-4,3,3);scene.add(cyan);
+ const red=new THREE.PointLight(0xff2448,1.2,10);red.position.set(4,1,2);scene.add(red);
+ const mat=(c,r=.55,m=.15)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const gold=mat(0xd9a83f,.3,.75),dark=mat(0x101827,.45,.35),navy=mat(0x16294d,.5,.2),skin=mat(0xc98d68,.65,0),hair=mat(0x20131d,.7,0),white=mat(0xf4ead2,.5,0),cyanMat=new THREE.MeshBasicMaterial({color:0x7ee7ff,transparent:true,opacity:.75});
+ function box(parent,w,h,d,x,y,z,material,rx=0,ry=0,rz=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);parent.add(o);return o}
+ function cyl(parent,rt,rb,h,x,y,z,material,rx=0,ry=0,rz=0){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24),material);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);parent.add(o);return o}
+ function sphere(parent,r,x,y,z,material,sx=1,sy=1,sz=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o}
+
+ const room=new THREE.Group();scene.add(room);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(5.4,64),mat(0x08101e,.35,.55));floor.rotation.x=-Math.PI/2;floor.position.y=-2.25;room.add(floor);
+ const grid=new THREE.PolarGridHelper(5.2,12,7,64,0xd9a83f,0x245a78);grid.position.y=-2.23;room.add(grid);
+ // Motherboard wall and emulated hardware
+ const board=box(room,7.6,4.7,.18,0,.55,-2.7,mat(0x07182a,.4,.45));
+ for(let i=0;i<42;i++){box(room,.06,.06,.05,-3.4+(i%14)*.52,-1.25+Math.floor(i/14)*1.15,-2.57,i%5?cyanMat:gold)}
+ const cpuL=box(room,1.25,1.25,.22,-2.35,1.25,-2.48,dark);box(room,.82,.82,.08,-2.35,1.25,-2.34,gold);
+ const cpuR=box(room,1.25,1.25,.22,2.35,1.25,-2.48,dark);box(room,.82,.82,.08,2.35,1.25,-2.34,mat(0x8fe3ff,.3,.6));
+ for(let i=0;i<4;i++){box(room,.18,1.7,.16,-.65+i*.42,-.65,-2.45,i%2?navy:gold)}
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.75,.035,12,128),gold);ring.position.set(0,.65,-1.75);room.add(ring);
+ const ring2=new THREE.Mesh(new THREE.TorusGeometry(3.15,.018,12,128),cyanMat);ring2.position.copy(ring.position);room.add(ring2);
+ const seal=cyl(room,.62,.62,.12,0,-2.08,.95,mat(0x8b0015,.35,.25),Math.PI/2);
+ const sealRing=new THREE.Mesh(new THREE.TorusGeometry(.48,.025,10,64),gold);sealRing.position.set(0,-2.08,1.03);room.add(sealRing);
+
+ // Mira Vale: stylized professional officer
+ const mira=new THREE.Group();mira.position.set(0,-.15,.25);scene.add(mira);
+ sphere(mira,.52,0,2.05,0,skin,.88,1.05,.92); // head
+ sphere(mira,.56,0,2.28,-.08,hair,.95,.78,.95); // hair crown
+ box(mira,.72,.72,.18,0,1.82,-.42,hair); // hair back
+ sphere(mira,.055,-.18,2.08,.47,mat(0x160f12,.4,0));sphere(mira,.055,.18,2.08,.47,mat(0x160f12,.4,0));
+ box(mira,.22,.035,.03,0,1.82,.5,mat(0x8b3040,.6,0)); // lips
+ cyl(mira,.18,.22,.35,0,1.48,0,skin);
+ const torso=cyl(mira,.58,.78,1.35,0,.72,0,navy);torso.scale.z=.72;
+ box(mira,.16,1.05,.06,0,.78,.48,white);box(mira,.1,.72,.07,0,.82,.53,mat(0x8b0015,.5,.1));
+ box(mira,.72,.16,.12,-.58,1.28,.12,gold,0,0,.18);box(mira,.72,.16,.12,.58,1.28,.12,gold,0,0,-.18); // epaulettes
+ sphere(mira,.13,-.34,.92,.55,gold,1,1,.35); // badge
+ box(mira,1.05,.18,.48,0,-.02,0,dark);box(mira,.24,.16,.06,0,-.02,.27,gold); // belt
+ const skirt=cyl(mira,.72,1.02,.95,0,-.58,0,navy);skirt.scale.z=.72;
+ const leftArm=new THREE.Group();leftArm.position.set(-.68,1.18,0);mira.add(leftArm);
+ cyl(leftArm,.17,.15,1.05,-.12,-.48,0,navy,0,0,.18);sphere(leftArm,.16,-.23,-1.02,.05,skin);
+ const rightArm=new THREE.Group();rightArm.position.set(.68,1.18,0);mira.add(rightArm);
+ cyl(rightArm,.17,.15,1.05,.12,-.48,0,navy,0,0,-.18);sphere(rightArm,.16,.23,-1.02,.05,skin);
+ const tablet=box(mira,.78,1.02,.07,-.78,-.28,.48,dark,-.15,.25,.08);box(mira,.66,.88,.025,-.78,-.28,.53,cyanMat,-.15,.25,.08);
+ cyl(mira,.19,.16,1.15,-.34,-1.55,0,skin);cyl(mira,.19,.16,1.15,.34,-1.55,0,skin);
+ box(mira,.34,.22,.72,-.34,-2.18,.16,dark);box(mira,.34,.22,.72,.34,-2.18,.16,dark);
+ // Floating calendar panels
+ const panels=[];
+ for(let i=0;i<6;i++){
+  const p=new THREE.Group();const a=i/6*Math.PI*2;p.position.set(Math.cos(a)*3.15,.65+Math.sin(i)*.45,Math.sin(a)*1.15-1.15);p.rotation.y=-a+Math.PI/2;
+  box(p,.82,1.05,.035,0,0,0,new THREE.MeshBasicMaterial({color:0x0d2b44,transparent:true,opacity:.72}));
+  box(p,.82,.14,.045,0,.43,.01,gold);box(p,.58,.06,.045,0,.12,.01,cyanMat);box(p,.58,.06,.045,0,-.08,.01,cyanMat);box(p,.42,.06,.045,-.08,-.28,.01,cyanMat);
+  scene.add(p);panels.push(p);
+ }
+ let drag=false,px=0,py=0,theta=0,phi=.08;
+ canvas.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener("pointermove",e=>{if(!drag)return;theta+=(e.clientX-px)*.006;phi=Math.max(-.35,Math.min(.55,phi+(e.clientY-py)*.004));px=e.clientX;py=e.clientY});
+ canvas.addEventListener("pointerup",()=>drag=false);
+ function resize(){const r=canvas.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
+ addEventListener("resize",resize);resize();
+ const clock=new THREE.Clock();
+ function animate(){
+  requestAnimationFrame(animate);const t=clock.getElapsedTime();
+  mira.position.y=-.15+Math.sin(t*1.5)*.045;mira.rotation.y=Math.sin(t*.45)*.08;
+  const saluting=performance.now()<saluteUntil;
+  rightArm.rotation.z+=(((saluting?-2.35:-.08)+Math.sin(t*1.7)*.05)-rightArm.rotation.z)*.12;
+  rightArm.rotation.x+=((saluting?-.25:0)-rightArm.rotation.x)*.12;
+  leftArm.rotation.z=.08+Math.sin(t*1.3)*.05;
+  ring.rotation.z=t*.12;ring2.rotation.z=-t*.08;seal.rotation.z=t*.25;sealRing.rotation.z=-t*.25;
+  panels.forEach((p,i)=>{p.position.y=.65+Math.sin(t*1.2+i)*.13;p.rotation.y+=.002});
+  cpuL.rotation.z=Math.sin(t*2)*.015;cpuR.rotation.z=-Math.sin(t*2)*.015;
+  if(orbit&&!drag)theta+=.004;
+  camera.position.set(Math.sin(theta)*9.5,2.5+phi*5,Math.cos(theta)*9.5);camera.lookAt(0,.35,0);
+  renderer.render(scene,camera);
+ }
+ animate();
+})();
+renderEvents();renderChecks();renderHardware();
+</script>
+</body>
+</html>

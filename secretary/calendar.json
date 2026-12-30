@@ -1,0 +1,55 @@
+{
+  "name": "PENTACYCLE Public Operations",
+  "timezone": "America/Chicago",
+  "secretary": {
+    "name": "Mira Vale",
+    "role": "Reflective-potential intelligence secretary for Erik and Torque",
+    "title": "Chief Calendar Officer"
+  },
+  "events": [
+    {
+      "description": "Review today's objective, deadlines, blockers, and first action.",
+      "end": "2026-12-31T08:20:00",
+      "id": "daily-brief",
+      "lane": "Command",
+      "next_action": "Choose the day's main objective.",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "start": "2026-12-31T08:00:00",
+      "title": "Mira Vale \u2014 Morning Brief",
+      "visibility": "public"
+    },
+    {
+      "description": "Set weekly outcomes and assign blockers.",
+      "end": "2027-01-04T09:45:00",
+      "id": "monday-objectives",
+      "lane": "Command",
+      "next_action": "Publish the week's top three outcomes.",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO",
+      "start": "2027-01-04T09:00:00",
+      "title": "Weekly Objectives and Blockers",
+      "visibility": "public"
+    },
+    {
+      "description": "Check pages, repositories, hosting, mail, backups, and emulated hardware.",
+      "end": "2027-01-07T11:30:00",
+      "id": "thursday-build",
+      "lane": "Build",
+      "next_action": "Verify one live system end to end.",
+      "rrule": "FREQ=WEEKLY;BYDAY=TH",
+      "start": "2027-01-07T10:00:00",
+      "title": "Build, GitHub, and IONOS Maintenance",
+      "visibility": "public"
+    },
+    {
+      "description": "Review outcomes, finances, risks, and next week's calendar.",
+      "end": "2027-01-08T16:00:00",
+      "id": "friday-review",
+      "lane": "Command",
+      "next_action": "Lock next week's priorities.",
+      "rrule": "FREQ=WEEKLY;BYDAY=FR",
+      "start": "2027-01-08T15:00:00",
+      "title": "Weekly Review and Next-Week Plan",
+      "visibility": "public"
+    }
+  ]
+}
