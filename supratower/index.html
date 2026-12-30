@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>D3M13N CAPSULECRAFT Supratower — Mira Vale Office</title>
+<meta name="description" content="Interactive Three.js model of the D3M13N CAPSULECRAFT Supratower with Mira Vale's secretary office inside.">
+<style>
+:root{--bg:#04060b;--panel:rgba(8,13,24,.88);--line:#2a3854;--gold:#f2d27c;--cyan:#8fe3ff;--red:#ff2448;--text:#f4ecd9;--muted:#aeb9cb}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#title{top:14px;left:14px;max-width:min(460px,calc(100vw - 28px));padding:16px 18px}
+#title .eyebrow{color:var(--cyan);letter-spacing:.22em;font-size:.72rem;font-weight:800;text-transform:uppercase}
+#title h1{font-family:Georgia,serif;font-size:clamp(1.55rem,4vw,2.6rem);line-height:1;margin:7px 0;color:#fff1c2}
+#title p{margin:0;color:var(--muted);line-height:1.5}
+#panel{right:14px;top:14px;width:min(330px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;padding:16px}
+#panel h2{font-size:1rem;color:var(--gold);margin:14px 0 9px;letter-spacing:.08em;text-transform:uppercase}
+#panel h2:first-child{margin-top:0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{min-height:48px;border:1px solid #8a6a25;background:#141e31;color:var(--gold);border-radius:12px;padding:10px;cursor:pointer;font:inherit}
+button:hover,button:focus-visible,button.active{background:#243452;outline:2px solid var(--cyan);outline-offset:1px}
+label{display:flex;align-items:center;gap:10px;min-height:42px;color:#e8dfca}
+input[type=checkbox]{width:23px;height:23px;accent-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--red);min-height:42px}
+.spec{display:grid;grid-template-columns:1fr auto;gap:7px 12px;color:var(--muted);font-size:.92rem}
+.spec b{color:var(--text);text-align:right}
+#status{left:14px;bottom:14px;max-width:min(560px,calc(100vw - 28px));padding:13px 16px;line-height:1.5}
+#status b{color:var(--gold)}
+#status span{color:var(--muted)}
+a{color:var(--cyan)}
+@media(max-width:760px){
+ #title{padding:12px 14px}#title p{display:none}
+ #panel{top:auto;bottom:14px;right:14px;left:14px;width:auto;max-height:42vh}
+ #status{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D Supratower model"></canvas>
+
+<header class="hud" id="title">
+  <div class="eyebrow">D3M13N 𖤐 CAPSULECRAFT</div>
+  <h1>Supratower</h1>
+  <p>612 m bridge-portal tower · crimson spine · rooftop helipad · Mira Vale’s secretary office at Level 63.</p>
+</header>
+
+<aside class="hud" id="panel">
+  <h2>Camera</h2>
+  <div class="btns">
+    <button data-view="exterior" class="active">Full tower</button>
+    <button data-view="office">Mira’s office</button>
+    <button data-view="portal">Bridge portal</button>
+    <button data-view="roof">Helipad + spire</button>
+  </div>
+
+  <h2>Layers</h2>
+  <label><input type="checkbox" id="layerFacade" checked> Dark facade</label>
+  <label><input type="checkbox" id="layerStructure" checked> Diagrid + transfer truss</label>
+  <label><input type="checkbox" id="layerMep"> MEP risers + core</label>
+  <label><input type="checkbox" id="layerFoundation"> Foundations below river</label>
+  <label><input type="checkbox" id="layerOffice" checked> Secretary office cutaway</label>
+  <label><input type="checkbox" id="wireframe"> Wireframe / CAD view</label>
+  <label><input type="checkbox" id="dayMode"> Daylight</label>
+  <label><input type="checkbox" id="autoRotate"> Auto orbit</label>
+
+  <h2>Adjust</h2>
+  <label for="glow">Crimson spine glow</label>
+  <input id="glow" type="range" min="0" max="100" value="72">
+  <label for="heli">Helicopter orbit position</label>
+  <input id="heli" type="range" min="0" max="360" value="35">
+
+  <h2>Design data</h2>
+  <div class="spec">
+    <span>Total apex</span><b>612.0 m</b>
+    <span>Main roof</span><b>540.0 m</b>
+    <span>Portal clear span</span><b>48.0 m</b>
+    <span>Transfer truss</span><b>Levels 12–16</b>
+    <span>Sign band</span><b>Level 62 · 264 m</b>
+    <span>Secretary office</span><b>Level 63</b>
+    <span>Helipad</span><b>Level 125</b>
+    <span>Spire</span><b>72 m lattice</b>
+  </div>
+  <p><a href="../secretary/">Open Mira Vale’s calendar office</a></p>
+</aside>
+
+<div class="hud" id="status"><b>Mira Vale:</b> <span id="statusText">Office established inside the tower at Level 63, beside the sign band and above the bridge portal. Drag to orbit; pinch or scroll to zoom.</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+const canvas=document.getElementById("scene");
+const statusText=document.getElementById("statusText");
+if(!window.THREE){statusText.textContent="Three.js could not load. Check the connection and reload.";return;}
+
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050914);
+scene.fog=new THREE.Fog(0x050914,900,2400);
+const camera=new THREE.PerspectiveCamera(42,1,.1,5000);
+
+const ambient=new THREE.AmbientLight(0xffffff,.42);scene.add(ambient);
+const sun=new THREE.DirectionalLight(0xffe0a3,1.35);sun.position.set(420,720,520);scene.add(sun);
+const blue=new THREE.PointLight(0x4fc9ff,1.4,1100);blue.position.set(-420,330,360);scene.add(blue);
+const redLight=new THREE.PointLight(0xff2448,2.2,850);redLight.position.set(-70,330,150);scene.add(redLight);
+
+const M={
+ dark:new THREE.MeshStandardMaterial({color:0x0a101d,roughness:.38,metalness:.55}),
+ facade:new THREE.MeshStandardMaterial({color:0x101b2d,roughness:.28,metalness:.65,transparent:true,opacity:.88}),
+ glass:new THREE.MeshStandardMaterial({color:0x7fd8ff,roughness:.12,metalness:.25,transparent:true,opacity:.32}),
+ steel:new THREE.MeshStandardMaterial({color:0x53657d,roughness:.35,metalness:.82}),
+ gold:new THREE.MeshStandardMaterial({color:0xd9a83f,roughness:.28,metalness:.8}),
+ concrete:new THREE.MeshStandardMaterial({color:0x596273,roughness:.8,metalness:.05}),
+ water:new THREE.MeshStandardMaterial({color:0x07304d,roughness:.18,metalness:.35,transparent:true,opacity:.92}),
+ road:new THREE.MeshStandardMaterial({color:0x151a22,roughness:.85}),
+ white:new THREE.MeshStandardMaterial({color:0xf4ead2,roughness:.55}),
+ navy:new THREE.MeshStandardMaterial({color:0x16294d,roughness:.5,metalness:.2}),
+ skin:new THREE.MeshStandardMaterial({color:0xc98d68,roughness:.65}),
+ hair:new THREE.MeshStandardMaterial({color:0x20131d,roughness:.7}),
+ crimson:new THREE.MeshBasicMaterial({color:0xff2448}),
+ cyan:new THREE.MeshBasicMaterial({color:0x8fe3ff,transparent:true,opacity:.82}),
+ green:new THREE.MeshBasicMaterial({color:0x42ff9a}),
+ amber:new THREE.MeshBasicMaterial({color:0xffc44d}),
+ violet:new THREE.MeshBasicMaterial({color:0xb78cff})
+};
+const allMaterials=Object.values(M);
+
+function group(name){const g=new THREE.Group();g.name=name;scene.add(g);return g;}
+const environment=group("environment"),facade=group("facade"),structure=group("structure"),
+      mep=group("mep"),foundation=group("foundation"),office=group("office"),aircraft=group("aircraft");
+mep.visible=false;foundation.visible=false;
+
+function box(parent,w,h,d,x,y,z,mat,rx,ry,rz){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ o.position.set(x,y,z);o.rotation.set(rx||0,ry||0,rz||0);parent.add(o);return o;
+}
+function cyl(parent,rt,rb,h,x,y,z,mat,seg,rx,ry,rz){
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||24),mat);
+ o.position.set(x,y,z);o.rotation.set(rx||0,ry||0,rz||0);parent.add(o);return o;
+}
+function sphere(parent,r,x,y,z,mat,sx,sy,sz){
+ const o=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),mat);
+ o.position.set(x,y,z);o.scale.set(sx||1,sy||1,sz||1);parent.add(o);return o;
+}
+function strut(parent,a,b,thickness,mat){
+ const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b);
+ const dir=end.clone().sub(start),len=dir.length();
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(thickness,thickness,len,10),mat);
+ o.position.copy(start.clone().add(end).multiplyScalar(.5));
+ o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+ parent.add(o);return o;
+}
+function frustum(parent,y0,y1,w0,d0,w1,d1,mat){
+ const h=y1-y0;
+ const geo=new THREE.CylinderGeometry(1,1,h,4,1);
+ const o=new THREE.Mesh(geo,mat);
+ o.rotation.y=Math.PI/4;
+ o.scale.set(w0/Math.SQRT2,1,d0/Math.SQRT2);
+ o.position.y=(y0+y1)/2;
+ // CylinderGeometry cannot taper independently on x/z after scale; use a custom BufferGeometry instead.
+ parent.remove(o);
+ const v=[
+  -w0/2,y0,-d0/2,  w0/2,y0,-d0/2,  w0/2,y0,d0/2,  -w0/2,y0,d0/2,
+  -w1/2,y1,-d1/2,  w1/2,y1,-d1/2,  w1/2,y1,d1/2,  -w1/2,y1,d1/2
+ ];
+ const idx=[0,1,5,0,5,4, 1,2,6,1,6,5, 2,3,7,2,7,6, 3,0,4,3,4,7, 4,5,6,4,6,7, 0,3,2,0,2,1];
+ const g=new THREE.BufferGeometry();
+ g.setAttribute("position",new THREE.Float32BufferAttribute(v,3));
+ g.setIndex(idx);g.computeVertexNormals();
+ const mesh=new THREE.Mesh(g,mat);parent.add(mesh);return mesh;
+}
+function textTexture(text,w,h,fg,bg,font){
+ const c=document.createElement("canvas");c.width=w;c.height=h;
+ const x=c.getContext("2d");x.fillStyle=bg;x.fillRect(0,0,w,h);
+ x.fillStyle=fg;x.font=font;x.textAlign="center";x.textBaseline="middle";
+ x.shadowColor=fg;x.shadowBlur=18;x.fillText(text,w/2,h/2);
+ const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
+}
+
+/* River, banks, bridge */
+const river=new THREE.Mesh(new THREE.PlaneGeometry(1800,900),M.water);
+river.rotation.x=-Math.PI/2;river.position.y=-2;environment.add(river);
+box(environment,1800,8,150,0,1,-255,M.concrete);
+box(environment,1800,8,150,0,1,255,M.concrete);
+box(environment,980,5,42,0,34,0,M.road);
+for(let x=-460;x<=460;x+=38)box(environment,18,.35,1.1,x,36.8,0,M.white);
+for(const z of[-23,23]){
+ box(environment,980,2.2,1.2,0,39,z,M.steel);
+ for(let x=-470;x<=470;x+=47)box(environment,1.2,7,1.2,x,39,z,M.steel);
+}
+const cars=[];
+for(let i=0;i<14;i++){
+ const car=new THREE.Group();
+ box(car,9,2.4,4.2,0,1.6,0,i%3?M.steel:M.gold);
+ box(car,4.8,2,3.8,-.4,3.5,0,M.glass);
+ car.position.set(-450+i*68,37,i%2?10:-10);
+ car.rotation.y=i%2?0:Math.PI;
+ environment.add(car);cars.push({car,speed:i%2?42:-38});
+}
+
+/* Foundations */
+for(const sx of[-1,1])for(const sz of[-1,1]){
+ box(foundation,34,10,34,sx*31,-8,sz*25,M.concrete);
+ for(const ox of[-10,0,10])for(const oz of[-10,0,10])
+   cyl(foundation,2.4,2.4,58,sx*31+ox,-38,sz*25+oz,M.concrete,16);
+}
+box(foundation,96,5,70,0,-15,0,M.concrete);
+
+/* Portal mega-columns and transfer truss */
+for(const sx of[-1,1]){
+ box(structure,12,96,58,sx*30,48,0,M.dark);
+ box(structure,13,96,3,sx*30,48,30,M.steel);
+ box(structure,13,96,3,sx*30,48,-30,M.steel);
+ box(facade,10,88,54,sx*30,48,0,M.facade);
+}
+for(const z of[-27,27]){
+ box(structure,72,3.2,3.2,0,82,z,M.steel);
+ box(structure,72,3.2,3.2,0,96,z,M.steel);
+ for(let i=0;i<8;i++){
+  const x0=-36+i*9,x1=x0+9;
+  strut(structure,[x0,82,z],[x1,96,z],1.05,M.steel);
+  strut(structure,[x0,96,z],[x1,82,z],.72,M.gold);
+ }
+}
+box(structure,74,5,60,0,99,0,M.dark);
+
+/* Tower shaft: three tapered tiers */
+frustum(facade,99,264,68,56,60,50,M.facade);
+frustum(facade,264,430,60,50,50,43,M.facade);
+frustum(facade,430,540,50,43,38,34,M.facade);
+
+/* Floor lines and window lights */
+const floorMat=new THREE.LineBasicMaterial({color:0x38506f,transparent:true,opacity:.55});
+for(let y=108;y<=536;y+=12){
+ const t=(y-99)/441,w=68-(68-38)*t,d=56-(56-34)*t;
+ const pts=[new THREE.Vector3(-w/2,y,d/2+.08),new THREE.Vector3(w/2,y,d/2+.08),
+            new THREE.Vector3(w/2,y,-d/2-.08),new THREE.Vector3(-w/2,y,-d/2-.08),
+            new THREE.Vector3(-w/2,y,d/2+.08)];
+ facade.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),floorMat));
+}
+for(let i=0;i<260;i++){
+ const y=112+Math.random()*414,t=(y-99)/441,w=68-(68-38)*t,d=56-(56-34)*t;
+ const side=Math.random()<.72?1:-1;
+ box(facade,1.5,2.2,.16,(Math.random()-.5)*(w-5),y,side*(d/2+.14),Math.random()<.18?M.cyan:M.amber);
+}
+
+/* Diagrid */
+function widthAt(y){const t=(y-99)/441;return[68-(68-38)*t,56-(56-34)*t];}
+for(let level=0;level<11;level++){
+ const y0=104+level*40,y1=Math.min(536,y0+40);
+ const [w0,d0]=widthAt(y0),[w1,d1]=widthAt(y1);
+ for(const zSign of[1,-1]){
+  for(let i=0;i<4;i++){
+   const x0=-w0/2+i*(w0/4),x1=-w1/2+(i+1)*(w1/4);
+   const x2=-w0/2+(i+1)*(w0/4),x3=-w1/2+i*(w1/4);
+   strut(structure,[x0,y0,zSign*(d0/2+.45)],[x1,y1,zSign*(d1/2+.45)],.42,M.steel);
+   strut(structure,[x2,y0,zSign*(d0/2+.45)],[x3,y1,zSign*(d1/2+.45)],.42,M.steel);
+  }
+ }
+ for(const xSign of[1,-1]){
+  for(let i=0;i<3;i++){
+   const z0=-d0/2+i*(d0/3),z1=-d1/2+(i+1)*(d1/3);
+   const z2=-d0/2+(i+1)*(d0/3),z3=-d1/2+i*(d1/3);
+   strut(structure,[xSign*(w0/2+.45),y0,z0],[xSign*(w1/2+.45),y1,z1],.38,M.steel);
+   strut(structure,[xSign*(w0/2+.45),y0,z2],[xSign*(w1/2+.45),y1,z3],.38,M.steel);
+  }
+ }
+}
+
+/* Crimson spine */
+const spine=box(facade,2.6,444,1.2,-18,321,29.2,M.crimson);
+box(facade,4.2,444,.7,-18,321,28.55,M.dark);
+const spineGlow=new THREE.Mesh(new THREE.PlaneGeometry(13,444),
+ new THREE.MeshBasicMaterial({color:0xff2448,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));
+spineGlow.position.set(-18,321,30);facade.add(spineGlow);
+
+/* Sign band */
+box(structure,66,17,55,0,264,0,M.dark);
+const signTex=textTexture("D3M13N 𖤐 CAPSULECRAFT",2048,220,"#ffd76a","#080b12","800 118px Arial");
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(62,10),
+ new THREE.MeshBasicMaterial({map:signTex,transparent:false}));
+sign.position.set(0,264,28.2);facade.add(sign);
+const signBack=sign.clone();signBack.rotation.y=Math.PI;signBack.position.z=-28.2;facade.add(signBack);
+
+/* Core and MEP */
+box(mep,24,444,18,0,321,0,new THREE.MeshStandardMaterial({color:0x24344d,transparent:true,opacity:.58,roughness:.5,metalness:.3}));
+const risers=[[-8,16,M.crimson],[-3,16,M.cyan],[3,16,M.amber],[8,16,M.violet],[-8,-16,M.green],[8,-16,M.cyan]];
+risers.forEach(r=>cyl(mep,.75,.75,444,r[0],321,r[1],r[2],12));
+for(const y of[150,264,390,500])box(mep,54,7,44,0,y,0,new THREE.MeshBasicMaterial({color:0x8fe3ff,transparent:true,opacity:.14}));
+
+/* Crown, helipad, spire */
+frustum(facade,520,540,42,36,36,31,M.facade);
+box(structure,48,5,42,0,543,0,M.dark);
+const pad=cyl(structure,20,20,2.2,0,548,0,M.road,64);
+const padRing=new THREE.Mesh(new THREE.TorusGeometry(17,.45,10,80),M.green);
+padRing.rotation.x=Math.PI/2;padRing.position.y=549.4;structure.add(padRing);
+const hTex=textTexture("H",256,256,"#ffffff","rgba(0,0,0,0)","900 190px Arial");
+const hMark=new THREE.Mesh(new THREE.PlaneGeometry(15,15),new THREE.MeshBasicMaterial({map:hTex,transparent:true}));
+hMark.rotation.x=-Math.PI/2;hMark.position.y=549.35;structure.add(hMark);
+
+const spireBaseY=540,spireTopY=612;
+for(let i=0;i<9;i++){
+ const y0=spireBaseY+i*8,y1=y0+8;
+ const r0=8.5-i*.78,r1=8.5-(i+1)*.78;
+ const corners=[];
+ for(let k=0;k<4;k++){
+  const a=Math.PI/4+k*Math.PI/2;
+  const p0=[Math.cos(a)*r0,y0,Math.sin(a)*r0],p1=[Math.cos(a)*r1,y1,Math.sin(a)*r1];
+  corners.push([p0,p1]);strut(structure,p0,p1,.34,M.steel);
+ }
+ for(let k=0;k<4;k++){
+  strut(structure,corners[k][0],corners[(k+1)%4][0],.22,M.steel);
+  strut(structure,corners[k][0],corners[(k+1)%4][1],.18,M.gold);
+ }
+}
+const beacons=[];
+for(const y of[560,586,612]){
+ const b=sphere(structure,1.15,0,y,0,M.crimson);beacons.push(b);
+}
+
+/* Helicopter */
+const heli=new THREE.Group();aircraft.add(heli);
+sphere(heli,5.2,0,0,0,M.dark,1.55,.72,.78);
+sphere(heli,3.2,4.8,.5,0,M.glass,1,.68,.72);
+cyl(heli,.55,.75,15,-10,.8,0,M.dark,14,0,0,Math.PI/2);
+box(heli,1,6.5,.5,-17.5,2.2,0,M.crimson);
+const rotor=new THREE.Group();rotor.position.y=4.2;heli.add(rotor);
+box(rotor,34,.28,1.1,0,0,0,M.steel);box(rotor,1.1,.28,34,0,0,0,M.steel);
+const tailRotor=new THREE.Group();tailRotor.position.set(-17.5,2.2,.7);heli.add(tailRotor);
+box(tailRotor,.25,7,.7,0,0,0,M.steel);box(tailRotor,7,.25,.7,0,0,0,M.steel);
+for(const z of[-3,3]){strut(heli,[-4,-3,z],[5,-5,z],.28,M.steel);strut(heli,[-2,-2,z],[-2,-5,z],.25,M.steel);strut(heli,[3,-2,z],[3,-5,z],.25,M.steel);}
+
+/* Mira Vale secretary office — Level 63, front cutaway */
+const officeY=276;
+box(office,54,1.2,42,0,officeY,4,M.concrete);
+box(office,54,18,1.2,0,officeY+9,-16,M.dark);
+box(office,1.2,18,42,-27,officeY+9,4,M.dark);
+box(office,1.2,18,42,27,officeY+9,4,M.dark);
+box(office,54,1.2,42,0,officeY+18,4,M.dark);
+const officeGlass=box(office,52,16,.35,0,officeY+9,24.8,M.glass);
+box(office,54,1,1,0,officeY+17.5,25,M.gold);
+box(office,54,1,1,0,officeY+.8,25,M.gold);
+/* Calendar wall */
+const calTex=textTexture("MIRA VALE  ·  CALENDAR COMMAND",1600,260,"#8fe3ff","#071426","800 92px Arial");
+const calWall=new THREE.Mesh(new THREE.PlaneGeometry(34,6),new THREE.MeshBasicMaterial({map:calTex}));
+calWall.position.set(0,officeY+13.5,-15.25);office.add(calWall);
+for(let r=0;r<3;r++)for(let c=0;c<7;c++){
+ box(office,4.1,2.4,.18,-15+c*5,officeY+8.8-r*3.1,-15.15,(r+c)%5?M.cyan:M.amber);
+}
+/* Desk, chairs, hardware */
+box(office,18,1.1,6,0,officeY+4.2,7,M.dark);
+box(office,16,3.4,.7,0,officeY+2.2,9.8,M.navy);
+box(office,7,4.4,.35,-4,officeY+7,5.4,M.cyan,0,.18,0);
+box(office,7,4.4,.35,4,officeY+7,5.4,M.amber,0,-.18,0);
+for(const x of[-12,12]){
+ cyl(office,2.2,2.2,.7,x,officeY+2.4,13,M.navy,24);
+ box(office,4.4,5,.7,x,officeY+5,15,M.navy);
+ cyl(office,.35,.35,2.2,x,officeY+1.2,13,M.steel,12);
+}
+for(let i=0;i<3;i++){
+ box(office,5,13,4,-21+i*6,officeY+6.5,-11,M.dark);
+ for(let j=0;j<6;j++)box(office,3.8,.45,.2,-21+i*6,officeY+2.5+j*1.8,-8.85,j%2?M.cyan:M.green);
+}
+const seal=cyl(office,4.2,4.2,.5,19,officeY+10,-15,M.crimson,48,Math.PI/2);
+const sealRing=new THREE.Mesh(new THREE.TorusGeometry(3.4,.22,10,64),M.gold);
+sealRing.position.set(19,officeY+10,-14.65);office.add(sealRing);
+/* Mira figure, scaled for office view */
+const mira=new THREE.Group();mira.position.set(0,officeY+1,11.5);office.add(mira);
+sphere(mira,1.05,0,7.15,0,M.skin,.88,1.05,.92);
+sphere(mira,1.12,0,7.55,-.18,M.hair,.95,.78,.95);
+box(mira,1.45,1.5,.35,0,6.65,-.82,M.hair);
+sphere(mira,.11,-.36,7.2,.94,M.dark);sphere(mira,.11,.36,7.2,.94,M.dark);
+box(mira,.44,.07,.06,0,6.68,1,M.crimson);
+cyl(mira,.36,.44,.7,0,6.05,0,M.skin,18);
+const torso=cyl(mira,1.16,1.56,2.7,0,4.55,0,M.navy,28);torso.scale.z=.72;
+box(mira,.32,2.1,.12,0,4.65,.98,M.white);box(mira,.2,1.45,.14,0,4.75,1.06,M.crimson);
+box(mira,1.45,.32,.24,-1.16,5.65,.2,M.gold,0,0,.18);
+box(mira,1.45,.32,.24,1.16,5.65,.2,M.gold,0,0,-.18);
+sphere(mira,.27,-.68,4.95,1.08,M.gold,1,1,.35);
+const skirt=cyl(mira,1.44,2.04,1.9,0,2.25,0,M.navy,28);skirt.scale.z=.72;
+const leftArm=new THREE.Group();leftArm.position.set(-1.36,5.25,0);mira.add(leftArm);
+cyl(leftArm,.34,.3,2.1,-.24,-.96,0,M.navy,16,0,0,.18);sphere(leftArm,.32,-.46,-2.04,.1,M.skin);
+const rightArm=new THREE.Group();rightArm.position.set(1.36,5.25,0);mira.add(rightArm);
+cyl(rightArm,.34,.3,2.1,.24,-.96,0,M.navy,16,0,0,-.18);sphere(rightArm,.32,.46,-2.04,.1,M.skin);
+cyl(mira,.38,.32,2.3,-.68,.15,0,M.skin,16);cyl(mira,.38,.32,2.3,.68,.15,0,M.skin,16);
+box(mira,.68,.44,1.44,-.68,-1.05,.32,M.dark);box(mira,.68,.44,1.44,.68,-1.05,.32,M.dark);
+mira.position.y=officeY+2.1;
+
+/* Camera control */
+let target=new THREE.Vector3(0,300,0),theta=.62,phi=.22,radius=980;
+let goal={target:target.clone(),theta,phi,radius};
+const views={
+ exterior:{target:[0,300,0],theta:.62,phi:.22,radius:980,text:"Full Supratower: bridge portal, transfer truss, diagrid shaft, crimson spine, sign band, helipad, and 72 m spire."},
+ office:{target:[0,officeY+8,4],theta:.12,phi:.08,radius:92,text:"Mira Vale’s office inside the building at Level 63: calendar wall, dual displays, hardware racks, seal, and panoramic front glass."},
+ portal:{target:[0,62,0],theta:.72,phi:.12,radius:330,text:"Bridge portal: 48 m clear span beneath the four-story transfer truss, with traffic passing through the tower."},
+ roof:{target:[0,565,0],theta:.55,phi:.18,radius:300,text:"Crown: Level 125 helipad, helicopter orbit, lattice broadcast spire, and aviation beacons."}
+};
+function setView(name){
+ const v=views[name];if(!v)return;
+ goal={target:new THREE.Vector3(...v.target),theta:v.theta,phi:v.phi,radius:v.radius};
+ statusText.textContent=v.text;
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+
+let dragging=false,lastX=0,lastY=0,pinch=0;
+canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ goal.theta-=(e.clientX-lastX)*.005;
+ goal.phi=Math.max(-.15,Math.min(1.25,goal.phi+(e.clientY-lastY)*.004));
+ lastX=e.clientX;lastY=e.clientY;
+});
+canvas.addEventListener("pointerup",()=>dragging=false);
+canvas.addEventListener("wheel",e=>{e.preventDefault();goal.radius=Math.max(45,Math.min(1600,goal.radius*(1+Math.sign(e.deltaY)*.09)));},{passive:false});
+canvas.addEventListener("touchmove",e=>{
+ if(e.touches.length===2){
+  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  if(pinch)goal.radius=Math.max(45,Math.min(1600,goal.radius*pinch/d));
+  pinch=d;
+ }
+},{passive:true});
+canvas.addEventListener("touchend",()=>pinch=0);
+
+/* UI layers */
+const bind=(id,fn)=>document.getElementById(id).addEventListener("change",e=>fn(e.target.checked));
+bind("layerFacade",v=>facade.visible=v);
+bind("layerStructure",v=>structure.visible=v);
+bind("layerMep",v=>mep.visible=v);
+bind("layerFoundation",v=>foundation.visible=v);
+bind("layerOffice",v=>office.visible=v);
+bind("wireframe",v=>allMaterials.forEach(m=>{if("wireframe" in m)m.wireframe=v;}));
+bind("dayMode",v=>{
+ scene.background.set(v?0x9fc7e8:0x050914);scene.fog.color.set(v?0x9fc7e8:0x050914);
+ ambient.intensity=v?.85:.42;sun.intensity=v?1.8:1.35;
+});
+let autoRotate=false;bind("autoRotate",v=>autoRotate=v);
+const glow=document.getElementById("glow"),heliSlider=document.getElementById("heli");
+function applyGlow(){
+ const v=Number(glow.value)/100;
+ spineGlow.material.opacity=.03+v*.28;
+ redLight.intensity=.25+v*2.8;
+ spine.scale.x=.65+v*.8;
+}
+glow.addEventListener("input",applyGlow);applyGlow();
+
+function resize(){
+ renderer.setSize(innerWidth,innerHeight,false);
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+}
+addEventListener("resize",resize);resize();
+
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(autoRotate&&!dragging)goal.theta+=dt*.12;
+ target.lerp(goal.target,.055);
+ theta+=(goal.theta-theta)*.07;phi+=(goal.phi-phi)*.07;radius+=(goal.radius-radius)*.07;
+ camera.position.set(
+  target.x+Math.sin(theta)*Math.cos(phi)*radius,
+  target.y+Math.sin(phi)*radius,
+  target.z+Math.cos(theta)*Math.cos(phi)*radius
+ );
+ camera.lookAt(target);
+ rotor.rotation.y+=dt*28;tailRotor.rotation.z+=dt*34;
+ const ha=(Number(heliSlider.value)*Math.PI/180)+t*.035;
+ heli.position.set(Math.cos(ha)*88,575+Math.sin(t*.8)*4,Math.sin(ha)*88);
+ heli.rotation.y=-ha-Math.PI/2;heli.rotation.z=Math.sin(t*.8)*.04;
+ cars.forEach(o=>{
+  o.car.position.x+=o.speed*dt;
+  if(o.car.position.x>490)o.car.position.x=-490;
+  if(o.car.position.x<-490)o.car.position.x=490;
+ });
+ beacons.forEach((b,i)=>{const s=.75+Math.max(0,Math.sin(t*2.4+i))*0.75;b.scale.set(s,s,s);});
+ mira.position.y=officeY+2.1+Math.sin(t*1.6)*.08;
+ rightArm.rotation.z=-.08+Math.sin(t*1.4)*.08;
+ leftArm.rotation.z=.08+Math.sin(t*1.1)*.05;
+ sealRing.rotation.z=t*.25;
+ renderer.render(scene,camera);
+}
+animate();
+})();
+</script>
+</body>
+</html>
