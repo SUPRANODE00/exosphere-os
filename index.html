@@ -96,6 +96,22 @@
     route opens a prefilled issue in SUPRANODE00/syzygy-aero-rev1 and works
     once that repository exists; you review and submit it yourself.</p>
   </div>
+
+  <section id="ble-mac-setting" aria-labelledby="ble-mac-heading">
+    <h2 id="ble-mac-heading">Your headset Bluetooth (BLE) address</h2>
+    <p class="muted">Optional. Enter your own headset's Bluetooth address to
+    label it on this device. It is stored <strong>only in this browser on
+    your device</strong> (local storage) and is <strong>never sent to
+    MusicBrainz or any server</strong>.</p>
+    <label for="ble-mac">Bluetooth (BLE) / MAC address</label>
+    <input id="ble-mac" type="text" inputmode="text" autocomplete="off"
+      spellcheck="false" placeholder="AA:BB:CC:DD:EE:FF"
+      pattern="^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$"
+      title="Six pairs of hex digits separated by colons, e.g. AA:BB:CC:DD:EE:FF">
+    <button type="button" id="ble-mac-save">Save on this device</button>
+    <button type="button" id="ble-mac-clear">Clear</button>
+    <p id="ble-mac-status" class="muted" role="status"></p>
+  </section>
 </main>
 <script>
 document.getElementById('rfq').addEventListener('submit', function (ev) {
@@ -122,6 +138,51 @@ document.getElementById('rfq').addEventListener('submit', function (ev) {
   document.getElementById('result').hidden = false;
   document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
 });
+</script>
+
+<script>
+(function () {
+  var KEY = 'bleMacAddress';
+  var RE = /^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$/;
+  var input = document.getElementById('ble-mac');
+  var status = document.getElementById('ble-mac-status');
+  function mask(mac) {
+    var p = mac.split(/[:-]/);
+    return p[0] + ':' + p[1] + ':••:••:••:' + p[5];
+  }
+  function show() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved && RE.test(saved)) {
+      input.value = '';
+      input.placeholder = mask(saved);
+      status.textContent = 'Saved on this device: ' + mask(saved) +
+        ' (never sent to MusicBrainz or any server).';
+    } else {
+      input.placeholder = 'AA:BB:CC:DD:EE:FF';
+      status.textContent = 'No address saved on this device.';
+    }
+  }
+  document.getElementById('ble-mac-save').addEventListener('click', function () {
+    var v = input.value.trim().toUpperCase().replace(/-/g, ':');
+    if (!RE.test(v)) {
+      status.textContent = 'Please enter six hex pairs, e.g. AA:BB:CC:DD:EE:FF.';
+      input.focus();
+      return;
+    }
+    try { localStorage.setItem(KEY, v); } catch (e) {
+      status.textContent = 'This browser would not save it locally.';
+      return;
+    }
+    show();
+  });
+  document.getElementById('ble-mac-clear').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    input.value = '';
+    show();
+  });
+  show();
+})();
 </script>
 </body>
 </html>
