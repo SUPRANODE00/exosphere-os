@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mira Vale — Originsphere Presence-Life Editor</title>
+<title>Mira Vale — Originsphere Life-Presence Editor</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#07080d;color:#f3ead8;font-family:system-ui,sans-serif;overflow:hidden}
 #app{display:grid;grid-template-rows:52px 1fr 46dvh;height:100dvh}
@@ -21,17 +21,17 @@ pre{background:#05060a;border:1px solid #ffffff22;border-radius:12px;padding:10p
 @media(min-width:900px){#app{grid-template-rows:52px 1fr;grid-template-columns:1fr 380px}header{grid-column:1/3}#panel{border-top:0;border-left:1px solid #c9a22755}}
 </style></head><body>
 <div id="app">
-<header><b>MIRA VALE</b><span>ORIGINSPHERE PRESENCE-LIFE EDITOR · LEVEL 63</span><div id="stateBadge">ASSISTED</div></header>
+<header><b>MIRA VALE</b><span>ORIGINSPHERE LIFE-PRESENCE EDITOR · LEVEL 63</span><div id="stateBadge">ASSISTED</div></header>
 <div id="view"><div id="hud">Heartbeat —<br>Freshness —<br>Authority: prepare &amp; remind</div></div>
 <section id="panel">
 <h3>WHAT THIS IS FOR</h3>
-<p style="font-size:13px;line-height:1.55;margin:6px 0">This editor is Mira Vale's <b>presence-life emulator</b>: it keeps her present, reachable, and ready in her Level 63 office even when you are away. Use it to set how present she is, pose her, tune her hologram, hear her brief, and export her state packet for other systems (Three.js, Unity, the private bridge).</p>
+<p style="font-size:13px;line-height:1.55;margin:6px 0">This editor is Mira Vale's <b>life-presence emulator</b>: it keeps her present, reachable, and ready in her Level 63 office even when you are away. Use it to set how present she is, pose her, tune her hologram, hear her brief, and export her state packet for other systems (Three.js, Unity, the private bridge).</p>
 <h3>HOW TO USE</h3>
 <ol style="font-size:13px;line-height:1.6;margin:6px 0;padding-left:20px">
 <li><b>Drag</b> on the scene to orbit, <b>pinch</b> to zoom.</li>
 <li><b>Presence state:</b> LIVE = you are here · ASSISTED = Mira prepares and reminds · SCHEDULED = next duty set · REMEMBERED = from verified memory · QUIET = reachable, do not interrupt · ABSENT = signal fading · REVOKED = presence withdrawn.</li>
 <li><b>Material:</b> PBR (realistic), CLAY (sculpt), WIREFRAME (rig), HOLO (projection).</li>
-<li><b>Life:</b> presence-life breathing and gaze, salute, portrait plane, spoken brief.</li>
+<li><b>Life:</b> life-presence breathing and gaze, salute, portrait plane, spoken brief.</li>
 <li><b>Joints / IK / Shader:</b> sliders pose her neck, arms, tablet hand, and hologram glow.</li>
 <li><b>State packet:</b> Export or Copy JSON to carry her exact pose and presence into another system; Import restores it.</li>
 </ol>
@@ -55,7 +55,7 @@ pre{background:#05060a;border:1px solid #ffffff22;border-radius:12px;padding:10p
 <h3>PRESENCE STATE</h3><div class="row" id="states"></div>
 <h3>MATERIAL</h3><div class="row" id="materials"></div>
 <h3>LIFE</h3><div class="row">
-<button id="lifeBtn" class="on">Presence-life: ON</button>
+<button id="lifeBtn" class="on">Life-presence: ON</button>
 <button id="speakBtn">Mira speaks brief</button>
 <button id="saluteBtn">Salute</button>
 <button id="portraitBtn">Portrait plane</button>
@@ -228,7 +228,7 @@ slider($('shader'),'Scanline freq',4,120,1,()=>S.shader.scan,v=>S.shader.scan=v)
 slider($('shader'),'Rim glow',0,3,.01,()=>S.shader.rim,v=>S.shader.rim=v);
 
 $('lifeBtn').onclick=e=>{S.life=!S.life;e.target.classList.toggle('on',S.life);
- e.target.textContent='Presence-life: '+(S.life?'ON':'OFF')};
+ e.target.textContent='Life-presence: '+(S.life?'ON':'OFF')};
 $('saluteBtn').onclick=()=>S.salute=1;
 $('portraitBtn').onclick=e=>{const on=portrait.material.opacity<.5;
  portrait.material.opacity=on?.96:0;e.target.classList.toggle('on',on)};
