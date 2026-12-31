@@ -220,6 +220,32 @@ layers outer+middle+inner (07) · sequence 1 · check 5B</pre>
 <p class="note">Every card is open to the public. Using one asks for nothing: no account, no name, no place. Where a resource could one day touch the real world — Bluetooth, location — it waits for your own tap and your own permission, and it can always be stopped.</p>
 </div></section>
 
+<section id="universe-grid"><div class="card">
+<h2>Grid of the Universe Standard v1.0</h2>
+<p><span class="badge">UGS-1.0 · Simulated standard · Nothing transmits</span></p>
+<p>The shield is now nailed to one fixed grid, so every picture, pulse, name tag, and record speaks the same language. This is the public reading of the standard; the full document is kept with the shield&rsquo;s papers.</p>
+<div class="grid">
+<article class="card"><h3>1 · The coordinate grid</h3><p>The centre is <b>Mira Vale&rsquo;s office</b> — every measurement starts at her desk and goes outward. Any point is named by <b>distance</b> in metres, <b>direction</b> 0–360&deg; from north, and <b>height angle</b> above or below the island. The circle is cut into <b>8 sectors</b> (N, NE, E, SE, S, SW, W, NW), and working distances run <b>25 to 5,000 metres, default 500</b> — the same circle as the Location Sweep. Times are shown in Houston time and stored in world time, so nothing is lost.</p></article>
+<article class="card"><h3>2 · The three layers</h3><p>Always in this order: <b>Outer Ozone Veil</b> (cyan, first meeting with the sky), <b>Spherical Complex</b> (violet, where pulses travel), <b>Capsule Guard</b> (gold, last guard before the office door). Each layer is plainly on or off, strength is one number from 0 to 100 percent, and clarity is only how see-through the picture is — it never changes the record.</p></article>
+<article class="card"><h3>3 · Bluetooth name tag, written in order</h3><p>The shield wears the open name <b>OZONE-SHELL-001</b>. Its state is written two ways that must agree: a readable note, and a short stamped line — <span class="mono">4F 5A 01 01 48 07 00 01 5B</span> — carrying version, strength, layers, sequence, and a check mark. A line that fails its check is thrown away, never guessed at. No place, person, or secret is ever announced. The numbers are placeholders until real hardware is built by hand.</p></article>
+<article class="card"><h3>4 · Transmissions</h3><p>Pulses are <b>pictured only</b>: drawn from Mira&rsquo;s office outward through the layers, named by sector and layer, and written in the on-page log. Named bands are the resonance tones <b>108 / 432 Hz</b>, future short-range targets near <b>2.4 GHz</b> and <b>6.5 GHz</b>, and ozone&rsquo;s own reference notes <b>701 / 1042 / 1103 cm&#8315;&#185;</b>. No radio signal is sent or received.</p></article>
+<article class="card"><h3>5 · Integrity</h3><p><b>INTEGRITY BEFORE JUDGEMENT</b> governs the whole grid: consent first, nothing hidden, no tracking or listening, every record naming where it came from and when, and a machine picture never standing as a verdict on a person. Simulated is called simulated; placeholder is called placeholder.</p></article>
+<article class="card"><h3>6 · Versioning</h3><p>This is <b>v1.0</b>, and the version travels inside every record. Small fixes clarify words; additions keep old records readable; only a change to the centre, layers, or stamped line earns a new major version — dated, described plainly, and never silent. A reader meeting a newer version sets the record aside rather than guessing.</p></article>
+</div>
+<h3 style="margin-top:20px">Does this page keep the standard? Tick and see</h3>
+<div id="ugsCheck">
+<label style="display:block;padding:10px 0;min-height:52px"><input type="checkbox" class="ugs" style="width:26px;height:26px;vertical-align:middle"> Measures from Mira Vale&rsquo;s office, in metres and degrees</label>
+<label style="display:block;padding:10px 0;min-height:52px"><input type="checkbox" class="ugs" style="width:26px;height:26px;vertical-align:middle"> Three layers in order, strength 0–100 percent</label>
+<label style="display:block;padding:10px 0;min-height:52px"><input type="checkbox" class="ugs" style="width:26px;height:26px;vertical-align:middle"> Open name OZONE-SHELL-001, or clearly called simulated</label>
+<label style="display:block;padding:10px 0;min-height:52px"><input type="checkbox" class="ugs" style="width:26px;height:26px;vertical-align:middle"> State written in order, check mark included</label>
+<label style="display:block;padding:10px 0;min-height:52px"><input type="checkbox" class="ugs" style="width:26px;height:26px;vertical-align:middle"> Only simulated pulses, and it says so</label>
+<label style="display:block;padding:10px 0;min-height:52px"><input type="checkbox" class="ugs" style="width:26px;height:26px;vertical-align:middle"> Consent before Bluetooth or location, with a way to stop</label>
+<label style="display:block;padding:10px 0;min-height:52px"><input type="checkbox" class="ugs" style="width:26px;height:26px;vertical-align:middle"> Placeholders and targets labelled honestly</label>
+<label style="display:block;padding:10px 0;min-height:52px"><input type="checkbox" class="ugs" style="width:26px;height:26px;vertical-align:middle"> Version number carried in every record</label>
+</div>
+<p class="readout" id="ugsStatus" aria-live="polite">0 of 8 kept. The standard stands whether ticked or not — the ticks are yours alone and stay on this page.</p>
+</div></section>
+
 <section>
 <div class="card">
 <h2>Honest words</h2>
@@ -531,6 +557,17 @@ document.getElementById("bleLook").addEventListener("click",async()=>{
     rippleStart=performance.now();
     status.textContent="A ripple runs from Mira Vale's office through every thread of the mesh. Simulated only — nothing was sent anywhere.";
   });
+})();
+
+// Grid of the Universe Standard v1.0 checklist (on-page only, nothing recorded)
+(function(){
+  var boxes=document.querySelectorAll(".ugs"), out=document.getElementById("ugsStatus");
+  if(!boxes.length||!out) return;
+  function update(){
+    var n=0; boxes.forEach(function(b){ if(b.checked) n++; });
+    out.textContent=n+" of "+boxes.length+" kept."+(n===boxes.length?" That is the whole standard — UGS-1.0, kept in full.":" The standard stands whether ticked or not — the ticks are yours alone and stay on this page.");
+  }
+  boxes.forEach(function(b){ b.addEventListener("change",update); });
 })();
 </script>
 </body>
