@@ -47,6 +47,14 @@ pre{background:#05060a;border:1px solid #ffffff22;border-radius:12px;padding:10p
 Sight <span id="mSight">—</span><br>Sound <span id="mSound">—</span><br>
 Touch <span id="mTouch">—</span><br>Air <span id="mAir">—</span><br>Taste <span id="mTaste">—</span>
 </div>
+
+<h3>EMULATED LIFE</h3>
+<p style="font-size:13px;line-height:1.55;margin:6px 0">Altitude wind rises as your view climbs the tower. The omni-lens widens your receptive field. Threshold crossings answer through touch.</p>
+<div class="row">
+<button id="windBtn">Altitude wind · off</button>
+<button id="lensBtn">Omni-lens · normal</button>
+</div>
+<label><span>Omni-lens field</span><input id="lensRange" type="range" min="40" max="110" step="1" value="45"><output id="lensOut">45°</output></label>
 <h3>STATE PACKET</h3><div class="row">
 <button id="exportBtn">Export JSON</button><button id="copyBtn">Copy JSON</button>
 </div>
@@ -305,6 +313,35 @@ document.getElementById('senseTaste').onclick=e=>{
 // Senses drive the island: sight->capsule glow, sound->spine, touch->bob,
 // air->ozone band, taste->sign warmth. Applied in animate via window hook.
 window.__sense=SENSE;
+
+
+// Emulated life: altitude wind audio, omni-lens field, threshold touch
+let windCtx=null,windOsc=null,windGain=null,windFilter=null;
+document.getElementById('windBtn').onclick=e=>{
+ if(!windCtx){windCtx=new AudioContext();
+  windOsc=windCtx.createOscillator();windOsc.type='sawtooth';
+  windFilter=windCtx.createBiquadFilter();windFilter.type='bandpass';
+  windFilter.Q.value=6;windGain=windCtx.createGain();windGain.gain.value=0;
+  windOsc.connect(windFilter).connect(windGain).connect(windCtx.destination);
+  windOsc.start()}
+ const on=e.target.classList.toggle('on');
+ e.target.textContent='Altitude wind · '+(on?'on':'off');
+ windGain.gain.linearRampToValueAtTime(on?.045:0,windCtx.currentTime+.6);
+ if(on&&navigator.vibrate)navigator.vibrate([30,60,30])};
+const lensRange=document.getElementById('lensRange');
+lensRange.oninput=()=>{camera.fov=+lensRange.value;camera.updateProjectionMatrix();
+ document.getElementById('lensOut').textContent=lensRange.value+'°'};
+document.getElementById('lensBtn').onclick=e=>{
+ const wide=camera.fov<90;camera.fov=wide?100:45;lensRange.value=camera.fov;
+ camera.updateProjectionMatrix();
+ document.getElementById('lensOut').textContent=camera.fov+'°';
+ e.target.classList.toggle('on',wide);
+ e.target.textContent='Omni-lens · '+(wide?'wide':'normal');
+ if(navigator.vibrate)navigator.vibrate(wide?[20,40,60]:40)};
+setInterval(()=>{if(windCtx&&windGain.gain.value>0){
+ const alt=Math.max(0,Math.min(1,camera.position.y/62));
+ windOsc.frequency.value=55+alt*220;
+ windFilter.frequency.value=300+alt*1400}},200);
 
 function resize(){const w=view.clientWidth,h=view.clientHeight;
  renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
