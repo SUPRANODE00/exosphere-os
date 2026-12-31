@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capsule Earth — Ozone Protection Layer & S𖤐S Island</title>
+<meta name="description" content="Capsule Earth: explore the planet, its ozone protection layer, and the S Supratower floating island stationed inside it.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#02040a;color:#f3ead8;font-family:system-ui,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-rows:52px 1fr 40dvh;height:100dvh}
+header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#070b16;border-bottom:1px solid #c9a22755}
+header b{letter-spacing:.12em}header span{color:#7fd4ff;font-size:12px}
+#badge{margin-left:auto;background:#0a2a44;border:1px solid #7fd4ff;border-radius:999px;padding:6px 12px;font-size:12px}
+#view{position:relative;min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;left:10px;top:10px;background:#000a;border:1px solid #7fd4ff66;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.55;pointer-events:none}
+#panel{overflow:auto;background:#070b16;border-top:1px solid #c9a22755;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+h3{margin:14px 0 6px;color:#c9a227;font-size:13px;letter-spacing:.12em}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #7fd4ff88;background:#101a2c;color:#f3ead8;font-size:14px}
+button.on{background:#0a2a44;border-color:#7fd4ff}
+label{display:grid;grid-template-columns:140px 1fr 56px;align-items:center;gap:8px;min-height:44px;font-size:13px}
+input[type=range]{width:100%;height:36px;accent-color:#7fd4ff}
+p{font-size:13px;line-height:1.55}
+@media(min-width:900px){#app{grid-template-rows:52px 1fr;grid-template-columns:1fr 360px}header{grid-column:1/3}#panel{border-top:0;border-left:1px solid #c9a22755}}
+</style></head><body>
+<div id="app">
+<header><b>CAPSULE EARTH</b><span>OZONE PROTECTION LAYER · S𖤐S ISLAND</span><div id="badge">SHIELD INTACT</div></header>
+<div id="view"><div id="hud">Planet Earth · procedural<br>Ozone layer 15–35 km<br>S𖤐S Island stationed inside</div></div>
+<section id="panel">
+<p>Our own planet viewer. Drag to turn the Earth, pinch to descend. The blue shell is the <b>ozone protection layer</b> — the shield that absorbs the Sun's harshest light. Inside it floats the <b>S𖤐S Supratower island</b>, sealed in its capsule, Mira Vale on duty at Level 63.</p>
+<h3>LAYERS</h3><div class="row" id="layers"></div>
+<h3>JOURNEY</h3><div class="row">
+<button data-go="planet">Whole planet</button><button data-go="ozone">Ozone layer</button>
+<button data-go="island">S𖤐S Island</button><button data-go="orbit" id="orbitBtn">Auto-orbit</button>
+</div>
+<h3>SKY</h3><div id="sky"></div>
+<h3>PLACES</h3><div class="row" id="places"></div>
+<p id="placeNote">Tap a place to fly there.</p>
+</section></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const S={orbit:false,sun:.6,ozone:1,clouds:.7,
+ layers:{ozone:true,clouds:true,island:true,labels:true,mesh:true}};
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x02040a);
+const camera=new THREE.PerspectiveCamera(45,1,.1,500);camera.position.set(0,14,42);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.minDistance=13;controls.maxDistance=90;
+const sunLight=new THREE.DirectionalLight(0xfff2d8,2.6);scene.add(sunLight);
+scene.add(new THREE.AmbientLight(0x334466,.9));
+function mesh(g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o}
+// Procedural Earth: shader continents, oceans, ice, terminator
+const earthMat=new THREE.ShaderMaterial({
+ uniforms:{uSun:{value:new THREE.Vector3(1,.4,.6).normalize()},uTime:{value:0}},
+ vertexShader:`varying vec3 vP;varying vec3 vN;
+  void main(){vP=normalize(position);vN=normalize(mat3(modelMatrix)*normal);
+  gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform vec3 uSun;uniform float uTime;varying vec3 vP;varying vec3 vN;
+  float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+  float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),
+   mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+   mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),
+   mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  void main(){float n=noise(vP*3.1)*.55+noise(vP*7.3)*.3+noise(vP*16.)*.15;
+  float land=smoothstep(.52,.56,n);
+  vec3 ocean=mix(vec3(.015,.09,.28),vec3(.03,.22,.48),n);
+  vec3 ground=mix(vec3(.08,.28,.1),vec3(.55,.44,.24),noise(vP*11.));
+  vec3 col=mix(ocean,ground,land);
+  float ice=smoothstep(.86,.94,abs(vP.y));col=mix(col,vec3(.92,.96,1.),ice);
+  float day=clamp(dot(normalize(vN),uSun)*1.4+.25,.06,1.15);
+  float city=(1.-day)*land*step(.93,hash(floor(vP*90.)))*1.4;
+  col=col*day+vec3(1.,.8,.45)*city;
+  gl_FragColor=vec4(col,1.);}`});
+const earth=mesh(new THREE.SphereGeometry(10,72,54),earthMat);scene.add(earth);
+// Clouds shell
+const cloudMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+ uniforms:{uTime:{value:0},uAmt:{value:.7}},
+ vertexShader:`varying vec3 vP;void main(){vP=normalize(position);
+  gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float uTime,uAmt;varying vec3 vP;
+  float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+  float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),
+   mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+   mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),
+   mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  void main(){float n=noise(vP*5.+vec3(uTime*.008,0.,0.))*.6+noise(vP*12.)*.4;
+  float a=smoothstep(.58,.78,n)*uAmt*.85;
+  gl_FragColor=vec4(vec3(1.),a);}`});
+const clouds=mesh(new THREE.SphereGeometry(10.14,64,48),cloudMat);scene.add(clouds);
+// Ozone protection layer shell + mesh
+const ozoneMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+ side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
+ uniforms:{uTime:{value:0},uGlow:{value:1}},
+ vertexShader:`varying vec3 vN;varying vec3 vV;varying vec3 vP;
+  void main(){vP=normalize(position);vec4 wp=modelMatrix*vec4(position,1.);
+  vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-wp.xyz);
+  gl_Position=projectionMatrix*viewMatrix*wp;}`,
+ fragmentShader:`uniform float uTime,uGlow;varying vec3 vN;varying vec3 vV;varying vec3 vP;
+  void main(){float fres=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.4);
+  float band=.75+.25*sin(vP.y*26.-uTime*.7);
+  vec3 col=mix(vec3(.1,.45,1.),vec3(.35,.85,1.),band);
+  gl_FragColor=vec4(col*uGlow,clamp(fres*.9+.06,0.,.95)*uGlow);}`});
+const ozone=mesh(new THREE.SphereGeometry(10.85,64,48),ozoneMat);scene.add(ozone);
+const ozoneMesh=mesh(new THREE.SphereGeometry(11.05,36,24),
+ new THREE.MeshBasicMaterial({color:0x66c7ff,wireframe:true,transparent:true,opacity:.1}));
+scene.add(ozoneMesh);
+// Atmosphere rim
+const atmo=mesh(new THREE.SphereGeometry(11.7,48,36),
+ new THREE.MeshBasicMaterial({color:0x2b6cff,transparent:true,opacity:.07,
+ side:THREE.BackSide,blending:THREE.AdditiveBlending}));scene.add(atmo);
+// Stars
+const sg=new THREE.BufferGeometry(),sp=[];
+for(let i=0;i<2400;i++){const v=new THREE.Vector3().randomDirection()
+ .multiplyScalar(120+Math.random()*90);sp.push(v.x,v.y,v.z)}
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.5,transparent:true,opacity:.85})));
+// S island stationed inside ozone shell (exaggerated scale, labeled as such)
+const island=new THREE.Group();
+const isleTop=mesh(new THREE.CylinderGeometry(1.5,1.15,.22,36),
+ new THREE.MeshStandardMaterial({color:0x1d2b1e,roughness:.9}));island.add(isleTop);
+const isleRock=mesh(new THREE.ConeGeometry(1.15,1.5,36),
+ new THREE.MeshStandardMaterial({color:0x2a2118,roughness:1,flatShading:true}),0,-.85,0);
+isleRock.rotation.x=Math.PI;island.add(isleRock);
+const tower=mesh(new THREE.CylinderGeometry(.1,.2,1.9,10),
+ new THREE.MeshStandardMaterial({color:0x16233f,roughness:.3,metalness:.5}),0,1.05,0);
+island.add(tower);
+const spine=mesh(new THREE.BoxGeometry(.045,1.8,.03),
+ new THREE.MeshBasicMaterial({color:0xff2233}),0,1.05,.19);island.add(spine);
+const signBand=mesh(new THREE.TorusGeometry(.24,.035,8,32),
+ new THREE.MeshBasicMaterial({color:0xffb84d}),0,1.25,0);
+signBand.rotation.x=Math.PI/2;island.add(signBand);
+const beacon=mesh(new THREE.SphereGeometry(.07,12,10),
+ new THREE.MeshBasicMaterial({color:0xff2233}),0,2.08,0);island.add(beacon);
+const capsule=mesh(new THREE.SphereGeometry(1.95,28,20),
+ new THREE.MeshBasicMaterial({color:0x66c7ff,wireframe:true,transparent:true,opacity:.22}),
+ 0,.45,0);island.add(capsule);
+island.position.set(6.4,8.6,5.2);island.lookAt(12.8,17.2,10.4);
+island.rotateX(Math.PI/2);scene.add(island);
+// Labels as sprites
+function label(text,pos,color='#f3ead8'){const c=document.createElement('canvas');
+ c.width=512;c.height=96;const x=c.getContext('2d');
+ x.font='600 40px system-ui';x.textAlign='center';
+ x.shadowColor='#000';x.shadowBlur=10;x.fillStyle=color;
+ x.fillText(text,256,58);
+ const t=new THREE.CanvasTexture(c);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));
+ sp.scale.set(7,1.3,1);sp.position.copy(pos);scene.add(sp);return sp}
+const labels=new THREE.Group();scene.add(labels);
+labels.add(label('OZONE PROTECTION LAYER',new THREE.Vector3(-9,10.5,4),'#7fd4ff'));
+labels.add(label('S𖤐S ISLAND',island.position.clone().add(new THREE.Vector3(0,3.4,0)),'#e8c766'));
+labels.add(label('EARTH',new THREE.Vector3(0,-12.6,0)));
+// UI
+const $=id=>document.getElementById(id);
+Object.keys(S.layers).forEach(k=>{const b=document.createElement('button');
+ b.textContent=k;b.classList.add('on');
+ b.onclick=()=>{S.layers[k]=!S.layers[k];b.classList.toggle('on',S.layers[k]);
+  ({ozone,clouds,island,labels,mesh:ozoneMesh})[k].visible=S.layers[k]};
+ $('layers').appendChild(b)});
+function slider(el,label,min,max,step,get,set){const l=document.createElement('label');
+ l.innerHTML=`<span>${label}</span>`;const i=document.createElement('input');
+ i.type='range';i.min=min;i.max=max;i.step=step;i.value=get();
+ const o=document.createElement('output');o.textContent=(+i.value).toFixed(1);
+ i.oninput=()=>{set(+i.value);o.textContent=(+i.value).toFixed(1)};
+ l.append(i,o);el.appendChild(l)}
+slider($('sky'),'Sun angle',0,6.28,.05,()=>S.sun,v=>S.sun=v);
+slider($('sky'),'Ozone glow',0,2,.05,()=>S.ozone,v=>S.ozone=v);
+slider($('sky'),'Clouds',0,1,.05,()=>S.clouds,v=>S.clouds=v);
+let fly=null;
+function flyTo(pos,target){fly={p0:camera.position.clone(),p1:pos,
+ t0:controls.target.clone(),t1:target,start:performance.now()}}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+ const g=b.dataset.go;
+ if(g==='planet')flyTo(new THREE.Vector3(0,14,42),new THREE.Vector3());
+ if(g==='ozone')flyTo(new THREE.Vector3(-16,13,24),new THREE.Vector3());
+ if(g==='island')flyTo(island.position.clone().add(new THREE.Vector3(4.5,3,6)),
+  island.position.clone());
+ if(g==='orbit'){S.orbit=!S.orbit;b.classList.toggle('on',S.orbit)}});
+const PLACES={'Houston':[29.76,-95.37],'S𖤐S Island':null,'North Pole':[90,0],
+ 'Equator':[0,0],'Houston Council':[29.76,-95.37]};
+Object.keys(PLACES).forEach(name=>{const b=document.createElement('button');
+ b.textContent=name;b.onclick=()=>{
+  if(!PLACES[name]){flyTo(island.position.clone().add(new THREE.Vector3(4.5,3,6)),
+   island.position.clone());
+   $('placeNote').textContent='S𖤐S Island — floating inside the ozone protection layer, Mira Vale on duty.';return}
+  const[lat,lon]=PLACES[name],phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/180;
+  const p=new THREE.Vector3(-24*Math.sin(phi)*Math.cos(theta),
+   24*Math.cos(phi),24*Math.sin(phi)*Math.sin(theta));
+  flyTo(p,new THREE.Vector3());
+  $('placeNote').textContent=name+' — '+lat+'°, '+lon+'°. Procedural planet; positions are illustrative.'};
+ $('places').appendChild(b)});
+function resize(){const w=view.clientWidth,h=view.clientHeight;
+ renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+ earth.rotation.y=t*.02;clouds.rotation.y=t*.026;
+ ozoneMat.uniforms.uTime.value=t;ozoneMat.uniforms.uGlow.value=S.ozone;
+ cloudMat.uniforms.uTime.value=t;cloudMat.uniforms.uAmt.value=S.clouds;
+ ozoneMesh.rotation.y=-t*.012;
+ const sunDir=new THREE.Vector3(Math.cos(S.sun),.42,Math.sin(S.sun)).normalize();
+ earthMat.uniforms.uSun.value.copy(sunDir);
+ sunLight.position.copy(sunDir).multiplyScalar(60);
+ island.position.y=8.6+Math.sin(t*.6)*.14;
+ capsule.rotation.y=t*.25;
+ beacon.material.color.setHSL(0,1,.3+.3*Math.abs(Math.sin(t*2.4)));
+ if(fly){const k=Math.min(1,(performance.now()-fly.start)/1600),
+  e=k*k*(3-2*k);
+  camera.position.lerpVectors(fly.p0,fly.p1,e);
+  controls.target.lerpVectors(fly.t0,fly.t1,e);
+  if(k>=1)fly=null}
+ controls.autoRotate=S.orbit;controls.autoRotateSpeed=.6;controls.update();
+ renderer.render(scene,camera)}
+animate();
+</script></body></html>
