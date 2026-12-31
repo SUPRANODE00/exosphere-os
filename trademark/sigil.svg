@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="D3M13N CAPSULECRAFT sigil">
+<title>D3M13N CAPSULECRAFT sigil</title>
+<rect width="600" height="600" fill="#000000"/>
+<!-- twin pillars -->
+<rect x="118" y="150" width="26" height="300" fill="#d4af37"/>
+<rect x="456" y="150" width="26" height="300" fill="#d4af37"/>
+<rect x="106" y="132" width="50" height="18" fill="#c1122f"/>
+<rect x="444" y="132" width="50" height="18" fill="#c1122f"/>
+<rect x="106" y="450" width="50" height="18" fill="#c1122f"/>
+<rect x="444" y="450" width="50" height="18" fill="#c1122f"/>
+<!-- serpent ring -->
+<circle cx="300" cy="300" r="168" fill="none" stroke="#d4af37" stroke-width="14" stroke-dasharray="26 10" stroke-linecap="round"/>
+<polygon points="300,104 322,140 278,140" fill="#c1122f"/>
+<circle cx="300" cy="126" r="5" fill="#000000"/>
+<!-- capsule oval -->
+<ellipse cx="300" cy="300" rx="118" ry="168" fill="none" stroke="#c1122f" stroke-width="10"/>
+<line x1="182" y1="300" x2="418" y2="300" stroke="#c1122f" stroke-width="6"/>
+<!-- pentagram star -->
+<polygon points="300.0,196.0 361.1,384.1 201.1,267.9 398.9,267.9 238.9,384.1" fill="none" stroke="#d4af37" stroke-width="9" stroke-linejoin="round"/>
+<circle cx="300" cy="300" r="16" fill="#c1122f"/>
+<circle cx="300" cy="300" r="6" fill="#000000"/>
+<!-- three marks for D3 -->
+<circle cx="252" cy="512" r="9" fill="#d4af37"/><circle cx="300" cy="512" r="9" fill="#c1122f"/><circle cx="348" cy="512" r="9" fill="#d4af37"/>
+</svg>
