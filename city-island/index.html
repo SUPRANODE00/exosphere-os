@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>S𖤐S City Island — Hovercraft Time-Bubble in the Ozone</title>
+<meta name="description" content="A city-type floating island hovercraft sealed in a time-bubble inside Earth's ozone layer, aligned to the spherical 3D-4D grid.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#02040a;color:#f3ead8;font-family:system-ui,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-rows:52px 1fr 42dvh;height:100dvh}
+header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#070b16;border-bottom:1px solid #c9a22755}
+header b{letter-spacing:.1em}header span{color:#7fd4ff;font-size:12px}
+#badge{margin-left:auto;background:#0a2a44;border:1px solid #7fd4ff;border-radius:999px;padding:6px 12px;font-size:12px}
+#view{position:relative;min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;left:10px;top:10px;background:#000a;border:1px solid #7fd4ff66;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.55;pointer-events:none}
+#panel{overflow:auto;background:#070b16;border-top:1px solid #c9a22755;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+h3{margin:14px 0 6px;color:#c9a227;font-size:13px;letter-spacing:.12em}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #7fd4ff88;background:#101a2c;color:#f3ead8;font-size:14px}
+button.on{background:#7a1020;border-color:#e8c766}
+label{display:grid;grid-template-columns:140px 1fr 56px;align-items:center;gap:8px;min-height:44px;font-size:13px}
+input[type=range]{width:100%;height:36px;accent-color:#7fd4ff}
+p{font-size:13px;line-height:1.55}
+figure{margin:10px 0}figure img{width:100%;border-radius:14px;border:1px solid #c9a22755}
+figcaption{font-size:12px;color:#cbbd97;margin-top:6px}
+@media(min-width:900px){#app{grid-template-rows:52px 1fr;grid-template-columns:1fr 370px}header{grid-column:1/3}#panel{border-top:0;border-left:1px solid #c9a22755}}
+</style></head><body>
+<div id="app">
+<header><b>S𖤐S CITY ISLAND</b><span>HOVERCRAFT TIME-BUBBLE · OZONE GRID</span><div id="badge">TIME SEALED</div></header>
+<div id="view"><div id="hud">Spherical grid aligned<br>Time-bubble sealed<br>City life emulated</div></div>
+<section id="panel">
+<p>A city-type island hovercraft, universe-contained inside its own <b>time-bubble</b>, stationed in Earth's ozone layer and aligned to the standardized spherical grid — latitude, longitude, altitude, and time. The Supratower anchors the city; Mira Vale keeps its calendar; districts, bridges, gardens, and falls live inside the seal.</p>
+<figure><img src="objective.webp" alt="City island objective concept">
+<figcaption>The objective: city island in its time-bubble above Earth's horizon.</figcaption></figure>
+<h3>TIME-BUBBLE</h3><div id="timeCtl"></div>
+<div class="row"><button id="pauseBtn">Hold time</button>
+<button id="dawnBtn">Dawn cycle</button><button id="orbitBtn">Auto-orbit</button></div>
+<h3>GRID &amp; LAYERS</h3><div class="row" id="layers"></div>
+<h3>HOVERCRAFT</h3><div id="hoverCtl"></div>
+<h3>CAMERA</h3><div class="row">
+<button data-cam="city">Whole city</button><button data-cam="tower">Supratower</button>
+<button data-cam="grid">Grid alignment</button><button data-cam="horizon">Earth horizon</button>
+</div>
+</section></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const S={timeSpeed:1,bubbleR:26,hover:1,drift:.4,orbit:false,paused:false,dawn:false,
+ layers:{grid:true,bubble:true,city:true,earth:true,traffic:true}};
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x02040a);
+scene.fog=new THREE.Fog(0x02040a,90,260);
+const camera=new THREE.PerspectiveCamera(45,1,.1,600);camera.position.set(30,20,44);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,7,0);controls.enableDamping=true;
+const sun=new THREE.DirectionalLight(0xffe6bb,2.6);sun.position.set(50,60,30);scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x140a1e,1.1));
+function mesh(g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o}
+const M={glass:new THREE.MeshStandardMaterial({color:0x16233f,roughness:.3,metalness:.5}),
+ steel:new THREE.MeshStandardMaterial({color:0x8b93a5,roughness:.4,metalness:.8}),
+ gold:new THREE.MeshStandardMaterial({color:0xc9a227,metalness:.85,roughness:.3}),
+ dark:new THREE.MeshStandardMaterial({color:0x0d1018,roughness:.7}),
+ green:new THREE.MeshStandardMaterial({color:0x1d2b1e,roughness:.9}),
+ rock:new THREE.MeshStandardMaterial({color:0x2a2118,roughness:1,flatShading:true})};
+// Earth horizon far below + cloud sea
+const earthG=new THREE.Group();scene.add(earthG);
+const earth=mesh(new THREE.SphereGeometry(160,48,36),
+ new THREE.MeshStandardMaterial({color:0x0a2a55,roughness:.6}),0,-178,0);
+earthG.add(earth);
+for(let i=0;i<60;i++){const a=Math.random()*6.28,r=30+Math.random()*90;
+ const cloud=mesh(new THREE.SphereGeometry(4+Math.random()*7,14,10),
+  new THREE.MeshStandardMaterial({color:0xdfe9f5,transparent:true,opacity:.45,roughness:1}),
+  Math.cos(a)*r,-24-Math.random()*8,Math.sin(a)*r);
+ cloud.scale.y=.3;earthG.add(cloud)}
+const sg=new THREE.BufferGeometry(),sp=[];
+for(let i=0;i<2200;i++){const v=new THREE.Vector3().randomDirection()
+ .multiplyScalar(150+Math.random()*90);sp.push(v.x,Math.abs(v.y)*.7+6,v.z)}
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.6,transparent:true,opacity:.85})));
+// Spherical coordinate grid: latitude rings, longitude meridians, altitude shells
+const grid=new THREE.Group();scene.add(grid);
+for(let lat=-75;lat<=75;lat+=15){const phi=lat*Math.PI/180,r=30*Math.cos(phi);
+ const ring=mesh(new THREE.TorusGeometry(Math.max(r,.1),.035,6,120),
+  new THREE.MeshBasicMaterial({color:lat===0?0xffb84d:0x2b6cff,transparent:true,opacity:lat===0?.85:.4}),
+  0,7+30*Math.sin(phi),0);ring.rotation.x=Math.PI/2;grid.add(ring)}
+for(let lon=0;lon<180;lon+=15){const ring=mesh(new THREE.TorusGeometry(30,.03,6,140),
+  new THREE.MeshBasicMaterial({color:0x2b6cff,transparent:true,opacity:.32}),0,7,0);
+ ring.rotation.y=lon*Math.PI/180;grid.add(ring)}
+[18,24,36].forEach(r=>{const shell=mesh(new THREE.SphereGeometry(r,28,18),
+ new THREE.MeshBasicMaterial({color:0x66c7ff,wireframe:true,transparent:true,opacity:.07}),0,7,0);
+ grid.add(shell)});
+// Time axis: 4D rings rising through the bubble
+const timeRings=[];
+for(let i=0;i<7;i++){const ring=mesh(new THREE.TorusGeometry(4+i*2.6,.05,8,90),
+ new THREE.MeshBasicMaterial({color:0xc9a227,transparent:true,opacity:.5-i*.05}),
+ 0,7,0);ring.rotation.x=Math.PI/2;grid.add(ring);timeRings.push(ring)}
+// Time-bubble shell
+const bubbleMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+ side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
+ uniforms:{uTime:{value:0},uGlow:{value:1}},
+ vertexShader:`varying vec3 vN;varying vec3 vV;varying vec3 vP;
+  void main(){vP=normalize(position);vec4 wp=modelMatrix*vec4(position,1.);
+  vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-wp.xyz);
+  gl_Position=projectionMatrix*viewMatrix*wp;}`,
+ fragmentShader:`uniform float uTime,uGlow;varying vec3 vN;varying vec3 vV;varying vec3 vP;
+  void main(){float fres=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.5);
+  float lat=sin(asin(clamp(vP.y,-1.,1.))*36.+uTime*.6)*.5+.5;
+  float lon=sin(atan(vP.x,vP.z)*36.-uTime*.4)*.5+.5;
+  float g=smoothstep(.96,1.,max(lat,lon))*.4;
+  vec3 col=mix(vec3(.1,.45,1.),vec3(1.,.72,.3),g);
+  gl_FragColor=vec4(col*uGlow,clamp(fres*.9+g,.03,.95));}`});
+const bubble=mesh(new THREE.SphereGeometry(1,64,48),bubbleMat,0,7,0);
+bubble.scale.setScalar(S.bubbleR);scene.add(bubble);
+// City island hovercraft
+const city=new THREE.Group();scene.add(city);
+const isle=mesh(new THREE.CylinderGeometry(15,11.5,2,48),M.green,0,-1,0);city.add(isle);
+const rock=mesh(new THREE.ConeGeometry(11.5,13,48),M.rock,0,-8.4,0);
+rock.rotation.x=Math.PI;city.add(rock);
+const rim=mesh(new THREE.TorusGeometry(15,.2,10,90),
+ new THREE.MeshBasicMaterial({color:0xc9a227}),0,-.05,0);
+rim.rotation.x=Math.PI/2;city.add(rim);
+// Districts: ring of buildings, bridges, gardens
+const windows=[];
+for(let i=0;i<130;i++){const a=Math.random()*6.28,r=3.6+Math.random()*10.6;
+ if(r<4.4&&Math.random()<.7)continue;
+ const h=1+Math.random()*Math.random()*6.5,w=.55+Math.random()*.8;
+ const b=mesh(new THREE.BoxGeometry(w,h,w),Math.random()<.25?M.steel:M.glass,
+  Math.cos(a)*r,h/2,Math.sin(a)*r);b.rotation.y=-a;city.add(b);
+ if(Math.random()<.6){const lit=mesh(new THREE.PlaneGeometry(w*.7,h*.7),
+  new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.35}),
+  Math.cos(a)*(r+w*.51),h/2,Math.sin(a)*(r+w*.51));
+  lit.rotation.y=-a+Math.PI/2;city.add(lit);windows.push(lit)}}
+for(let i=0;i<90;i++){const a=Math.random()*6.28,r=4+Math.random()*10.4;
+ const tree=mesh(new THREE.ConeGeometry(.3,1.3,7),
+  new THREE.MeshStandardMaterial({color:0x1f4d2a,roughness:.9}),
+  Math.cos(a)*r,.65,Math.sin(a)*r);city.add(tree)}
+[0,1,2].forEach(i=>{const a=i/3*6.28+.6;
+ const bridge=mesh(new THREE.BoxGeometry(9,.28,1.1),M.steel,
+  Math.cos(a)*8,1.6,Math.sin(a)*8);bridge.rotation.y=-a;city.add(bridge)});
+// Supratower anchor
+const tower=mesh(new THREE.CylinderGeometry(1.1,2.1,19,14),M.glass,0,9.5,0);city.add(tower);
+const spine=mesh(new THREE.BoxGeometry(.3,18,.16),
+ new THREE.MeshBasicMaterial({color:0xff2233}),0,9.5,1.55);city.add(spine);
+const sign=mesh(new THREE.TorusGeometry(1.65,.16,10,44),
+ new THREE.MeshBasicMaterial({color:0xffb84d}),0,11.4,0);
+sign.rotation.x=Math.PI/2;city.add(sign);
+const officeGlow=mesh(new THREE.CylinderGeometry(1.35,1.35,.8,14),
+ new THREE.MeshStandardMaterial({color:0x3a2a10,emissive:0xc9a227,emissiveIntensity:.8}),
+ 0,12.3,0);city.add(officeGlow);
+const spire=mesh(new THREE.ConeGeometry(.5,3.4,8),M.steel,0,20.6,0);city.add(spire);
+const beacon=mesh(new THREE.SphereGeometry(.3,14,10),
+ new THREE.MeshBasicMaterial({color:0xff2233}),0,22.5,0);city.add(beacon);
+// Hovercraft thrusters under island
+const thrusters=[];
+for(let i=0;i<6;i++){const a=i/6*6.28;
+ const th=mesh(new THREE.ConeGeometry(.9,3.6,18),
+  new THREE.MeshBasicMaterial({color:0x66c7ff,transparent:true,opacity:.4,
+  blending:THREE.AdditiveBlending,depthWrite:false}),
+  Math.cos(a)*8.5,-4.6,Math.sin(a)*8.5);th.rotation.x=Math.PI;
+ city.add(th);thrusters.push(th);
+ const nozzle=mesh(new THREE.CylinderGeometry(.55,.75,.7,14),M.steel,
+  Math.cos(a)*8.5,-2.6,Math.sin(a)*8.5);city.add(nozzle)}
+// Falls + ring traffic
+const falls=[];
+for(let i=0;i<6;i++){const a=i/6*6.28+.3;
+ const fall=mesh(new THREE.PlaneGeometry(.9,11),
+  new THREE.MeshBasicMaterial({color:0x7fd4ff,transparent:true,opacity:.38,side:THREE.DoubleSide}),
+  Math.cos(a)*14,-5.5,Math.sin(a)*14);fall.rotation.y=-a+Math.PI/2;
+ city.add(fall);falls.push(fall)}
+const traffic=new THREE.Group();scene.add(traffic);
+const flyers=[];
+for(let i=0;i<22;i++){const f=mesh(new THREE.BoxGeometry(.7,.16,.3),
+ new THREE.MeshBasicMaterial({color:i%3?0xffd9a0:0x7fd4ff}));
+ f.userData={r:17+Math.random()*6,h:2+Math.random()*9,a:Math.random()*6.28,
+  v:(.12+Math.random()*.15)*(i%2?1:-1)};traffic.add(f);flyers.push(f)}
+// UI
+const $=id=>document.getElementById(id);
+function slider(el,label,min,max,step,get,set){const l=document.createElement('label');
+ l.innerHTML=`<span>${label}</span>`;const i=document.createElement('input');
+ i.type='range';i.min=min;i.max=max;i.step=step;i.value=get();
+ const o=document.createElement('output');o.textContent=(+i.value).toFixed(1);
+ i.oninput=()=>{set(+i.value);o.textContent=(+i.value).toFixed(1)};
+ l.append(i,o);el.appendChild(l)}
+slider($('timeCtl'),'Time flow',0,3,.05,()=>S.timeSpeed,v=>S.timeSpeed=v);
+slider($('timeCtl'),'Bubble radius',18,38,.5,()=>S.bubbleR,v=>S.bubbleR=v);
+slider($('hoverCtl'),'Hover lift',0,2.5,.05,()=>S.hover,v=>S.hover=v);
+slider($('hoverCtl'),'Grid drift',0,2,.05,()=>S.drift,v=>S.drift=v);
+$('pauseBtn').onclick=e=>{S.paused=!S.paused;e.target.classList.toggle('on',S.paused);
+ e.target.textContent=S.paused?'Release time':'Hold time';
+ $('badge').textContent=S.paused?'TIME HELD':'TIME SEALED'};
+$('dawnBtn').onclick=e=>{S.dawn=!S.dawn;e.target.classList.toggle('on',S.dawn)};
+$('orbitBtn').onclick=e=>{S.orbit=!S.orbit;e.target.classList.toggle('on',S.orbit)};
+Object.keys(S.layers).forEach(k=>{const b=document.createElement('button');
+ b.textContent=k;b.classList.add('on');
+ b.onclick=()=>{S.layers[k]=!S.layers[k];b.classList.toggle('on',S.layers[k]);
+  ({grid,bubble,city,earth:earthG,traffic})[k].visible=S.layers[k]};
+ $('layers').appendChild(b)});
+let fly=null;
+function flyTo(p,t){fly={p0:camera.position.clone(),p1:p,t0:controls.target.clone(),
+ t1:t,start:performance.now()}}
+document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{
+ const c=b.dataset.cam;
+ if(c==='city')flyTo(new THREE.Vector3(30,20,44),new THREE.Vector3(0,7,0));
+ if(c==='tower')flyTo(new THREE.Vector3(13,15,19),new THREE.Vector3(0,11,0));
+ if(c==='grid')flyTo(new THREE.Vector3(0,58,38),new THREE.Vector3(0,7,0));
+ if(c==='horizon')flyTo(new THREE.Vector3(-38,6,30),new THREE.Vector3(0,9,0))});
+function resize(){const w=view.clientWidth,h=view.clientHeight;
+ renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();let simT=0,hudT=0;
+function animate(){requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05),t=clock.getElapsedTime();
+ if(!S.paused)simT+=dt*S.timeSpeed;
+ bubble.scale.setScalar(S.bubbleR*(1+Math.sin(simT*.8)*.006));
+ bubbleMat.uniforms.uTime.value=simT;
+ grid.rotation.y=simT*.02*S.drift;
+ timeRings.forEach((r,i)=>{r.position.y=7+Math.sin(simT*.7-i*.8)*2.2;
+  r.rotation.z=simT*(.05+i*.015)});
+ city.position.y=Math.sin(simT*.5)*.7*S.hover;
+ city.rotation.y=Math.sin(simT*.04)*.04;
+ thrusters.forEach((th,i)=>{th.material.opacity=.22+.3*S.hover*(.7+.3*Math.sin(simT*6+i));
+  th.scale.y=.7+.5*S.hover});
+ falls.forEach((f,i)=>f.material.opacity=.26+.16*Math.sin(simT*2.2+i*1.7));
+ flyers.forEach(f=>{const u=f.userData;u.a+=dt*u.v*S.timeSpeed;
+  f.position.set(Math.cos(u.a)*u.r,u.h+Math.sin(simT+u.a*3)*.4,Math.sin(u.a)*u.r);
+  f.rotation.y=-u.a+(u.v>0?0:Math.PI)});
+ beacon.material.color.setHSL(0,1,.3+.3*Math.abs(Math.sin(simT*2.4)));
+ const dayK=S.dawn?.5+.5*Math.sin(simT*.25):1;
+ sun.intensity=1.1+1.6*dayK;
+ windows.forEach(w=>w.material.opacity=.12+.4*(1-dayK));
+ if(fly){const k=Math.min(1,(performance.now()-fly.start)/1600),e=k*k*(3-2*k);
+  camera.position.lerpVectors(fly.p0,fly.p1,e);
+  controls.target.lerpVectors(fly.t0,fly.t1,e);if(k>=1)fly=null}
+ if(t-hudT>.3){hudT=t;
+  const clockStr=new Date(simT*3600*1000).toISOString().slice(11,19);
+  $('hud').innerHTML=`Spherical grid aligned · lat/lon/alt/time<br>`+
+   `Bubble clock ${clockStr} · flow ${S.paused?'held':S.timeSpeed.toFixed(1)+'x'}<br>`+
+   `City life emulated · Mira Level 63`}
+ controls.autoRotate=S.orbit;controls.autoRotateSpeed=.6;controls.update();
+ renderer.render(scene,camera)}
+animate();
+</script></body></html>
