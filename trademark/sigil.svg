@@ -1,46 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="D3M13N CAPSULECRAFT sigil">
-<title>D3M13N CAPSULECRAFT sigil</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="D3M13N CAPSULECRAFT sigil: double-headed serpent with eclipse between the heads">
+<title>D3M13N CAPSULECRAFT sigil — double-headed serpent and eclipse</title>
 <rect width="600" height="600" fill="#000000"/>
 <circle cx="300" cy="300" r="252" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 7" opacity="0.9"/>
 <circle cx="300" cy="300" r="238" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.9"/>
-<circle cx="300" cy="300" r="205" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 6" opacity="0.9"/>
-<circle cx="300" cy="300" r="188" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.9"/>
-<polygon points="300.0,85.0 393.3,493.7 131.9,165.9 509.6,347.8 90.4,347.8 468.1,165.9 206.7,493.7" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
-<polygon points="300.0,150.0 388.2,421.4 157.3,253.6 442.7,253.6 211.8,421.4" fill="none" stroke="#d4af37" stroke-width="4" stroke-linejoin="round" opacity="0.95"/>
-<circle cx="300" cy="300" r="168" fill="none" stroke="#d4af37" stroke-width="7" stroke-dasharray="22 12" stroke-linecap="round" opacity="0.8"/>
-<polygon points="300,112 318,142 282,142" fill="#c1122f"/>
-<ellipse cx="300" cy="300" rx="105" ry="175" fill="none" stroke="#c1122f" stroke-width="6"/>
-<line x1="195" y1="300" x2="405" y2="300" stroke="#c1122f" stroke-width="3" opacity="0.8"/>
-<path d="M78,248 A52,52 0 1,0 78,352 A66,66 0 1,1 78,248 Z" fill="#ffffff" transform="translate(0,0)"/>
-<path d="M522,248 A52,52 0 1,0 522,352 A66,66 0 1,1 522,248 Z" fill="#ffffff" transform="translate(0,0)"/>
-<path d="M185,300 Q300,205 415,300 Q300,395 185,300 Z" fill="#000000" stroke="#ffffff" stroke-width="6"/>
-<path d="M205,300 Q300,228 395,300 Q300,372 205,300 Z" fill="none" stroke="#d4af37" stroke-width="3"/>
-<circle cx="300" cy="300" r="46" fill="none" stroke="#ffffff" stroke-width="5"/>
-<circle cx="300" cy="300" r="30" fill="#c1122f"/>
-<circle cx="300" cy="300" r="13" fill="#000000"/>
-<circle cx="312" cy="288" r="6" fill="#ffffff"/>
-<path d="M300,22 L304.68,43.32 L326,48 L304.68,52.68 L300,74 L295.32,52.68 L274,48 L295.32,43.32 Z" fill="#ffffff"/>
-<path d="M300,526 L304.68,547.32 L326,552 L304.68,556.68 L300,578 L295.32,556.68 L274,552 L295.32,547.32 Z" fill="#ffffff"/>
-<path d="M48,278 L51.96,296.04 L70,300 L51.96,303.96 L48,322 L44.04,303.96 L26,300 L44.04,296.04 Z" fill="#ffffff"/>
-<path d="M552,278 L555.96,296.04 L574,300 L555.96,303.96 L552,322 L548.04,303.96 L530,300 L548.04,296.04 Z" fill="#ffffff"/>
-<path d="M140,105 L142.7,117.3 L155,120 L142.7,122.7 L140,135 L137.3,122.7 L125,120 L137.3,117.3 Z" fill="#ffffff"/>
-<path d="M460,105 L462.7,117.3 L475,120 L462.7,122.7 L460,135 L457.3,122.7 L445,120 L457.3,117.3 Z" fill="#ffffff"/>
-<path d="M140,465 L142.7,477.3 L155,480 L142.7,482.7 L140,495 L137.3,482.7 L125,480 L137.3,477.3 Z" fill="#ffffff"/>
-<path d="M460,465 L462.7,477.3 L475,480 L462.7,482.7 L460,495 L457.3,482.7 L445,480 L457.3,477.3 Z" fill="#ffffff"/>
-<path d="M300,137 L302.34,147.66 L313,150 L302.34,152.34 L300,163 L297.66,152.34 L287,150 L297.66,147.66 Z" fill="#ffffff"/>
-<path d="M105,290 L106.8,298.2 L115,300 L106.8,301.8 L105,310 L103.2,301.8 L95,300 L103.2,298.2 Z" fill="#ffffff"/>
-<path d="M495,290 L496.8,298.2 L505,300 L496.8,301.8 L495,310 L493.2,301.8 L485,300 L493.2,298.2 Z" fill="#ffffff"/>
-<circle cx="170" cy="80" r="3" fill="#ffffff"/>
-<circle cx="430" cy="80" r="3" fill="#ffffff"/>
-<circle cx="90" cy="190" r="3" fill="#ffffff"/>
-<circle cx="510" cy="190" r="3" fill="#ffffff"/>
-<circle cx="90" cy="410" r="3" fill="#ffffff"/>
-<circle cx="510" cy="410" r="3" fill="#ffffff"/>
-<circle cx="190" cy="525" r="3" fill="#ffffff"/>
-<circle cx="410" cy="525" r="3" fill="#ffffff"/>
-<circle cx="235" cy="105" r="3" fill="#ffffff"/>
-<circle cx="365" cy="105" r="3" fill="#ffffff"/>
-<circle cx="252" cy="535" r="8" fill="#d4af37"/>
-<circle cx="300" cy="535" r="8" fill="#c1122f"/>
-<circle cx="348" cy="535" r="8" fill="#d4af37"/>
+<circle cx="300" cy="300" r="218" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="10 6" opacity="0.9"/>
+<polygon points="300,235 360,420 205,305 395,305 240,420" fill="none" stroke="#d4af37" stroke-width="3" stroke-linejoin="round" opacity="0.55"/>
+<path d="M82,248 A52,52 0 1,0 82,352 A66,66 0 1,1 82,248 Z" fill="#ffffff"/>
+<path d="M518,248 A52,52 0 1,1 518,352 A66,66 0 1,0 518,248 Z" fill="#ffffff"/>
+<defs><g id="serpent-half">
+<path d="M212,158 C150,190 128,270 140,355 C150,430 210,488 292,508" fill="none" stroke="#d4af37" stroke-width="26" stroke-linecap="round"/>
+<path d="M212,158 C150,190 128,270 140,355 C150,430 210,488 292,508" fill="none" stroke="#c1122f" stroke-width="16" stroke-linecap="round"/>
+<path d="M212,158 C150,190 128,270 140,355 C150,430 210,488 292,508" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-dasharray="3 18" opacity="0.85"/>
+<path d="M212,158 C150,190 128,270 140,355 C150,430 210,488 292,508" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 16" opacity="0.7"/>
+<polygon points="168,191 140,195 174,221" fill="#d4af37"/>
+<polygon points="140,271 110,285 146,301" fill="#d4af37"/>
+<polygon points="148,361 120,387 154,391" fill="#d4af37"/>
+<polygon points="190,438 170,472 196,468" fill="#d4af37"/>
+<path d="M168,118 L214,104 L246,128 L262,148 L240,158 L252,172 L214,180 L176,168 L158,142 Z" fill="#000000" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M176,122 C150,96 128,92 108,100 C132,108 148,124 158,142" fill="none" stroke="#d4af37" stroke-width="7" stroke-linecap="round"/>
+<path d="M190,112 C172,84 152,74 132,78 C154,90 166,106 172,126" fill="none" stroke="#c1122f" stroke-width="6" stroke-linecap="round"/>
+<path d="M176,164 L238,156" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
+<polygon points="232,158 240,158 234,176" fill="#ffffff"/>
+<polygon points="214,160 221,160 216,174" fill="#ffffff"/>
+<path d="M258,150 L282,146 M282,146 L292,136 M282,146 L294,150" fill="none" stroke="#c1122f" stroke-width="5" stroke-linecap="round"/>
+<circle cx="205" cy="136" r="10" fill="#c1122f" stroke="#ffffff" stroke-width="3"/>
+<ellipse cx="205" cy="136" rx="3" ry="8" fill="#000000"/>
+<circle cx="208" cy="132" r="2.5" fill="#ffffff"/>
+<circle cx="244" cy="140" r="3" fill="#d4af37"/>
+</g></defs>
+<use href="#serpent-half"/>
+<use href="#serpent-half" transform="translate(600,0) scale(-1,1)"/>
+<path d="M292,508 C310,522 330,520 344,506" fill="none" stroke="#d4af37" stroke-width="10" stroke-linecap="round"/>
+<path d="M308,508 C290,522 270,520 256,506" fill="none" stroke="#c1122f" stroke-width="10" stroke-linecap="round"/>
+<line x1="300" y1="215" x2="300" y2="495" stroke="#c1122f" stroke-width="3" stroke-dasharray="4 10" opacity="0.7"/>
+<line x1="352.0" y1="148.0" x2="372.0" y2="148.0" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="345.0" y1="174.0" x2="362.4" y2="184.0" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="326.0" y1="193.0" x2="336.0" y2="210.4" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="300.0" y1="200.0" x2="300.0" y2="220.0" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="274.0" y1="193.0" x2="264.0" y2="210.4" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="255.0" y1="174.0" x2="237.6" y2="184.0" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="248.0" y1="148.0" x2="228.0" y2="148.0" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="255.0" y1="122.0" x2="237.6" y2="112.0" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="274.0" y1="103.0" x2="264.0" y2="85.6" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="300.0" y1="96.0" x2="300.0" y2="76.0" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="326.0" y1="103.0" x2="336.0" y2="85.6" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<line x1="345.0" y1="122.0" x2="362.4" y2="112.0" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+<circle cx="300" cy="148" r="50" fill="none" stroke="#d4af37" stroke-width="7"/>
+<circle cx="300" cy="148" r="42" fill="#000000" stroke="#c1122f" stroke-width="6"/>
+<path d="M268,148 Q300,124 332,148 Q300,172 268,148 Z" fill="none" stroke="#ffffff" stroke-width="4"/>
+<circle cx="300" cy="148" r="11" fill="#c1122f"/>
+<circle cx="300" cy="148" r="5" fill="#000000"/>
+<circle cx="304" cy="144" r="2.5" fill="#ffffff"/>
+<path d="M300.0,14.0 L304.3,33.7 L324.0,38.0 L304.3,42.3 L300.0,62.0 L295.7,42.3 L276.0,38.0 L295.7,33.7 Z" fill="#ffffff"/>
+<path d="M48.0,280.0 L51.6,296.4 L68.0,300.0 L51.6,303.6 L48.0,320.0 L44.4,303.6 L28.0,300.0 L44.4,296.4 Z" fill="#ffffff"/>
+<path d="M552.0,280.0 L555.6,296.4 L572.0,300.0 L555.6,303.6 L552.0,320.0 L548.4,303.6 L532.0,300.0 L548.4,296.4 Z" fill="#ffffff"/>
+<path d="M128.0,97.0 L130.7,109.3 L143.0,112.0 L130.7,114.7 L128.0,127.0 L125.3,114.7 L113.0,112.0 L125.3,109.3 Z" fill="#ffffff"/>
+<path d="M472.0,97.0 L474.7,109.3 L487.0,112.0 L474.7,114.7 L472.0,127.0 L469.3,114.7 L457.0,112.0 L469.3,109.3 Z" fill="#ffffff"/>
+<path d="M128.0,473.0 L130.7,485.3 L143.0,488.0 L130.7,490.7 L128.0,503.0 L125.3,490.7 L113.0,488.0 L125.3,485.3 Z" fill="#ffffff"/>
+<path d="M472.0,473.0 L474.7,485.3 L487.0,488.0 L474.7,490.7 L472.0,503.0 L469.3,490.7 L457.0,488.0 L469.3,485.3 Z" fill="#ffffff"/>
+<circle cx="170" cy="72" r="3" fill="#ffffff"/>
+<circle cx="430" cy="72" r="3" fill="#ffffff"/>
+<circle cx="88" cy="190" r="3" fill="#ffffff"/>
+<circle cx="512" cy="190" r="3" fill="#ffffff"/>
+<circle cx="88" cy="410" r="3" fill="#ffffff"/>
+<circle cx="512" cy="410" r="3" fill="#ffffff"/>
+<circle cx="190" cy="532" r="3" fill="#ffffff"/>
+<circle cx="410" cy="532" r="3" fill="#ffffff"/>
+<circle cx="252" cy="548" r="8" fill="#d4af37"/>
+<circle cx="300" cy="548" r="8" fill="#c1122f"/>
+<circle cx="348" cy="548" r="8" fill="#d4af37"/>
 </svg>
