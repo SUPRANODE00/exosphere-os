@@ -117,10 +117,29 @@ footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1p
 </div>
 </section>
 
+<section id="transmissions"><div class="card">
+<h2>Transmissions — simulated pulses</h2>
+<p><span class="badge">Simulated only · No real transmission</span></p>
+<p>Yes transmissions, in picture form: send a glowing pulse from Mira Vale's office outward through the three shield layers. Nothing leaves this page — no radio signal is sent, nothing is received, and no one is contacted.</p>
+<div class="grid">
+<article class="card"><h3>Resonance tones</h3><p>108 and 432 cycles per second, remembered as house tones. Sound and symbol only.</p></article>
+<article class="card"><h3>Short-range bands</h3><p>Bluetooth Low Energy near 2.4 GHz and ultra-wideband near 6.5 GHz are named as future design targets only. This page transmits on neither.</p></article>
+<article class="card"><h3>Ozone vibrations</h3><p>701, 1042, and 1103 waves per centimetre — the natural vibrations of ozone, shown as light rings.</p></article>
+</div>
+<label for="txBand">Choose a pictured band</label>
+<select id="txBand" style="min-height:52px;width:100%;font:inherit;margin:8px 0">
+<option>108 Hz resonance</option><option selected>432 Hz resonance</option>
+<option>BLE 2.4 GHz (design target)</option><option>UWB 6.5 GHz (design target)</option>
+<option>Ozone vibration 1042 cm⁻¹</option></select>
+<div class="buttons"><button type="button" id="sendPulse">Send transmission pulse (simulated)</button>
+<button type="button" id="clearTx">Clear log</button></div>
+<p class="readout" id="txStatus" aria-live="polite">No pulse sent yet. Mira Vale's office is quiet.</p>
+<h3>Transmission log</h3><ul id="txLog"><li>Log empty — pulses you send will be written here, on this page only.</li></ul>
+</div></section>
 <section>
 <div class="card">
 <h2>Honest words</h2>
-<p>This is a <b>simulated concept</b> — a picture and a promise of care, not a real shield, not a medical or safety device, and not a measure of the air. Nothing here listens, tracks, or reaches beyond this page. The guard it truly offers is the one written across this house: <b>INTEGRITY BEFORE JUDGEMENT</b>.</p>
+<p>This is a <b>simulated concept</b> — a picture and a promise of care, not a real shield, not a medical or safety device, and not a measure of the air. Nothing here listens, tracks, transmits, or reaches beyond this page. The guard it truly offers is the one written across this house: <b>INTEGRITY BEFORE JUDGEMENT</b>.</p>
 <p>Questions and appointments: <a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
 </div>
 </section>
@@ -285,6 +304,26 @@ function draw(now){
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+
+// Transmissions (simulated only)
+let txCount=0;
+document.getElementById("sendPulse").addEventListener("click",()=>{
+  pulseStart=performance.now(); txCount++;
+  const band=document.getElementById("txBand").value;
+  const time=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"});
+  const log=document.getElementById("txLog");
+  if(txCount===1) log.innerHTML="";
+  const li=document.createElement("li");
+  li.textContent="Pulse "+txCount+" · "+time+" · "+band+" · from Mira Vale's office through the shield · simulated, nothing transmitted";
+  log.prepend(li);
+  document.getElementById("txStatus").textContent="Pulse "+txCount+" pictured on "+band+". Simulated only — no real transmission left this page.";
+  document.getElementById("shield").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+});
+document.getElementById("clearTx").addEventListener("click",()=>{
+  txCount=0;
+  document.getElementById("txLog").innerHTML="<li>Log empty — pulses you send will be written here, on this page only.</li>";
+  document.getElementById("txStatus").textContent="Log cleared. Mira Vale's office is quiet.";
+});
 </script>
 </body>
 </html>
