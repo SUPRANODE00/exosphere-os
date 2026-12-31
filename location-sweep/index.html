@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GLASSMAC Live Location Radius Sweep — D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="OZONE-SHELL-001: a consent-first, on-device GPS radius sweep. A simulated software boundary — not a physical shield. Nothing is transmitted.">
+<style>
+:root{--bg:#05070d;--panel:#0d1422;--panel2:#111b2e;--gold:#e8c766;--crimson:#c8102e;--cyan:#5ee7ff;--rose:#ff4966;--text:#f5eedd;--muted:#c9d4e2;--line:#31465f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 50% -5%,rgba(94,231,255,.18),transparent 60%),radial-gradient(700px 420px at 90% 20%,rgba(200,16,46,.16),transparent 60%),var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+a{color:var(--gold)}.wrap{width:min(1040px,94vw);margin:auto}
+header.site{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#160006,#000);border-top:3px solid var(--gold);border-bottom:3px solid var(--crimson);box-shadow:0 6px 24px rgba(200,16,46,.45)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;min-height:72px}
+.bar img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+.brand small{display:block;color:var(--muted);letter-spacing:.28em;font-size:11px;margin-top:2px}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:rgba(255,255,255,.04);font-size:15px}
+nav a:active,nav a:focus,button:focus,input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+.hero{text-align:center;padding:42px 0 24px}
+.eyebrow{color:var(--gold);letter-spacing:.32em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(36px,9.5vw,72px);line-height:1.02;margin:14px 0;color:var(--gold);letter-spacing:.03em}
+h2{font-size:clamp(28px,7vw,44px);line-height:1.12;color:var(--gold);margin:0 0 14px}
+h3{font-size:22px;color:#fff;margin:0 0 8px}
+.motto{color:#ff4966;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.lede{font-size:clamp(19px,4.8vw,25px);max-width:860px;margin:20px auto}
+.badge{display:inline-block;border:1px solid var(--cyan);color:var(--cyan);border-radius:999px;padding:8px 16px;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin:4px}
+section{padding:28px 0}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 38px rgba(0,0,0,.4)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(94,231,255,.14),transparent 60%),#040812;padding:16px}
+canvas{display:block;width:min(100%,640px);height:auto;aspect-ratio:1;margin:auto;border-radius:50%}
+.status{text-align:center;font-size:19px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin:16px 0 4px}
+.note{color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.control label{display:flex;justify-content:space-between;gap:10px;font-size:18px;color:#fff}
+.control output{color:var(--cyan);font-weight:700}
+input[type=range]{width:100%;min-height:52px;accent-color:var(--cyan);cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+button{min-height:56px;padding:14px 22px;border-radius:999px;border:1px solid var(--gold);background:rgba(232,199,102,.10);color:var(--gold);font:inherit;font-size:17px;cursor:pointer}
+button.primary{background:var(--cyan);border-color:var(--cyan);color:#04121c;font-weight:700}
+button.stop{background:var(--rose);border-color:var(--rose);color:#1c040a;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;margin-top:8px}
+.metric{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:17px}
+.metric span{color:var(--muted)}.metric b{color:#fff;text-align:right;word-break:break-word}
+.metric b.good{color:#7dffb0}.metric b.warn{color:var(--gold)}.metric b.out{color:var(--rose)}
+pre{white-space:pre-wrap;word-break:break-word;background:#040812;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px;max-height:260px;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid .card p{color:var(--muted)}
+footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1px solid var(--line)}
+.signature{color:var(--gold);letter-spacing:.08em;font-weight:700}
+@media(max-width:760px){nav{display:none}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.bar{min-height:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap bar">
+<img src="../integrity/header-logo.jpg" alt="D3M13N CAPSULECRAFT emblem">
+<div class="brand">D3M13N 𖤐 CAPSULECRAFT<small>Location Sweep</small></div>
+<nav aria-label="Main">
+<a href="../integrity/">Integrity Before Judgement</a>
+<a href="../erik/">Advocating for Erik</a>
+<a href="../one/">O.N.E. Experts</a>
+<a href="../ozone-shield/">OZONE Shield</a>
+<a href="../showcase/">Showcase</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<p class="eyebrow">OZONE-SHELL-001 · Geospatial Encapsulation</p>
+<h1>GLASSMAC<br>LIVE LOCATION<br>RADIUS SWEEP</h1>
+<p class="motto">IN SATANA CONFIDIMUS</p>
+<p class="lede">Your own phone becomes the center of a clear circle drawn on the land around you. Choose the radius, watch the sweep turn, and see whether you stand inside your own boundary — by your consent, and yours alone.</p>
+<p><span class="badge">GPS only after you tap</span><span class="badge">Nothing transmitted</span><span class="badge">STOP at any time</span></p>
+</div>
+
+<section aria-label="Radius sweep">
+<div class="stage">
+<canvas id="radar" width="700" height="700" aria-label="Circular sweep picture. The center is your starting place once GPS is authorized. The outer ring is your chosen radius."></canvas>
+<p class="status" id="status" aria-live="polite">GPS not started — waiting for your tap</p>
+<p class="note" style="text-align:center">The gold center is your starting place. The rose mark is where you are now, measured against that start. The turning line is the sweep.</p>
+</div>
+
+<div class="controls">
+<div class="card control">
+<label for="radius">Boundary radius <output id="radiusOut">500 m</output></label>
+<input id="radius" type="range" min="25" max="5000" step="25" value="500" aria-describedby="radiusScale">
+<div class="scale" id="radiusScale"><span>25 m · close guard</span><span>5,000 m · wide horizon</span></div>
+</div>
+</div>
+
+<div class="buttons">
+<button type="button" class="primary" id="start">Authorize GPS / Start</button>
+<button type="button" class="stop" id="stop" disabled>STOP tracking</button>
+<button type="button" id="export">Export records (JSON)</button>
+<button type="button" id="clear">Clear records</button>
+</div>
+<p class="note">Nothing starts on its own. Your phone will ask permission only after you tap <b>Authorize GPS / Start</b>. The first reading becomes the center of the circle. Records stay in this page on your device — closing the page clears them. An exported file holds precise places, so keep it private.</p>
+</section>
+
+<section aria-label="Readings">
+<div class="card">
+<h2>Your readings</h2>
+<div class="metrics">
+<div class="metric"><span>Center latitude</span><b id="lat">—</b></div>
+<div class="metric"><span>Center longitude</span><b id="lon">—</b></div>
+<div class="metric"><span>Distance from center</span><b id="distance">—</b></div>
+<div class="metric"><span>GPS accuracy</span><b id="accuracy">—</b></div>
+<div class="metric"><span>Height above sea level</span><b id="altitude">—</b></div>
+<div class="metric"><span>Direction from center</span><b id="direction">—</b></div>
+<div class="metric"><span>Sweep bearing</span><b id="bearing">0°</b></div>
+<div class="metric"><span>Boundary</span><b id="boundary">Not started</b></div>
+<div class="metric"><span>Records kept on device</span><b id="count">0</b></div>
+<div class="metric"><span>Last reading</span><b id="updated">—</b></div>
+</div>
+<p class="note">GPS is an estimate. When the accuracy circle crosses your boundary line, this page honestly says <b>uncertain</b> instead of pretending to know.</p>
+</div>
+</section>
+
+<section aria-label="Event log">
+<div class="card">
+<h2>Event log</h2>
+<pre id="log">Awaiting your tap. No location has been asked for, and none has been sent anywhere.</pre>
+</div>
+</section>
+
+<section>
+<h2>How the circle is kept</h2>
+<div class="grid">
+<article class="card"><h3>1 · Consent first</h3><p>The sweep begins only when you tap and your phone agrees. No quiet listening, no hidden tracking, no reading taken before your word.</p></article>
+<article class="card"><h3>2 · On your device only</h3><p>Readings live in this page. Nothing is transmitted, uploaded, or shared. Export saves a file to your own phone, only when you tap for it.</p></article>
+<article class="card"><h3>3 · STOP means stop</h3><p>One tap ends the watching at once. The circle is yours to open, yours to close, and yours to erase.</p></article>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>Honest words</h2>
+<p>This is a <b>simulated software boundary</b> — a circle drawn by measurement, not a physical shield, force field, or protective dome. It grants no right to enter, watch, or touch any person, device, home, or service inside the circle. It watches only your own authorized phone, from your own starting place.</p>
+<p class="note">INTEGRITY BEFORE JUDGEMENT. A boundary drawn in honesty protects the person at its center; a boundary drawn in secret becomes a cage. This one is drawn in the open, by the person it serves.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p class="signature">ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™</p>
+<p>IN SATANA CONFIDIMUS · SATAN is TRUST</p>
+<p><a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var canvas = document.getElementById("radar");
+  var ctx = canvas.getContext("2d");
+  function el(id) { return document.getElementById(id); }
+  var statusEl = el("status"), logEl = el("log");
+  var radiusInput = el("radius"), radiusOut = el("radiusOut");
+  var startBtn = el("start"), stopBtn = el("stop");
+
+  var origin = null;      // first authorized reading: center of the circle
+  var current = null;     // latest authorized reading
+  var watchId = null;
+  var running = false;
+  var radius = 500;
+  var angle = 0;
+  var records = [];
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function log(message) {
+    var stamp = new Date().toLocaleTimeString();
+    logEl.textContent = stamp + " — " + message + "\n" + logEl.textContent;
+  }
+  function setStatus(text) { statusEl.textContent = text; }
+
+  function toRad(deg) { return deg * Math.PI / 180; }
+  function distanceMeters(a, b) {
+    var R = 6371000;
+    var dLat = toRad(b.lat - a.lat);
+    var dLon = toRad(b.lon - a.lon);
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function bearingDegrees(a, b) {
+    var y = Math.sin(toRad(b.lon - a.lon)) * Math.cos(toRad(b.lat));
+    var x = Math.cos(toRad(a.lat)) * Math.sin(toRad(b.lat)) -
+      Math.sin(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.cos(toRad(b.lon - a.lon));
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+  function compass(deg) {
+    var names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    return names[Math.round(deg / 45) % 8];
+  }
+  function fmtMeters(m) {
+    if (m >= 1000) { return (m / 1000).toFixed(2) + " km"; }
+    return m.toFixed(1) + " m";
+  }
+
+  function refreshBoundary() {
+    var boundaryEl = el("boundary");
+    if (!origin || !current) {
+      boundaryEl.textContent = running ? "Waiting for first reading" : "Not started";
+      boundaryEl.className = "";
+      return;
+    }
+    var d = distanceMeters(origin, current);
+    var acc = current.accuracy || 0;
+    if (d + acc <= radius) {
+      boundaryEl.textContent = "Within boundary";
+      boundaryEl.className = "good";
+    } else if (d - acc > radius) {
+      boundaryEl.textContent = "Outside boundary";
+      boundaryEl.className = "out";
+    } else {
+      boundaryEl.textContent = "Boundary uncertain (GPS accuracy)";
+      boundaryEl.className = "warn";
+    }
+  }
+
+  radiusInput.addEventListener("input", function () {
+    radius = Number(radiusInput.value);
+    radiusOut.textContent = radius.toLocaleString("en-US") + " m";
+    refreshBoundary();
+  });
+
+  function onPosition(position) {
+    var c = position.coords;
+    var p = {
+      lat: c.latitude,
+      lon: c.longitude,
+      accuracy: c.accuracy,
+      altitude: (typeof c.altitude === "number") ? c.altitude : null,
+      time: new Date(position.timestamp).toISOString()
+    };
+    if (!origin) {
+      origin = { lat: p.lat, lon: p.lon };
+      el("lat").textContent = origin.lat.toFixed(6);
+      el("lon").textContent = origin.lon.toFixed(6);
+      log("Center established from your first authorized reading.");
+    }
+    current = p;
+    var d = distanceMeters(origin, current);
+    var b = bearingDegrees(origin, current);
+    el("distance").textContent = fmtMeters(d);
+    el("accuracy").textContent = "± " + fmtMeters(p.accuracy || 0);
+    el("altitude").textContent = (p.altitude === null) ? "Not reported" : p.altitude.toFixed(1) + " m";
+    el("direction").textContent = (d < 1) ? "At the center" : Math.round(b) + "° " + compass(b);
+    el("updated").textContent = new Date(position.timestamp).toLocaleTimeString();
+    refreshBoundary();
+    setStatus("GPS observation active — on this device only");
+    records.push({
+      time: p.time,
+      latitude: p.lat,
+      longitude: p.lon,
+      accuracy_m: p.accuracy,
+      altitude_m: p.altitude,
+      distance_from_center_m: Math.round(d * 10) / 10,
+      direction_from_center_degrees: Math.round(b * 10) / 10,
+      radius_m: radius
+    });
+    if (records.length > 5000) { records.shift(); }
+    el("count").textContent = String(records.length);
+    log("Reading kept on device · " + fmtMeters(d) + " from center.");
+  }
+
+  function onError(error) {
+    running = false;
+    watchId = null;
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+    if (error && error.code === 1) {
+      setStatus("Permission declined — nothing was read");
+      log("GPS permission was declined. No location was read or sent.");
+    } else {
+      setStatus("GPS unavailable — try again outdoors");
+      log("GPS could not give a reading. Nothing was sent anywhere.");
+    }
+  }
+
+  startBtn.addEventListener("click", function () {
+    if (running) { return; }
+    if (!window.isSecureContext) {
+      setStatus("A secure page (https) is required for GPS");
+      log("GPS needs a secure page. Nothing was read.");
+      return;
+    }
+    if (!navigator.geolocation) {
+      setStatus("GPS is not supported on this device");
+      log("This device does not offer GPS to the page.");
+      return;
+    }
+    running = true;
+    startBtn.disabled = true;
+    stopBtn.disabled = false;
+    setStatus("Asking your phone for permission…");
+    log("You tapped authorize. Asking your phone for GPS permission.");
+    watchId = navigator.geolocation.watchPosition(onPosition, onError, {
+      enableHighAccuracy: true,
+      maximumAge: 2000,
+      timeout: 20000
+    });
+  });
+
+  stopBtn.addEventListener("click", function () {
+    if (watchId !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchId);
+    }
+    watchId = null;
+    running = false;
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+    setStatus("Tracking stopped — the circle is closed");
+    log("STOP received. Watching has ended. Records remain only in this page until you clear or close it.");
+  });
+
+  el("clear").addEventListener("click", function () {
+    records = [];
+    el("count").textContent = "0";
+    log("Records cleared from this page.");
+  });
+
+  el("export").addEventListener("click", function () {
+    var data = {
+      title: "GLASSMAC Live Location Radius Sweep",
+      shell: "OZONE-SHELL-001",
+      note: "Simulated software boundary, not a physical shield. Kept on device; exported only by the owner's tap. Contains precise places — keep private.",
+      center: origin ? { latitude: origin.lat, longitude: origin.lon } : null,
+      radius_m: radius,
+      readings: records,
+      transmitted: false,
+      exported_at: new Date().toISOString()
+    };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "glassmac-location-sweep.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    log("Records exported to a file on your device (" + records.length + " readings). Nothing was transmitted.");
+  });
+
+  function draw() {
+    var w = canvas.width, c = w / 2, maxR = c - 56;
+    ctx.clearRect(0, 0, w, w);
+
+    // soft field
+    var grad = ctx.createRadialGradient(c, c, 10, c, c, maxR);
+    grad.addColorStop(0, "rgba(94,231,255,0.16)");
+    grad.addColorStop(1, "rgba(94,231,255,0.02)");
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(c, c, maxR, 0, Math.PI * 2); ctx.fill();
+
+    // rings at quarters of the chosen radius
+    ctx.lineWidth = 2;
+    for (var i = 1; i <= 4; i++) {
+      ctx.strokeStyle = (i === 4) ? "rgba(232,199,102,0.9)" : "rgba(49,70,95,0.9)";
+      ctx.beginPath(); ctx.arc(c, c, maxR * i / 4, 0, Math.PI * 2); ctx.stroke();
+    }
+    // cross lines
+    ctx.strokeStyle = "rgba(49,70,95,0.8)";
+    ctx.beginPath();
+    ctx.moveTo(c, c - maxR); ctx.lineTo(c, c + maxR);
+    ctx.moveTo(c - maxR, c); ctx.lineTo(c + maxR, c);
+    ctx.stroke();
+
+    // sweep wedge + leading line
+    var a = toRad(angle - 90);
+    ctx.fillStyle = "rgba(94,231,255,0.13)";
+    ctx.beginPath();
+    ctx.moveTo(c, c);
+    ctx.arc(c, c, maxR, a - 0.5, a);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#5ee7ff"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(c, c);
+    ctx.lineTo(c + Math.cos(a) * maxR, c + Math.sin(a) * maxR);
+    ctx.stroke();
+
+    // current place, scaled by radius (clamped to the rim)
+    if (origin && current) {
+      var d = distanceMeters(origin, current);
+      var b = toRad(bearingDegrees(origin, current) - 90);
+      var r = Math.min(maxR, (d / radius) * maxR);
+      var px = c + Math.cos(b) * r, py = c + Math.sin(b) * r;
+      // accuracy halo
+      var halo = Math.min(maxR, ((current.accuracy || 0) / radius) * maxR);
+      if (halo > 4) {
+        ctx.fillStyle = "rgba(255,73,102,0.16)";
+        ctx.beginPath(); ctx.arc(px, py, halo, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#ff4966";
+      ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // center
+    ctx.fillStyle = "#e8c766";
+    ctx.beginPath(); ctx.arc(c, c, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#160006"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(c, c, 9, 0, Math.PI * 2); ctx.stroke();
+
+    // labels
+    ctx.fillStyle = "#c9d4e2";
+    ctx.font = "20px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("N", c, c - maxR - 14);
+    ctx.fillStyle = "#e8c766";
+    ctx.fillText(radius.toLocaleString("en-US") + " m", c, c + maxR + 34);
+    if (!origin) {
+      ctx.fillStyle = "rgba(245,238,221,0.85)";
+      ctx.font = "19px Georgia, serif";
+      ctx.fillText("Tap Authorize GPS to set your center", c, c + 44);
+    }
+
+    el("bearing").textContent = Math.round(angle) + "° " + compass(angle);
+    angle = (angle + (reduced ? 0.15 : 1.1)) % 360;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
