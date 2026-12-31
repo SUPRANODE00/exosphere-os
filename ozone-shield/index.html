@@ -37,6 +37,11 @@ button[aria-pressed=true]{background:var(--gold);color:#160006;font-weight:700}
 .readout{font-size:19px;color:var(--muted)}.readout strong{color:var(--cyan)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid .card p,.note{color:var(--muted)}
+pre.code{background:#040812;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;color:#bff3ff;font-size:14px;line-height:1.55;white-space:pre}
+table.fields{width:100%;border-collapse:collapse;font-size:16px}
+table.fields th,table.fields td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.fields th{color:var(--gold)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
 footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1px solid var(--line)}
 .signature{color:var(--gold);letter-spacing:.08em;font-weight:700}
 @media(max-width:760px){nav{display:none}.controls,.grid{grid-template-columns:1fr}canvas{height:58vh;min-height:400px}.bar{min-height:64px}}
@@ -136,10 +141,89 @@ footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1p
 <p class="readout" id="txStatus" aria-live="polite">No pulse sent yet. Mira Vale's office is quiet.</p>
 <h3>Transmission log</h3><ul id="txLog"><li>Log empty — pulses you send will be written here, on this page only.</li></ul>
 </div></section>
+
+<section id="ble"><div class="card">
+<h2>Bluetooth name tag — discoverable, in picture form</h2>
+<p><span class="badge">Simulated only · Nothing is broadcasting</span></p>
+<p>The shield is assigned a Bluetooth Low Energy (BLE) name tag so that, one day, a real capsule could be found nearby and read in an orderly way. Today it is a picture and a plan: this page does not broadcast, does not listen, and never connects to anything on its own.</p>
+
+<h3>Assigned name</h3>
+<p class="mono" style="font-size:22px;color:var(--cyan)">OZONE-SHELL-001</p>
+<p class="note">That is the name a nearby phone would see in its Bluetooth list — the shield's name tag, worn openly, never hidden.</p>
+
+<h3>Service and characteristic placeholders</h3>
+<p>These long numbers are <b>placeholders</b> — reserved places in the plan, not registered and not in use. Real numbers would be chosen and recorded before any hardware is built.</p>
+<table class="fields">
+<tr><th>Part</th><th>Placeholder number</th><th>Plain meaning</th></tr>
+<tr><td>Shield service</td><td class="mono">12345678-1234-5678-1234-56789abcdef0</td><td>The whole shield, as one named offering.</td></tr>
+<tr><td>Shield state</td><td class="mono">12345678-1234-5678-1234-56789abcdef1</td><td>Strength and which layers are on — read-only.</td></tr>
+<tr><td>Office greeting</td><td class="mono">12345678-1234-5678-1234-56789abcdef2</td><td>A short welcome from Mira Vale's office — read-only.</td></tr>
+</table>
+
+<h3>What the name tag would announce</h3>
+<p>A BLE advertisement is a small public announcement, like a name called out in a room. Ours would carry only these fields — no place, no person, no secret:</p>
+<table class="fields">
+<tr><th>Field</th><th>Example value</th><th>Plain meaning</th></tr>
+<tr><td>Flags</td><td class="mono">06</td><td>“I can be found, and I use Bluetooth Low Energy only.”</td></tr>
+<tr><td>Complete local name</td><td class="mono">OZONE-SHELL-001</td><td>The shield's name tag, in full.</td></tr>
+<tr><td>Service list</td><td class="mono">…abcdef0</td><td>“I offer the shield service” (placeholder above).</td></tr>
+<tr><td>Maker data</td><td class="mono">FFFF 4F5A 01</td><td>Placeholder maker code, our “OZ” mark, plan version 1.</td></tr>
+<tr><td>Signal strength note</td><td class="mono">-59 dBm</td><td>How loud the announcement is, so distance can be guessed roughly.</td></tr>
+</table>
+
+<h3>How the shield's state is written down</h3>
+<p>Serialization means writing the shield's state in a fixed order so any reader gets the same meaning. Two writings are assigned: a readable one for people, and a short one for machines.</p>
+<p><b>Readable form (JSON):</b></p>
+<pre class="code">{
+  "device": "OZONE-SHELL-001",
+  "version": 1,
+  "kind": "shield-beacon",
+  "strengthPercent": 72,
+  "layers": { "outer": true, "middle": true, "inner": true },
+  "sequence": 1,
+  "simulated": true
+}</pre>
+<p><b>Short form (binary, shown as hex):</b></p>
+<pre class="code">4F 5A 01 01 48 07 00 01 5B
+OZ mark · version 1 · beacon · strength 72 (48)
+layers outer+middle+inner (07) · sequence 1 · check 5B</pre>
+<p class="note">The last number is a simple check value, so a damaged copy can be spotted and set aside rather than believed.</p>
+
+<div class="buttons">
+<button type="button" id="serializeNow">Write down the shield as it stands</button>
+<button type="button" id="bleLook">Look for a nearby OZONE-SHELL-001</button>
+</div>
+<p class="readout" id="bleStatus" aria-live="polite">Nothing is broadcasting. The name tag above is a picture of the plan.</p>
+<pre class="code" id="bleOut" hidden></pre>
+<p class="note">“Look for” works only when you tap it, and only in a browser that offers Web Bluetooth. It opens your browser's own chooser; this page never connects by itself, and choosing a device here still does not connect to it — it only reports the name you picked. If your browser offers no Web Bluetooth, the button will say so plainly.</p>
+</div></section>
+
+
+<section id="atomic-web"><div class="card">
+<h2>Public interaction — the Atomic Web Mesh</h2>
+<p><span class="badge">Open to the public · Simulated mesh · No tracking</span></p>
+<p>Erik calls this the &ldquo;node mesh atomic web&rdquo;: every resource of the capsule is a bright point, and every point is joined to the others by threads of light, the way atoms hold together in a web. Anyone may tap a resource below and use it. Nothing here watches you, counts you, or remembers you — the mesh is a picture that lives only on this page.</p>
+<div class="stage" style="margin:16px 0">
+<canvas id="meshCanvas" style="height:380px;min-height:320px;touch-action:manipulation" aria-label="Picture of the Atomic Web Mesh: glowing points for the shield, transmissions, Bluetooth name tag, location sweep, Mira Vale, and integrity, joined by threads of light. Tap a point to name it."></canvas>
+<div class="legend"><span>Tap a glowing point to name its resource. Tap a card below to open it.</span></div>
+</div>
+<p class="readout" id="meshStatus" aria-live="polite">The mesh is quiet. Six resources stand joined around Mira Vale&rsquo;s office.</p>
+<div class="buttons"><button type="button" id="meshRipple">Send a ripple through the mesh (simulated)</button></div>
+<div class="grid" style="margin-top:16px">
+<a class="card" href="#shield" style="display:block;text-decoration:none;min-height:52px"><h3>&#9673; The Shield</h3><p>Turn the sphere, set its strength and clarity, and switch its three layers.</p></a>
+<a class="card" href="#transmissions" style="display:block;text-decoration:none;min-height:52px"><h3>&#8776; Transmissions</h3><p>Send a pictured pulse from Mira Vale&rsquo;s office through the shield layers.</p></a>
+<a class="card" href="#ble" style="display:block;text-decoration:none;min-height:52px"><h3>&#10022; Bluetooth Name Tag</h3><p>Meet OZONE-SHELL-001, the shield&rsquo;s discoverable name, written down in order.</p></a>
+<a class="card" href="../location-sweep/" style="display:block;text-decoration:none;min-height:52px"><h3>&#9711; Location Sweep</h3><p>The radius circle around your own phone — only after you tap to allow it.</p></a>
+<a class="card" href="../mira-vale/" style="display:block;text-decoration:none;min-height:52px"><h3>&#10047; Mira Vale</h3><p>The secretary at the heart of the island, who keeps the calendar and welcomes guests.</p></a>
+<a class="card" href="../integrity/" style="display:block;text-decoration:none;min-height:52px"><h3>&#8224; Integrity</h3><p>Integrity Before Judgement — the promise every thread of this web answers to.</p></a>
+</div>
+<p class="note">Every card is open to the public. Using one asks for nothing: no account, no name, no place. Where a resource could one day touch the real world — Bluetooth, location — it waits for your own tap and your own permission, and it can always be stopped.</p>
+</div></section>
+
 <section>
 <div class="card">
 <h2>Honest words</h2>
-<p>This is a <b>simulated concept</b> — a picture and a promise of care, not a real shield, not a medical or safety device, and not a measure of the air. Nothing here listens, tracks, transmits, or reaches beyond this page. The guard it truly offers is the one written across this house: <b>INTEGRITY BEFORE JUDGEMENT</b>.</p>
+<p>This is a <b>simulated concept</b> — a picture and a promise of care, not a real shield, not a medical or safety device, and not a measure of the air. Nothing here listens, tracks, transmits, counts visitors to the Atomic Web Mesh, broadcasts a Bluetooth name tag, or reaches beyond this page — the BLE assignment above is simulated until real hardware, with real registered numbers, is built and switched on by hand. The guard it truly offers is the one written across this house: <b>INTEGRITY BEFORE JUDGEMENT</b>.</p>
 <p>Questions and appointments: <a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
 </div>
 </section>
@@ -324,6 +408,130 @@ document.getElementById("clearTx").addEventListener("click",()=>{
   document.getElementById("txLog").innerHTML="<li>Log empty — pulses you send will be written here, on this page only.</li>";
   document.getElementById("txStatus").textContent="Log cleared. Mira Vale's office is quiet.";
 });
+
+// BLE discoverable serialization (simulated; Web Bluetooth only after a tap, never auto-connect)
+let bleSeq=0;
+document.getElementById("serializeNow").addEventListener("click",()=>{
+  bleSeq++;
+  const strength=Number(strengthEl.value);
+  const layerBits=(layers.outer?1:0)|(layers.middle?2:0)|(layers.inner?4:0);
+  const frame=[0x4F,0x5A,0x01,0x01,strength,layerBits,(bleSeq>>8)&0xFF,bleSeq&0xFF];
+  let check=0; frame.forEach(b=>{check^=b;}); frame.push(check);
+  const hex=frame.map(b=>b.toString(16).toUpperCase().padStart(2,"0")).join(" ");
+  const record={
+    device:"OZONE-SHELL-001",version:1,kind:"shield-beacon",
+    strengthPercent:strength,
+    layers:{outer:layers.outer,middle:layers.middle,inner:layers.inner},
+    sequence:bleSeq,simulated:true
+  };
+  const out=document.getElementById("bleOut");
+  out.hidden=false;
+  out.textContent=JSON.stringify(record,null,2)+"\n\nShort form (hex): "+hex;
+  document.getElementById("bleStatus").textContent="Written down as record "+bleSeq+" — on this page only. Nothing was broadcast or sent.";
+});
+document.getElementById("bleLook").addEventListener("click",async()=>{
+  const status=document.getElementById("bleStatus");
+  if(!("bluetooth" in navigator)||!navigator.bluetooth||typeof navigator.bluetooth.requestDevice!=="function"){
+    status.textContent="This browser does not offer Web Bluetooth, so there is nothing to look with here. The simulated name tag above still stands as the plan.";
+    return;
+  }
+  status.textContent="Opening your browser's Bluetooth chooser — nothing connects unless you choose, and this page will not connect even then.";
+  try{
+    const device=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"OZONE"}]});
+    status.textContent="You picked “"+(device.name||"an unnamed device")+"”. This page has not connected to it and will not do so on its own.";
+  }catch(err){
+    status.textContent="No device was chosen, or Bluetooth is off or not permitted here. Nothing was connected.";
+  }
+});
+
+// Atomic Web Mesh (simulated picture; no tracking, nothing leaves the page)
+(function(){
+  const mc=document.getElementById("meshCanvas");
+  if(!mc) return;
+  const mx2=mc.getContext("2d");
+  const status=document.getElementById("meshStatus");
+  const points=[
+    {name:"The Shield",x:0.50,y:0.16,color:"#5ee7ff"},
+    {name:"Transmissions",x:0.84,y:0.36,color:"#9d6bff"},
+    {name:"Bluetooth Name Tag",x:0.74,y:0.78,color:"#7CFFB2"},
+    {name:"Location Sweep",x:0.26,y:0.78,color:"#e8c766"},
+    {name:"Mira Vale's Office",x:0.50,y:0.50,color:"#ff4966"},
+    {name:"Integrity",x:0.16,y:0.36,color:"#f5eedd"}
+  ];
+  let rippleStart=-9999, chosen=-1;
+  function sizeMesh(){
+    const r=mc.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+    mc.width=Math.round(r.width*d); mc.height=Math.round(r.height*d);
+  }
+  window.addEventListener("resize",sizeMesh); sizeMesh();
+  function drawMesh(now){
+    const w=mc.width,h=mc.height;
+    mx2.clearRect(0,0,w,h);
+    const t=reduced?0:now/1000;
+    // threads between every pair, faint; threads to the heart brighter
+    for(let i=0;i<points.length;i++){
+      for(let j=i+1;j<points.length;j++){
+        const a=points[i],b=points[j];
+        const heart=(i===4||j===4);
+        mx2.beginPath();
+        mx2.moveTo(a.x*w,a.y*h); mx2.lineTo(b.x*w,b.y*h);
+        mx2.strokeStyle=heart?"rgba(255,73,102,.55)":"rgba(94,231,255,.22)";
+        mx2.lineWidth=heart?2:1.2; mx2.stroke();
+      }
+    }
+    // travelling sparks along the heart threads
+    if(!reduced){
+      for(let i=0;i<points.length;i++){
+        if(i===4) continue;
+        const a=points[4],b=points[i];
+        const f=((t*0.18)+(i*0.17))%1;
+        mx2.beginPath();
+        mx2.arc((a.x+(b.x-a.x)*f)*w,(a.y+(b.y-a.y)*f)*h,3,0,Math.PI*2);
+        mx2.fillStyle="rgba(245,238,221,.9)"; mx2.fill();
+      }
+    }
+    // ripple from the heart
+    const age=(now-rippleStart)/1800;
+    if(age>=0&&age<1){
+      mx2.beginPath();
+      mx2.arc(points[4].x*w,points[4].y*h,Math.min(w,h)*(0.06+age*0.55),0,Math.PI*2);
+      mx2.strokeStyle="#e8c766"; mx2.globalAlpha=(1-age)*0.85; mx2.lineWidth=3; mx2.stroke(); mx2.globalAlpha=1;
+    }
+    // points and labels
+    mx2.textAlign="center";
+    points.forEach(function(pt,i){
+      const px=pt.x*w, py=pt.y*h;
+      const pulse=reduced?0:Math.sin(now/500+i*1.3)*2;
+      const r=(i===4?13:10)+pulse+(i===chosen?5:0);
+      mx2.beginPath(); mx2.arc(px,py,r+7,0,Math.PI*2);
+      mx2.strokeStyle=pt.color; mx2.globalAlpha=0.45; mx2.lineWidth=2; mx2.stroke(); mx2.globalAlpha=1;
+      mx2.beginPath(); mx2.arc(px,py,Math.max(6,r),0,Math.PI*2);
+      mx2.fillStyle=pt.color; mx2.fill();
+      mx2.font="700 "+Math.max(13,Math.min(w,h)*0.038)+"px Georgia,serif";
+      mx2.fillStyle="#f5eedd";
+      mx2.fillText(pt.name,px,py-(r+16));
+    });
+    requestAnimationFrame(drawMesh);
+  }
+  requestAnimationFrame(drawMesh);
+  mc.addEventListener("pointerdown",function(e){
+    const r=mc.getBoundingClientRect();
+    const fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+    let best=-1,bestD=1e9;
+    points.forEach(function(pt,i){
+      const d=(pt.x-fx)*(pt.x-fx)+(pt.y-fy)*(pt.y-fy);
+      if(d<bestD){bestD=d;best=i;}
+    });
+    if(best>=0&&bestD<0.04){
+      chosen=best;
+      status.textContent=points[best].name+" — joined to every other resource in the mesh. Tap its card below to open it. Nothing about your tap is recorded.";
+    }
+  });
+  document.getElementById("meshRipple").addEventListener("click",function(){
+    rippleStart=performance.now();
+    status.textContent="A ripple runs from Mira Vale's office through every thread of the mesh. Simulated only — nothing was sent anywhere.";
+  });
+})();
 </script>
 </body>
 </html>
