@@ -51,6 +51,13 @@ pre{white-space:pre-wrap;word-break:break-word;background:#040812;border:1px sol
 .grid .card p{color:var(--muted)}
 footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1px solid var(--line)}
 .signature{color:var(--gold);letter-spacing:.08em;font-weight:700}
+.rf-meter{height:34px;border:1px solid var(--gold);border-radius:999px;overflow:hidden;background:#040812;margin:14px 0}
+.rf-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--crimson),var(--gold),var(--cyan));transition:width .25s ease}
+.rf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.rf-grid .card p,.checklist{color:var(--muted)}
+.checklist{list-style:none;padding:0}.checklist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.checklist label{display:flex;gap:12px;align-items:flex-start;min-height:48px;cursor:pointer}
+.checklist input{width:26px;height:26px;accent-color:var(--gold);flex:0 0 auto}
+@media(max-width:760px){.rf-grid{grid-template-columns:1fr}}
 @media(max-width:760px){nav{display:none}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.bar{min-height:64px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -133,6 +140,42 @@ footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1p
 <article class="card"><h3>1 · Consent first</h3><p>The sweep begins only when you tap and your phone agrees. No quiet listening, no hidden tracking, no reading taken before your word.</p></article>
 <article class="card"><h3>2 · On your device only</h3><p>Readings live in this page. Nothing is transmitted, uploaded, or shared. Export saves a file to your own phone, only when you tap for it.</p></article>
 <article class="card"><h3>3 · STOP means stop</h3><p>One tap ends the watching at once. The circle is yours to open, yours to close, and yours to erase.</p></article>
+</div>
+</section>
+
+<section aria-label="RF Charge">
+<div class="card">
+<p class="eyebrow">Simulated only · No transmission</p>
+<h2>RF Charge — charging the circle</h2>
+<p>This panel <b>imagines</b> the radio side of the sweep so the idea can be seen and felt. It sends <b>no radio signal</b>, uses no antenna, and changes nothing outside this page. The charge is a picture and a number, kept on your device.</p>
+<div class="rf-meter" role="progressbar" aria-label="Simulated RF charge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rfMeter"><div class="rf-fill" id="rfFill"></div></div>
+<p class="status" id="rfStatus" aria-live="polite">Charge 0% · resting</p>
+<div class="controls">
+<div class="control"><label for="rfBand">Imagined frequency band <output id="rfBandOut">432 Hz resonance</output></label>
+<input id="rfBand" type="range" min="0" max="4" step="1" value="1">
+<div class="scale"><span>108 Hz</span><span>432 Hz</span><span>BLE 2.4 GHz*</span><span>UWB 6.5 GHz*</span><span>Wide sweep*</span></div></div>
+<div class="control"><label for="rfPower">Imagined power budget <output id="rfPowerOut">50 units</output></label>
+<input id="rfPower" type="range" min="0" max="100" step="5" value="50">
+<div class="scale"><span>0 · silent</span><span>100 · full picture</span></div></div>
+</div>
+<div class="buttons">
+<button type="button" class="primary" id="rfCharge">Charge it up (simulated)</button>
+<button type="button" id="rfRest">Let it rest</button>
+</div>
+<p class="note">* Design-target names only, shown for planning. This page does not transmit on any band. GPS still begins only when you tap <b>Authorize GPS / Start</b> above — charging this picture never asks for your place.</p>
+</div>
+<div class="rf-grid" style="margin-top:16px">
+<article class="card"><h3>Resonance 108 / 432</h3><p><b>108 Hz</b> is the deep hum of the circle; <b>432 Hz</b> is its bright fourth harmonic (108 × 4). In this picture they set the rhythm of the sweep — a symbol of steadiness, not a medical or physical claim.</p></article>
+<article class="card"><h3>Frequency bands, plainly</h3><p>Sound-like rhythms (108/432 Hz) for the picture; short-range radio names (BLE 2.4 GHz, UWB 6.5 GHz) as future design targets only. Naming a band is not using it.</p></article>
+<article class="card"><h3>Power budget</h3><p>The slider spends imaginary units: more units, faster charge in the picture. Real radios need lawful equipment, limits, and permission — none of that happens here.</p></article>
+<article class="card"><h3>Antenna alignment checklist</h3>
+<ul class="checklist">
+<li><label><input type="checkbox"> Center set by my own tap and consent</label></li>
+<li><label><input type="checkbox"> Imagined antenna points outward, evenly, all around</label></li>
+<li><label><input type="checkbox"> Nothing hidden, nothing listening in secret</label></li>
+<li><label><input type="checkbox"> STOP within reach; rest returns charge to zero</label></li>
+</ul>
+<p class="note" id="rfCheckNote">Tick each line as you review it. Ticks stay on this page.</p></article>
 </div>
 </section>
 
@@ -426,6 +469,35 @@ footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1p
     requestAnimationFrame(draw);
   }
   draw();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+var bands=["108 Hz resonance","432 Hz resonance","BLE 2.4 GHz design target*","UWB 6.5 GHz design target*","Wide sweep design target*"];
+var band=el("rfBand"),power=el("rfPower"),fill=el("rfFill"),meter=el("rfMeter"),status=el("rfStatus");
+var charge=0,timer=null,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function paint(){
+ fill.style.width=charge+"%";meter.setAttribute("aria-valuenow",String(Math.round(charge)));
+ status.textContent="Charge "+Math.round(charge)+"% · "+(charge>=100?"full picture — still simulated, nothing sent":timer?"charging in picture only":"resting");
+ el("rfBandOut").textContent=bands[Number(band.value)];
+ el("rfPowerOut").textContent=power.value+" units";
+}
+function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+band.addEventListener("input",paint);power.addEventListener("input",paint);
+el("rfCharge").addEventListener("click",function(){
+ stopTimer();var step=Math.max(1,Number(power.value)/10);
+ if(reduced){charge=100;paint();return;}
+ timer=setInterval(function(){charge=Math.min(100,charge+step);if(charge>=100)stopTimer();paint();},120);paint();
+});
+el("rfRest").addEventListener("click",function(){stopTimer();charge=0;paint();});
+var boxes=document.querySelectorAll(".checklist input");
+boxes.forEach(function(b){b.addEventListener("change",function(){
+ var done=0;boxes.forEach(function(x){if(x.checked)done++;});
+ el("rfCheckNote").textContent=done+" of "+boxes.length+" reviewed. Ticks stay on this page.";
+});});
+paint();
 })();
 </script>
 </body>
