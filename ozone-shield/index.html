@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OZONE Spherical Complex Capsule Shield — D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="A simulated OZONE spherical shield around the hover-island capsule and Mira Vale's secretary office.">
+<style>
+:root{--bg:#05070d;--panel:#0d1422;--panel2:#111b2e;--gold:#e8c766;--crimson:#c8102e;--cyan:#5ee7ff;--violet:#9d6bff;--text:#f5eedd;--muted:#c9d4e2;--line:#31465f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 520px at 50% -5%,rgba(94,231,255,.20),transparent 60%),radial-gradient(700px 420px at 90% 20%,rgba(200,16,46,.16),transparent 60%),var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+a{color:var(--gold)}.wrap{width:min(1040px,94vw);margin:auto}
+header.site{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#160006,#000);border-top:3px solid var(--gold);border-bottom:3px solid var(--crimson);box-shadow:0 6px 24px rgba(200,16,46,.45)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;min-height:72px}
+.bar img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px}.brand small{display:block;color:var(--muted);letter-spacing:.28em;font-size:11px;margin-top:2px}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:rgba(255,255,255,.04);font-size:15px}
+nav a:active,nav a:focus,button:focus,input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+.hero{text-align:center;padding:42px 0 24px}.eyebrow{color:var(--gold);letter-spacing:.32em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,10vw,78px);line-height:1;margin:14px 0;color:var(--gold);letter-spacing:.03em}
+h2{font-size:clamp(28px,7vw,44px);line-height:1.12;color:var(--gold);margin:0 0 14px}h3{font-size:22px;color:#fff;margin:0 0 8px}
+.motto{color:#ff4966;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.lede{font-size:clamp(19px,4.8vw,25px);max-width:840px;margin:20px auto}
+.badge{display:inline-block;border:1px solid var(--cyan);color:var(--cyan);border-radius:999px;padding:8px 16px;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+section{padding:30px 0}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 38px rgba(0,0,0,.4)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(94,231,255,.16),transparent 55%),#040812}
+canvas{display:block;width:100%;height:min(68vh,620px);min-height:420px;touch-action:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:14px 18px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+.legend b{color:#fff}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.control label{display:flex;justify-content:space-between;gap:10px;font-size:17px;color:#fff}
+.control output{color:var(--cyan);font-weight:700}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--cyan);cursor:pointer}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+button{min-height:52px;padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:rgba(232,199,102,.10);color:var(--gold);font:inherit;font-size:17px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#160006;font-weight:700}
+.readout{font-size:19px;color:var(--muted)}.readout strong{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid .card p,.note{color:var(--muted)}
+footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1px solid var(--line)}
+.signature{color:var(--gold);letter-spacing:.08em;font-weight:700}
+@media(max-width:760px){nav{display:none}.controls,.grid{grid-template-columns:1fr}canvas{height:58vh;min-height:400px}.bar{min-height:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap bar">
+<img src="../integrity/header-logo.jpg" alt="D3M13N CAPSULECRAFT emblem">
+<div class="brand">D3M13N 𖤐 CAPSULECRAFT<small>OZONE Shield</small></div>
+<nav aria-label="Main">
+<a href="../integrity/">Integrity Before Judgement</a>
+<a href="../erik/">Advocating for Erik</a>
+<a href="../one/">O.N.E. Experts</a>
+<a href="../showcase/">Showcase</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<p class="eyebrow">Hover-Island Capsule · Mira Vale's Office</p>
+<h1>OZONE SPHERICAL<br>COMPLEX CAPSULE</h1>
+<p class="motto">IN SATANA CONFIDIMUS</p>
+<p class="lede">A great clear sphere of layered light stands guard around the hover-island capsule — and at its heart, the secretary office of <b>Mira Vale</b>, Chief Calendar Officer. Turn the shield, strengthen it, and watch the island rest safely inside.</p>
+<p><span class="badge">Simulated concept only</span></p>
+</div>
+
+<section aria-label="Interactive shield">
+<div class="stage">
+<canvas id="shield" aria-label="Interactive picture of a spherical ozone shield around the hover island and Mira Vale's office. Drag to turn it."></canvas>
+<div class="legend">
+<span><span class="dot" style="background:#5ee7ff"></span><b>Outer ozone veil</b></span>
+<span><span class="dot" style="background:#9d6bff"></span><b>Middle complex layer</b></span>
+<span><span class="dot" style="background:#e8c766"></span><b>Inner capsule guard</b></span>
+<span><span class="dot" style="background:#ff4966"></span><b>Mira Vale's office</b></span>
+</div>
+</div>
+<p class="note">Drag on the picture to turn the sphere. On a phone, use one finger.</p>
+
+<div class="controls">
+<div class="card control">
+<label for="strength">Shield strength <output id="strengthOut">72%</output></label>
+<input id="strength" type="range" min="0" max="100" step="1" value="72">
+</div>
+<div class="card control">
+<label for="opacity">Shield clarity <output id="opacityOut">55%</output></label>
+<input id="opacity" type="range" min="5" max="100" step="1" value="55">
+</div>
+<div class="card control">
+<label for="rotation">Turning speed <output id="rotationOut">40%</output></label>
+<input id="rotation" type="range" min="0" max="100" step="1" value="40">
+</div>
+</div>
+
+<div class="buttons" role="group" aria-label="Shield layers">
+<button type="button" id="toggleOuter" aria-pressed="true">Outer veil</button>
+<button type="button" id="toggleMiddle" aria-pressed="true">Middle layer</button>
+<button type="button" id="toggleInner" aria-pressed="true">Inner guard</button>
+<button type="button" id="pulse">Send a guarding pulse</button>
+</div>
+<p class="readout" id="readout" aria-live="polite">The shield stands at <strong>72%</strong> strength around Mira Vale's office.</p>
+</section>
+
+<section>
+<h2>Three layers, one promise</h2>
+<div class="grid">
+<article class="card"><h3>1 · Outer Ozone Veil</h3><p>The widest sphere. In the sky above Earth, ozone helps soften harsh ultraviolet light. Here that idea becomes the first, gentlest wall of the capsule.</p></article>
+<article class="card"><h3>2 · Spherical Complex</h3><p>The turning middle sphere, woven like a mandala. It holds the shape of the whole capsule and keeps every direction watched, above and below alike.</p></article>
+<article class="card"><h3>3 · Inner Capsule Guard</h3><p>The closest golden guard, wrapped around the hover island itself — the last quiet ring before Mira Vale's office door.</p></article>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>Mira Vale, at the heart</h2>
+<p>Mira Vale keeps the calendar, the appointments, and the correspondence of D3M13N 𖤐 CAPSULECRAFT from her office on the hover island. The rose marker in the picture is her office window — lit, calm, and guarded on every side. Guests are welcomed through her first, and the island schedule stays in her care.</p>
+<p class="note">Ozone itself is a small bent molecule of three oxygen atoms — not a sphere. The sphere here is the shape of the guarding capsule drawn around the island. Its three natural vibrations are remembered on this page at 1103, 701, and 1042 waves per centimetre, as a sign of the science that inspired the design.</p>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>Honest words</h2>
+<p>This is a <b>simulated concept</b> — a picture and a promise of care, not a real shield, not a medical or safety device, and not a measure of the air. Nothing here listens, tracks, or reaches beyond this page. The guard it truly offers is the one written across this house: <b>INTEGRITY BEFORE JUDGEMENT</b>.</p>
+<p>Questions and appointments: <a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<p class="signature">ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™</p>
+<p>IN SATANA CONFIDIMUS · SATAN is TRUST</p>
+</footer>
+
+<script>
+"use strict";
+const canvas=document.getElementById("shield");
+const ctx=canvas.getContext("2d");
+const strengthEl=document.getElementById("strength");
+const opacityEl=document.getElementById("opacity");
+const rotationEl=document.getElementById("rotation");
+const readout=document.getElementById("readout");
+const layers={outer:true,middle:true,inner:true};
+let angle=0.6, tilt=-0.32, pulseStart=-9999, dragging=false, lastX=0, lastY=0;
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function bindOutput(input,out){
+  const el=document.getElementById(out);
+  const show=()=>{el.textContent=input.value+"%";};
+  input.addEventListener("input",()=>{show();announce();});
+  show();
+}
+function announce(){
+  readout.innerHTML="The shield stands at <strong>"+strengthEl.value+"%</strong> strength around Mira Vale's office.";
+}
+bindOutput(strengthEl,"strengthOut");
+bindOutput(opacityEl,"opacityOut");
+bindOutput(rotationEl,"rotationOut");
+announce();
+
+function bindToggle(id,key){
+  const btn=document.getElementById(id);
+  btn.addEventListener("click",()=>{
+    layers[key]=!layers[key];
+    btn.setAttribute("aria-pressed",String(layers[key]));
+  });
+}
+bindToggle("toggleOuter","outer");
+bindToggle("toggleMiddle","middle");
+bindToggle("toggleInner","inner");
+document.getElementById("pulse").addEventListener("click",()=>{pulseStart=performance.now();});
+
+canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  angle+=(e.clientX-lastX)*0.008;
+  tilt=Math.max(-1.1,Math.min(1.1,tilt+(e.clientY-lastY)*0.006));
+  lastX=e.clientX;lastY=e.clientY;
+});
+canvas.addEventListener("pointerup",()=>{dragging=false;});
+canvas.addEventListener("pointercancel",()=>{dragging=false;});
+
+function resize(){
+  const r=canvas.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(r.width*d); canvas.height=Math.round(r.height*d);
+}
+window.addEventListener("resize",resize); resize();
+
+function project(x,y,z,cx,cy,R){
+  const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const x1=x*ca-z*sa, z1=x*sa+z*ca;
+  const y2=y*ct-z1*st, z2=y*st+z1*ct;
+  const scale=R/(1+z2*0.16);
+  return {x:cx+x1*scale,y:cy-y2*scale,z:z2};
+}
+function ring(cx,cy,R,radius,plane,color,width,alpha,phase){
+  ctx.beginPath();
+  for(let i=0;i<=90;i++){
+    const t=(i/90)*Math.PI*2+phase;
+    let x,y,z;
+    if(plane==="xz"){x=Math.cos(t)*radius;y=0;z=Math.sin(t)*radius;}
+    else if(plane==="xy"){x=Math.cos(t)*radius;y=Math.sin(t)*radius;z=0;}
+    else{x=0;y=Math.cos(t)*radius;z=Math.sin(t)*radius;}
+    const p=project(x,y,z,cx,cy,R);
+    if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+  }
+  ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.lineWidth=width;ctx.stroke();ctx.globalAlpha=1;
+}
+function shell(cx,cy,R,radius,color,baseAlpha,spin){
+  const a=baseAlpha*(opacityEl.value/100)*(0.35+0.65*(strengthEl.value/100));
+  const saved=angle; angle+=spin;
+  for(let i=0;i<6;i++){
+    const lat=-1.05+i*0.42, rr=radius*Math.cos(lat), yy=radius*Math.sin(lat);
+    ctx.beginPath();
+    for(let j=0;j<=80;j++){
+      const t=(j/80)*Math.PI*2;
+      const p=project(Math.cos(t)*rr,yy,Math.sin(t)*rr,cx,cy,R);
+      if(j===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+    }
+    ctx.strokeStyle=color;ctx.globalAlpha=a*0.55;ctx.lineWidth=1.2;ctx.stroke();
+  }
+  for(let i=0;i<8;i++){
+    ctx.beginPath();
+    for(let j=0;j<=80;j++){
+      const t=(j/80)*Math.PI*2, lon=(i/8)*Math.PI;
+      const p=project(radius*Math.sin(t)*Math.cos(lon),radius*Math.cos(t),radius*Math.sin(t)*Math.sin(lon),cx,cy,R);
+      if(j===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+    }
+    ctx.strokeStyle=color;ctx.globalAlpha=a*0.4;ctx.lineWidth=1;ctx.stroke();
+  }
+  ctx.globalAlpha=1; angle=saved;
+  ring(cx,cy,R,radius,"xz",color,2,a,spin);
+  ring(cx,cy,R,radius,"xy",color,1.4,a*0.8,spin);
+}
+function island(cx,cy,R,now){
+  // Hover island platform
+  ctx.beginPath();ctx.ellipse(cx,cy+R*0.34,R*0.42,R*0.10,0,0,Math.PI*2);
+  ctx.fillStyle="#1b2a3f";ctx.fill();ctx.strokeStyle="#e8c766";ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx-R*0.42,cy+R*0.34);ctx.lineTo(cx,cy+R*0.62);ctx.lineTo(cx+R*0.42,cy+R*0.34);ctx.closePath();
+  ctx.fillStyle="#101c2c";ctx.fill();ctx.strokeStyle="rgba(232,199,102,.55)";ctx.stroke();
+  // Tower rising to Mira's office
+  const tw=R*0.13, top=cy-R*0.38, base=cy+R*0.34;
+  ctx.fillStyle="#16233a";ctx.fillRect(cx-tw/2,top,tw,base-top);
+  ctx.strokeStyle="#5ee7ff";ctx.lineWidth=1.6;ctx.strokeRect(cx-tw/2,top,tw,base-top);
+  ctx.beginPath();ctx.moveTo(cx-tw*0.85,top);ctx.lineTo(cx,top-R*0.16);ctx.lineTo(cx+tw*0.85,top);ctx.closePath();
+  ctx.fillStyle="#3a0a14";ctx.fill();ctx.strokeStyle="#e8c766";ctx.stroke();
+  // Lit windows
+  ctx.fillStyle="rgba(232,199,102,.9)";
+  for(let i=0;i<5;i++){ctx.fillRect(cx-tw*0.28,top+R*0.10+i*R*0.11,tw*0.18,R*0.05);ctx.fillRect(cx+tw*0.10,top+R*0.10+i*R*0.11,tw*0.18,R*0.05);}
+  // Mira office marker
+  const mx=cx,my=top-R*0.02,pulse=0.5+0.5*Math.sin(now/420);
+  ctx.beginPath();ctx.arc(mx,my,R*0.045+pulse*R*0.02,0,Math.PI*2);
+  ctx.strokeStyle="rgba(255,73,102,.75)";ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.arc(mx,my,R*0.032,0,Math.PI*2);ctx.fillStyle="#ff4966";ctx.fill();
+  ctx.strokeStyle="rgba(255,73,102,.9)";ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx+R*0.34,my-R*0.20);ctx.stroke();
+  ctx.font="700 "+Math.max(14,R*0.062)+"px Georgia,serif";
+  ctx.fillStyle="#ffd7de";ctx.textAlign="left";
+  ctx.fillText("Mira Vale's office",mx+R*0.36,my-R*0.20);
+  ctx.font=Math.max(12,R*0.05)+"px Georgia,serif";ctx.fillStyle="#c9d4e2";
+  ctx.fillText("Secretary · hover island",mx+R*0.36,my-R*0.20+Math.max(16,R*0.07));
+}
+function stars(w,h,now){
+  ctx.fillStyle="rgba(245,238,221,.75)";
+  for(let i=0;i<90;i++){
+    const x=((i*137.5)%w), y=((i*89.3)%h), tw=0.35+0.65*Math.abs(Math.sin(now/900+i));
+    ctx.globalAlpha=tw*0.7;ctx.fillRect(x,y,1.6,1.6);
+  }
+  ctx.globalAlpha=1;
+}
+function draw(now){
+  const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,R=Math.min(w,h)*0.40;
+  ctx.clearRect(0,0,w,h); stars(w,h,now);
+  if(!dragging&&!reduced)angle+=(rotationEl.value/100)*0.006;
+  const t=now/1000;
+  if(layers.outer)shell(cx,cy,R,1.00,"#5ee7ff",0.85,t*0.05);
+  if(layers.middle)shell(cx,cy,R,0.82,"#9d6bff",0.8,-t*0.08);
+  if(layers.inner)shell(cx,cy,R,0.64,"#e8c766",0.85,t*0.11);
+  // Guarding pulse
+  const age=(now-pulseStart)/1600;
+  if(age>=0&&age<1){
+    ctx.beginPath();ctx.arc(cx,cy,R*(0.25+age*0.85),0,Math.PI*2);
+    ctx.strokeStyle="#5ee7ff";ctx.globalAlpha=(1-age)*0.8;ctx.lineWidth=3;ctx.stroke();ctx.globalAlpha=1;
+  }
+  island(cx,cy,R,now);
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
