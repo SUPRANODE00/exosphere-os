@@ -33,6 +33,20 @@ pre{background:#05060a;border:1px solid #ffffff22;border-radius:12px;padding:10p
 <button data-cam="office">Mira office</button><button data-cam="helipad">Helipad</button>
 <button data-cam="orbit" id="orbitBtn">Auto-orbit</button>
 </div>
+
+<h3>PENTASENSORY LENS</h3>
+<p style="font-size:13px;line-height:1.55;margin:6px 0">The island receives through five senses. Enable each source on your phone; the capsule, spine, and ozone band answer in real time. Nothing is recorded or sent anywhere — sensing stays on your device.</p>
+<div class="row">
+<button id="senseSight">Sight · camera light</button>
+<button id="senseSound">Sound · microphone</button>
+<button id="senseTouch">Touch · motion &amp; press</button>
+<button id="senseAir">Air · ozone breath</button>
+<button id="senseTaste">Taste · mineral note</button>
+</div>
+<div id="senseMeters" style="font-size:13px;line-height:1.9;margin-top:8px">
+Sight <span id="mSight">—</span><br>Sound <span id="mSound">—</span><br>
+Touch <span id="mTouch">—</span><br>Air <span id="mAir">—</span><br>Taste <span id="mTaste">—</span>
+</div>
 <h3>STATE PACKET</h3><div class="row">
 <button id="exportBtn">Export JSON</button><button id="copyBtn">Copy JSON</button>
 </div>
@@ -240,6 +254,58 @@ $('exportBtn').onclick=()=>{const a=document.createElement('a');
  {type:'application/json'}));a.download='supratower-bubble.json';a.click()};
 $('copyBtn').onclick=()=>navigator.clipboard?.writeText(JSON.stringify(packet(),null,2));
 
+
+// Pentasensory receptive lens — on-device only, nothing recorded or sent
+const SENSE={sight:0,sound:0,touch:0,air:.5,taste:.3};
+const bar=v=>'█'.repeat(Math.round(v*14))+'░'.repeat(14-Math.round(v*14));
+function senseHud(){const m={Sight:SENSE.sight,Sound:SENSE.sound,Touch:SENSE.touch,Air:SENSE.air,Taste:SENSE.taste};
+ for(const k in m){const el=document.getElementById('m'+k);if(el)el.textContent=bar(m[k])}}
+setInterval(senseHud,200);
+document.getElementById('senseSight').onclick=async e=>{
+ try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  const v=document.createElement('video');v.srcObject=stream;v.muted=true;await v.play();
+  const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');
+  e.target.classList.add('on');e.target.textContent='Sight · receiving';
+  setInterval(()=>{x.drawImage(v,0,0,16,16);const d=x.getImageData(0,0,16,16).data;
+   let sum=0;for(let i=0;i<d.length;i+=4)sum+=(d[i]+d[i+1]+d[i+2])/3;
+   SENSE.sight=Math.min(1,sum/(16*16)/255*1.6)},250);
+ }catch(_){e.target.textContent='Sight · permission denied'}};
+document.getElementById('senseSound').onclick=async e=>{
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),
+   an=ctx.createAnalyser();an.fftSize=256;src.connect(an);
+  const data=new Uint8Array(an.frequencyBinCount);
+  e.target.classList.add('on');e.target.textContent='Sound · receiving';
+  setInterval(()=>{an.getByteFrequencyData(data);
+   SENSE.sound=Math.min(1,data.reduce((a,b)=>a+b,0)/data.length/110)},120);
+ }catch(_){e.target.textContent='Sound · permission denied'}};
+document.getElementById('senseTouch').onclick=async e=>{
+ if(window.DeviceOrientationEvent?.requestPermission)
+  await DeviceOrientationEvent.requestPermission().catch(()=>{});
+ e.target.classList.add('on');e.target.textContent='Touch · receiving';
+ addEventListener('deviceorientation',ev=>{
+  SENSE.touch=Math.min(1,(Math.abs(ev.beta||0)+Math.abs(ev.gamma||0))/120)});
+ addEventListener('pointerdown',()=>{SENSE.touch=1;
+  if(navigator.vibrate)navigator.vibrate(18)});
+ addEventListener('pointerup',()=>setTimeout(()=>SENSE.touch*=.4,300))};
+document.getElementById('senseAir').onclick=e=>{
+ e.target.classList.toggle('on');
+ const on=e.target.classList.contains('on');
+ e.target.textContent=on?'Air · breathing with you':'Air · ozone breath';
+ if(on){const t0=Date.now();e._iv=setInterval(()=>{
+  SENSE.air=.5+.5*Math.sin((Date.now()-t0)/2400)},150)}
+ else{clearInterval(e._iv);SENSE.air=.5}};
+document.getElementById('senseTaste').onclick=e=>{
+ e.target.classList.toggle('on');
+ const notes=['iron rain','ozone sharp','river mineral','gold dust','pine resin'];
+ let i=0;const on=e.target.classList.contains('on');
+ if(on){e._iv=setInterval(()=>{SENSE.taste=.25+.7*Math.random();
+   e.textContent='Taste · '+notes[i++%notes.length]},2600)}
+ else{clearInterval(e._iv);e.textContent='Taste · mineral note';SENSE.taste=.3}};
+// Senses drive the island: sight->capsule glow, sound->spine, touch->bob,
+// air->ozone band, taste->sign warmth. Applied in animate via window hook.
+window.__sense=SENSE;
+
 function resize(){const w=view.clientWidth,h=view.clientHeight;
  renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
@@ -248,25 +314,25 @@ function animate(){requestAnimationFrame(animate);
  const t=clock.getElapsedTime();
  bubble.scale.setScalar(S.bubbleR*(1+Math.sin(t*.8)*.006));
  bubbleMat.uniforms.uTime.value=t;
- bubbleMat.uniforms.uGlow.value=S.bubbleGlow;
+ bubbleMat.uniforms.uGlow.value=S.bubbleGlow*(.55+window.__sense.sight*.9);
  stars.material.opacity=S.stars*.9;stars.rotation.y=t*.004;
  Object.values(winRings).forEach((r,i)=>{r.rotation.z=t*(.03+i*.012)});
  spine.material.color.setHSL(.985,1,.32+.2*S.spine*(.7+.3*Math.sin(t*3)));
- spineLight.intensity=650*S.spine*(.75+.25*Math.sin(t*3));
- signGlow.material.opacity=.35+.4*S.sign;
+ spineLight.intensity=650*S.spine*(.75+.25*Math.sin(t*3))*(1+window.__sense.sound*1.6);
+ signGlow.material.opacity=.25+.45*S.sign*(.5+window.__sense.taste);
  seal.rotation.z=t*.6;
  beacon.material.color.setHSL(0,1,.25+.35*Math.abs(Math.sin(t*2.4)));
  const ha=t*.32;heli.position.set(Math.cos(ha)*9,57.5+Math.sin(t*1.3)*.7,Math.sin(ha)*9);
  heli.rotation.y=-ha;rotor.rotation.y=t*28;
  cars.forEach(c=>{c.position.x+=c.userData.v*S.traffic;
   if(c.position.x>46)c.position.x=-46;if(c.position.x<-46)c.position.x=46});
- island.position.y=Math.sin(t*.45)*.55;
+ island.position.y=Math.sin(t*.45)*.55+window.__sense.touch*.8;
  island.rotation.y=Math.sin(t*.05)*.03;
  capsuleMesh.scale.setScalar(S.bubbleR*1.02);
  capsuleMesh2.scale.setScalar(S.bubbleR*1.09);
  capsuleMesh.rotation.y=t*.05;capsuleMesh.rotation.x=t*.021;
  capsuleMesh2.rotation.y=-t*.034;
- ozoneBand.material.opacity=.1+.09*S.bubbleGlow*(.7+.3*Math.sin(t*1.7));
+ ozoneBand.material.opacity=.06+.22*window.__sense.air*S.bubbleGlow;
  falls.forEach((f,i)=>{f.material.opacity=.28+.18*Math.sin(t*2.2+i*1.7)});
  controls.autoRotate=S.orbit;controls.autoRotateSpeed=.7;controls.update();
  if(t-hudT>.3){hudT=t;
