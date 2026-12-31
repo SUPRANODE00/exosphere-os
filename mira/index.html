@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mira Vale — Originsphere Presence-Life Editor</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#07080d;color:#f3ead8;font-family:system-ui,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-rows:52px 1fr 46dvh;height:100dvh}
+header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#10121c;border-bottom:1px solid #c9a22755}
+header b{letter-spacing:.08em}header span{color:#c9a227;font-size:12px}
+#stateBadge{margin-left:auto;background:#7a1020;border:1px solid #c9a227;border-radius:999px;padding:6px 12px;font-size:12px}
+#view{position:relative;min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;left:10px;top:10px;background:#000a;border:1px solid #c9a22766;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.5;pointer-events:none}
+#panel{overflow:auto;background:#10121c;border-top:1px solid #c9a22755;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+h3{margin:14px 0 6px;color:#c9a227;font-size:13px;letter-spacing:.12em}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #c9a22788;background:#1a1d2c;color:#f3ead8;font-size:14px}
+button.on{background:#7a1020;border-color:#e8c766}
+label{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:8px;min-height:44px;font-size:13px}
+input[type=range]{width:100%;height:36px;accent-color:#c9a227}
+pre{background:#05060a;border:1px solid #ffffff22;border-radius:12px;padding:10px;font-size:11px;overflow:auto;max-height:180px}
+@media(min-width:900px){#app{grid-template-rows:52px 1fr;grid-template-columns:1fr 380px}header{grid-column:1/3}#panel{border-top:0;border-left:1px solid #c9a22755}}
+</style></head><body>
+<div id="app">
+<header><b>MIRA VALE</b><span>ORIGINSPHERE PRESENCE-LIFE EDITOR · LEVEL 63</span><div id="stateBadge">ASSISTED</div></header>
+<div id="view"><div id="hud">Heartbeat —<br>Freshness —<br>Authority: prepare &amp; remind</div></div>
+<section id="panel">
+<h3>PRESENCE STATE</h3><div class="row" id="states"></div>
+<h3>MATERIAL</h3><div class="row" id="materials"></div>
+<h3>LIFE</h3><div class="row">
+<button id="lifeBtn" class="on">Presence-life: ON</button>
+<button id="speakBtn">Mira speaks brief</button>
+<button id="saluteBtn">Salute</button>
+<button id="portraitBtn">Portrait plane</button>
+</div>
+<h3>JOINTS</h3><div id="joints"></div>
+<h3>IK TARGET — TABLET HAND</h3><div id="ik"></div>
+<h3>HOLOGRAM SHADER</h3><div id="shader"></div>
+<h3>CAMERA</h3><div class="row">
+<button data-cam="front">Front</button><button data-cam="office">Office</button>
+<button data-cam="close">Close</button><button data-cam="orbit" id="orbitBtn">Auto-orbit</button>
+</div>
+<h3>STATE PACKET</h3><div class="row">
+<button id="exportBtn">Export JSON</button><button id="copyBtn">Copy JSON</button>
+<label style="display:block">Import <input id="importFile" type="file" accept="application/json"></label>
+</div>
+<pre id="telemetry"></pre>
+</section></div>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const S={state:'ASSISTED',material:'PBR',life:true,orbit:false,salute:0,
+ joints:{neck_yaw:.12,neck_pitch:.03,l_shoulder:-.42,l_wrist:.24,r_shoulder:.12,tablet_tilt:.52},
+ ik:{x:.34,y:1.18,z:.34},shader:{scan:42,rim:1.25},fresh:1,beat:0};
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0c16);scene.fog=new THREE.Fog(0x0a0c16,8,22);
+const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,1.7,5.2);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,1.15,0);controls.enableDamping=true;controls.maxPolarAngle=1.55;
+scene.add(new THREE.HemisphereLight(0xfff2d8,0x1a1026,1.6));
+const key=new THREE.DirectionalLight(0xffe6bb,2.4);key.position.set(3,5,4);scene.add(key);
+const crimson=new THREE.PointLight(0xff2233,18,9);crimson.position.set(-2.4,2.6,-1.4);scene.add(crimson);
+
+const M={
+ skin:new THREE.MeshStandardMaterial({color:0x9a6544,roughness:.55}),
+ hair:new THREE.MeshStandardMaterial({color:0x1c100b,roughness:.45}),
+ navy:new THREE.MeshStandardMaterial({color:0x14204a,roughness:.62}),
+ white:new THREE.MeshStandardMaterial({color:0xf6f1e6,roughness:.7}),
+ crimson:new THREE.MeshStandardMaterial({color:0x8f1024,roughness:.5}),
+ gold:new THREE.MeshStandardMaterial({color:0xc9a227,metalness:.85,roughness:.28}),
+ black:new THREE.MeshStandardMaterial({color:0x0b0b10,roughness:.35}),
+ marble:new THREE.MeshStandardMaterial({color:0x11131d,roughness:.25,metalness:.15})};
+const allMats=Object.values(M);
+function mesh(geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);return m}
+
+// Office
+const floor=mesh(new THREE.CircleGeometry(4.4,64),M.marble,0,0,0);floor.rotation.x=-Math.PI/2;scene.add(floor);
+const desk=mesh(new THREE.BoxGeometry(2.5,.12,.8),M.marble,.65,.78,-.85);scene.add(desk);
+const deskBase=mesh(new THREE.BoxGeometry(2.3,.72,.65),M.black,.65,.39,-.85);scene.add(deskBase);
+const wall=mesh(new THREE.PlaneGeometry(5.4,3.1),new THREE.MeshStandardMaterial({color:0x111625,roughness:.8}),0,1.7,-1.8);scene.add(wall);
+// calendar grid on wall
+for(let r=0;r<5;r++)for(let c=0;c<7;c++){
+ const hot=(r===2&&c===4);
+ const cell=mesh(new THREE.PlaneGeometry(.3,.3),
+  new THREE.MeshBasicMaterial({color:hot?0xc9a227:0x22304f,transparent:true,opacity:.85}),
+  .55+c*.36,2.45-r*.38,-1.78);scene.add(cell);}
+// Originsphere rings
+const rings=new THREE.Group();
+[[1.45,0xc9a227],[1.62,0x8f1024],[1.8,0x2b6cff]].forEach(([r,c],i)=>{
+ const ring=mesh(new THREE.TorusGeometry(r,.012,10,160),
+  new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.75}),0,1.25,0);
+ ring.rotation.set(i*.7,i*1.1,0);rings.add(ring);});
+scene.add(rings);
+// particles
+const pGeo=new THREE.BufferGeometry(),pts=[];
+for(let i=0;i<500;i++){const a=Math.random()*6.28,r=1.5+Math.random()*2.6;
+ pts.push(Math.cos(a)*r,Math.random()*3.2,Math.sin(a)*r)}
+pGeo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xc9a227,size:.018,transparent:true,opacity:.7})));
+
+// Mira figure (stylized rig; portrait plane carries photoreal identity)
+const mira=new THREE.Group();scene.add(mira);
+const hips=mesh(new THREE.CylinderGeometry(.21,.27,.55,24),M.navy,0,.98,0);mira.add(hips); // skirt
+[-1,1].forEach(s=>{
+ const leg=mesh(new THREE.CylinderGeometry(.055,.045,.62,14),M.black,s*.1,.45,0);mira.add(leg);
+ const boot=mesh(new THREE.CylinderGeometry(.065,.075,.42,14),M.black,s*.1,.21,.01);mira.add(boot);
+ const foot=mesh(new THREE.BoxGeometry(.1,.06,.24),M.black,s*.1,.03,.07);mira.add(foot);});
+const torso=mesh(new THREE.CylinderGeometry(.2,.16,.58,24),M.navy,0,1.5,0);mira.add(torso);
+const shirt=mesh(new THREE.BoxGeometry(.16,.42,.03),M.white,0,1.52,.18);mira.add(shirt);
+const tie=mesh(new THREE.BoxGeometry(.055,.4,.02),M.crimson,0,1.5,.205);mira.add(tie);
+const belt=mesh(new THREE.TorusGeometry(.185,.025,10,40),M.black,0,1.24,0);belt.rotation.x=Math.PI/2;mira.add(belt);
+const buckle=mesh(new THREE.BoxGeometry(.09,.06,.02),M.gold,0,1.24,.19);mira.add(buckle);
+const badge=mesh(new THREE.CylinderGeometry(.045,.045,.015,24),M.gold,.13,1.66,.17);badge.rotation.x=Math.PI/2;mira.add(badge);
+[-1,1].forEach(s=>{const ep=mesh(new THREE.BoxGeometry(.17,.025,.09),M.gold,s*.22,1.78,0);mira.add(ep)});
+
+const neck=new THREE.Group();neck.position.set(0,1.82,0);mira.add(neck);
+const head=mesh(new THREE.SphereGeometry(.145,32,24),M.skin,0,.17,0);head.scale.set(.88,1.08,.94);neck.add(head);
+const hair=mesh(new THREE.SphereGeometry(.152,32,24),M.hair,0,.2,-.025);hair.scale.set(.92,1.05,.96);neck.add(hair);
+const face=mesh(new THREE.SphereGeometry(.138,32,24),M.skin,0,.16,.035);face.scale.set(.82,1.02,.82);neck.add(face);
+const bun=mesh(new THREE.SphereGeometry(.085,20,16),M.hair,0,.24,-.15);neck.add(bun);
+const lips=mesh(new THREE.SphereGeometry(.028,14,10),M.crimson,0,.085,.145);lips.scale.set(1.4,.45,.5);neck.add(lips);
+[-1,1].forEach(s=>{const eye=mesh(new THREE.SphereGeometry(.014,10,8),M.black,s*.05,.19,.135);neck.add(eye)});
+
+function arm(side){const g=new THREE.Group();g.position.set(side*.24,1.74,0);
+ const upper=mesh(new THREE.CylinderGeometry(.05,.045,.42,14),M.navy,0,-.2,0);g.add(upper);
+ const wrist=new THREE.Group();wrist.position.set(0,-.42,0);g.add(wrist);
+ const hand=mesh(new THREE.SphereGeometry(.05,14,10),M.skin,0,-.05,0);wrist.add(hand);
+ mira.add(g);return{g,wrist}}
+const armL=arm(1),armR=arm(-1); // her left holds tablet (viewer right)
+
+// Holographic tablet with shader uniforms from the spec
+const holoMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
+ blending:THREE.AdditiveBlending,
+ uniforms:{uTime:{value:0},uScanlineFreq:{value:42},uRimGlow:{value:1.25}},
+ vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vV;
+  void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.);
+  vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-wp.xyz);
+  gl_Position=projectionMatrix*viewMatrix*wp;}`,
+ fragmentShader:`uniform float uTime,uScanlineFreq,uRimGlow;
+  varying vec2 vUv;varying vec3 vN;varying vec3 vV;
+  void main(){float scan=.72+.28*sin(vUv.y*uScanlineFreq*6.28318-uTime*5.);
+  vec2 g=fract(vUv*vec2(7.,5.));float lines=1.-step(.06,g.x)*step(.08,g.y);
+  vec2 id=floor(vUv*vec2(7.,5.));
+  float active=step(abs(id.x-4.),.1)*step(abs(id.y-3.),.1);
+  float fres=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.4);
+  vec3 core=vec3(0.,.94,1.),acc=vec3(1.,.72,.3);
+  vec3 col=mix(core*.35,core,lines*.65);col=mix(col,acc,active*.85);
+  col=col*scan+core*fres*uRimGlow;
+  gl_FragColor=vec4(col,clamp(.32+lines*.28+active*.35+fres*.55,.25,.95));}`});
+const tablet=new THREE.Group();
+tablet.add(mesh(new THREE.BoxGeometry(.42,.3,.015),M.black));
+const holo=mesh(new THREE.PlaneGeometry(.4,.28),holoMat,0,0,.02);tablet.add(holo);
+scene.add(tablet);
+const ikMarker=mesh(new THREE.SphereGeometry(.03,14,10),
+ new THREE.MeshBasicMaterial({color:0xffb84d}));scene.add(ikMarker);
+
+// Photoreal portrait plane (identity reference beside the rig)
+const portrait=new THREE.Mesh(new THREE.PlaneGeometry(1.05,1.87),
+ new THREE.MeshBasicMaterial({transparent:true,opacity:0}));
+portrait.position.set(-1.55,1.25,-.4);portrait.rotation.y=.35;scene.add(portrait);
+new THREE.TextureLoader().load(
+ 'mira-vale.webp',
+ t=>{t.colorSpace=THREE.SRGBColorSpace;portrait.material.map=t;portrait.material.needsUpdate=true});
+
+// Controls UI
+const $=id=>document.getElementById(id);
+function btnRow(el,items,fn){items.forEach(v=>{const b=document.createElement('button');
+ b.textContent=v;b.onclick=()=>{[...el.children].forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');fn(v)};el.appendChild(b)});el.children[0]?.classList.add('on')}
+btnRow($('states'),['LIVE','ASSISTED','SCHEDULED','REMEMBERED','QUIET','ABSENT','REVOKED'],v=>{
+ S.state=v;$('stateBadge').textContent=v;S.fresh=v==='ABSENT'?.25:1;
+ mira.visible=v!=='REVOKED';rings.visible=v!=='REVOKED';});
+[...$('states').children][1].click();
+btnRow($('materials'),['PBR','CLAY','WIREFRAME','HOLO'],v=>{S.material=v;
+ allMats.forEach(m=>{m.wireframe=v==='WIREFRAME';m.transparent=v==='HOLO';
+  m.opacity=v==='HOLO'?.45:1;m.roughness=v==='CLAY'?.95:.55;m.needsUpdate=true});
+ if(v==='CLAY'){M.navy.color.set(0xb08968);M.skin.color.set(0xc9a189)}
+ else{M.navy.color.set(0x14204a);M.skin.color.set(0x9a6544)}});
+function slider(el,label,min,max,step,get,set){const l=document.createElement('label');
+ l.innerHTML=`<span>${label}</span>`;const i=document.createElement('input');
+ i.type='range';i.min=min;i.max=max;i.step=step;i.value=get();
+ const o=document.createElement('output');o.textContent=(+i.value).toFixed(2);
+ i.oninput=()=>{set(+i.value);o.textContent=(+i.value).toFixed(2)};
+ l.append(i,o);el.appendChild(l);return i}
+const J=S.joints;
+slider($('joints'),'Neck yaw',-.8,.8,.01,()=>J.neck_yaw,v=>J.neck_yaw=v);
+slider($('joints'),'Neck pitch',-.4,.5,.01,()=>J.neck_pitch,v=>J.neck_pitch=v);
+slider($('joints'),'Left shoulder',-1.6,.6,.01,()=>J.l_shoulder,v=>J.l_shoulder=v);
+slider($('joints'),'Left wrist',-1,1,.01,()=>J.l_wrist,v=>J.l_wrist=v);
+slider($('joints'),'Right shoulder',-2.6,.6,.01,()=>J.r_shoulder,v=>J.r_shoulder=v);
+slider($('joints'),'Tablet tilt',-.2,1.4,.01,()=>J.tablet_tilt,v=>J.tablet_tilt=v);
+slider($('ik'),'IK hand X',-.7,.9,.01,()=>S.ik.x,v=>S.ik.x=v);
+slider($('ik'),'IK hand Y',.4,1.9,.01,()=>S.ik.y,v=>S.ik.y=v);
+slider($('ik'),'IK hand Z',-.4,1,.01,()=>S.ik.z,v=>S.ik.z=v);
+slider($('shader'),'Scanline freq',4,120,1,()=>S.shader.scan,v=>S.shader.scan=v);
+slider($('shader'),'Rim glow',0,3,.01,()=>S.shader.rim,v=>S.shader.rim=v);
+
+$('lifeBtn').onclick=e=>{S.life=!S.life;e.target.classList.toggle('on',S.life);
+ e.target.textContent='Presence-life: '+(S.life?'ON':'OFF')};
+$('saluteBtn').onclick=()=>S.salute=1;
+$('portraitBtn').onclick=e=>{const on=portrait.material.opacity<.5;
+ portrait.material.opacity=on?.96:0;e.target.classList.toggle('on',on)};
+$('speakBtn').onclick=()=>{const u=new SpeechSynthesisUtterance(
+ 'Mira Vale, Chief Calendar Officer. Level 63 office reporting. '+
+ 'Presence state '+S.state.toLowerCase()+'. The calendar is in order, Erik.');
+ u.rate=.96;speechSynthesis.cancel();speechSynthesis.speak(u)};
+document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{
+ const c=b.dataset.cam;
+ if(c==='front')camera.position.set(0,1.7,5.2);
+ if(c==='office')camera.position.set(3.4,2.4,4.2);
+ if(c==='close')camera.position.set(.7,1.9,2.1);
+ if(c==='orbit'){S.orbit=!S.orbit;b.classList.toggle('on',S.orbit)}});
+
+function packet(){return{schema:'mira_vale.presence.v1',
+ timestamp_utc:new Date().toISOString(),avatar:'MIRA_VALE_CCO_LVL63',
+ presence:{state:S.state,freshness:+S.fresh.toFixed(3),
+  authority:'prepare-and-remind',revocable:true},
+ joints:{...J},ik_targets:{tablet_hand:[S.ik.x,S.ik.y,S.ik.z],
+  left_foot:[-.11,0,.04],right_foot:[.11,0,-.04]},
+ shader_uniforms:{material_preset:S.material,
+  holo_scanline_freq:S.shader.scan,rim_glow_intensity:S.shader.rim}}}
+$('exportBtn').onclick=()=>{const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(packet(),null,2)],
+ {type:'application/json'}));a.download='mira-vale-presence.json';a.click()};
+$('copyBtn').onclick=()=>navigator.clipboard?.writeText(JSON.stringify(packet(),null,2));
+$('importFile').onchange=async e=>{const d=JSON.parse(await e.target.files[0].text());
+ Object.assign(J,d.joints||{});const h=d.ik_targets?.tablet_hand;
+ if(h)[S.ik.x,S.ik.y,S.ik.z]=h;
+ if(d.shader_uniforms){S.shader.scan=d.shader_uniforms.holo_scanline_freq??S.shader.scan;
+  S.shader.rim=d.shader_uniforms.rim_glow_intensity??S.shader.rim}};
+
+function resize(){const w=view.clientWidth,h=view.clientHeight;
+ renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+const clock=new THREE.Clock();let hudT=0;
+function animate(){requestAnimationFrame(animate);
+ const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta?.()||.016,.05);
+ const life=S.life?1:0;
+ const breathe=Math.sin(t*1.4)*.012*life;
+ mira.position.y=breathe;mira.rotation.y=Math.sin(t*.35)*.05*life;
+ neck.rotation.y=J.neck_yaw+Math.sin(t*.8)*.14*life;
+ neck.rotation.x=J.neck_pitch+Math.cos(t*.6)*.05*life;
+ armL.g.rotation.x=J.l_shoulder+Math.sin(t*1.1)*.04*life;
+ armL.g.rotation.z=-.35;armL.wrist.rotation.z=J.l_wrist;
+ if(S.salute>0){S.salute=Math.max(0,S.salute-.008);
+  const k=Math.sin(Math.min(1,S.salute)*Math.PI);
+  armR.g.rotation.x=J.r_shoulder-k*2.2;armR.g.rotation.z=.25+k*.5}
+ else{armR.g.rotation.x=J.r_shoulder+Math.sin(t*1.1+1)*.03*life;armR.g.rotation.z=.25}
+ tablet.position.set(S.ik.x,S.ik.y+breathe,S.ik.z);
+ tablet.rotation.set(-J.tablet_tilt,-.25,0);
+ ikMarker.position.copy(tablet.position);
+ holoMat.uniforms.uTime.value=t;
+ holoMat.uniforms.uScanlineFreq.value=S.shader.scan;
+ holoMat.uniforms.uRimGlow.value=S.shader.rim*(1+.18*Math.sin(t*2)*life);
+ rings.rotation.y=t*.25*life;rings.rotation.x=Math.sin(t*.3)*.2;
+ const pulse=.75+.25*Math.sin(t*3.2);
+ crimson.intensity=(S.state==='ABSENT'?4:16)*pulse*S.fresh;
+ if(S.state==='ABSENT')S.fresh=Math.max(.08,S.fresh-.0004);
+ controls.autoRotate=S.orbit;controls.update();
+ if(t-hudT>.25){hudT=t;
+  $('hud').innerHTML=`Heartbeat ${(58+Math.round(4*Math.sin(t*.7)))} bpm · ${S.state}<br>`+
+   `Freshness ${Math.round(S.fresh*100)}% · Level 63<br>Authority: prepare &amp; remind`;
+  $('telemetry').textContent=JSON.stringify(packet(),null,2)}
+ renderer.render(scene,camera)}
+animate();
+</script></body></html>
