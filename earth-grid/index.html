@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earth Spherical Grid — D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="A 3D spherical coordinate system encapsulating planet Earth: latitude and longitude grid, equator, prime meridian, axes, sectors and live variable values. Simulated picture only.">
+<style>
+:root{--bg:#000;--panel:#0d0d10;--panel2:#141419;--gold:#c9a227;--gold2:#e8c766;--crimson:#a30f24;--cream:#f3ead2;--muted:#b9b0a0;--line:#3a3220;--cyan:#57d7e8;--violet:#9a7bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+a{color:var(--gold2)}
+header.site{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#2a0208,#000);border-top:3px solid var(--gold);border-bottom:3px solid var(--crimson);padding:10px 14px;text-align:center}
+header.site img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto 4px}
+header.site .name{letter-spacing:.14em;font-size:15px}
+header.site .sub{color:var(--gold2);font-size:12px;letter-spacing:.18em}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;background:#0a0a0c}
+main{max-width:980px;margin:0 auto;padding:18px 14px 48px}
+h1{font-size:clamp(28px,7vw,46px);letter-spacing:.06em;text-align:center;margin:14px 0 4px;color:var(--gold2)}
+h2{color:var(--gold2);letter-spacing:.05em;margin-top:34px}
+.eyebrow{text-align:center;color:var(--muted);letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.lead{text-align:center;max-width:720px;margin:10px auto}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:.12em;margin:4px}
+.badges{text-align:center}
+#stage{position:relative;height:min(72vh,640px);min-height:380px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#101826,#000 72%);touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#hint{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--muted);pointer-events:none}
+#fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 6px;color:var(--gold2);font-size:17px}
+label{display:block;margin:14px 0 4px;font-size:15px}
+label output{color:var(--gold2);font-weight:bold}
+input[type=range]{width:100%;height:48px;accent-color:var(--gold)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{min-height:52px;padding:10px 16px;border-radius:12px;border:1px solid var(--gold);background:#1a1405;color:var(--gold2);font-family:inherit;font-size:15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#000;font-weight:bold}
+button:active{transform:scale(.98)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid #2a2517;padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--gold2);font-weight:normal;letter-spacing:.04em;width:46%}
+td{font-variant-numeric:tabular-nums;word-break:break-word}
+.axis-x{color:#ff7a7a}.axis-y{color:#8ee08e}.axis-z{color:#7ab8ff}.axis-sun{color:var(--gold2)}
+.small{color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);padding:28px 14px 44px;border-top:1px solid var(--line);font-size:14px}
+.sig{color:var(--cream);letter-spacing:.06em}
+@media(max-width:560px){nav a{padding:8px 10px;font-size:13px}#stage{height:62vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site">
+  <img src="../integrity/header-logo.jpg" alt="D3M13N CAPSULECRAFT emblem">
+  <div class="name">D3M13N 𖤐 CAPSULECRAFT™</div>
+  <div class="sub">EARTH SPHERICAL GRID</div>
+  <nav>
+    <a href="../ozone-shield/">OZONE Shield</a>
+    <a href="../location-sweep/">Location Sweep</a>
+    <a href="../integrity/">Integrity</a>
+    <a href="../one/">O.N.E. Experts</a>
+    <a href="../showcase/">Showcase</a>
+  </nav>
+</header>
+
+<main>
+  <p class="eyebrow">Grid of the Universe · UGS-1.0</p>
+  <h1>EARTH IN A SPHERICAL GRID</h1>
+  <p class="lead">One sphere holds the whole planet. Every place is named by three values —
+  how far out, how far down from the north pole, and how far around. Turn the Earth with your finger.</p>
+  <p class="badges">
+    <span class="badge">SIMULATED PICTURE</span>
+    <span class="badge">NOTHING IS TRACKED</span>
+    <span class="badge">INTEGRITY BEFORE JUDGEMENT</span>
+  </p>
+
+  <div id="stage" aria-label="3D spherical coordinate system encapsulating planet Earth. Drag to turn, pinch to zoom.">
+    <div id="hint">Drag to turn · pinch or scroll to zoom</div>
+    <div id="fallback">The 3D picture could not load on this connection. The values and explanations below still stand.</div>
+  </div>
+
+  <section class="panel" aria-labelledby="controls-h">
+    <h2 id="controls-h" style="margin-top:0">Move the marker</h2>
+    <p class="small">The rose marker rides the outer shell. Its three values name one point in the sphere.</p>
+
+    <label for="radius">Radius <b>r</b> — distance from Earth's center: <output id="radiusOut">1.50 Earth radii</output></label>
+    <input id="radius" type="range" min="1" max="3" step="0.01" value="1.5">
+
+    <label for="theta">Theta <b>θ</b> — angle down from the north pole: <output id="thetaOut">60°</output></label>
+    <input id="theta" type="range" min="0" max="180" step="0.5" value="60">
+
+    <label for="phi">Phi <b>φ</b> — angle around from the prime meridian: <output id="phiOut">265°</output></label>
+    <input id="phi" type="range" min="0" max="360" step="0.5" value="265">
+
+    <div class="btnrow">
+      <button type="button" id="presetHouston">Houston</button>
+      <button type="button" id="presetEquator">Equator · prime meridian</button>
+      <button type="button" id="presetPole">North pole</button>
+      <button type="button" id="presetShell">Outer shell</button>
+    </div>
+    <div class="btnrow">
+      <button type="button" id="toggleGrid" aria-pressed="true">Latitude / longitude grid</button>
+      <button type="button" id="toggleSectors" aria-pressed="true">8 sectors</button>
+      <button type="button" id="toggleLabels" aria-pressed="true">Labels</button>
+      <button type="button" id="toggleSpin" aria-pressed="false">Slow turning</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="values-h">
+    <h2 id="values-h" style="margin-top:0">Identifying variable values</h2>
+    <table>
+      <tr><th>Radius r</th><td id="vR">—</td></tr>
+      <tr><th>Height above the surface</th><td id="vAlt">—</td></tr>
+      <tr><th>Theta θ (from north pole)</th><td id="vTheta">—</td></tr>
+      <tr><th>Phi φ (around, from prime meridian)</th><td id="vPhi">—</td></tr>
+      <tr><th>Latitude</th><td id="vLat">—</td></tr>
+      <tr><th>Longitude</th><td id="vLon">—</td></tr>
+      <tr><th><span class="axis-x">x — Gateway</span> (east–west)</th><td id="vX">—</td></tr>
+      <tr><th><span class="axis-y">y — Lucifer</span> (height, up)</th><td id="vY">—</td></tr>
+      <tr><th><span class="axis-z">z — Iblis</span> (north–south depth)</th><td id="vZ">—</td></tr>
+      <tr><th>Sector (of 8, each 45°)</th><td id="vSector">—</td></tr>
+      <tr><th>Hemispheres</th><td id="vHemi">—</td></tr>
+      <tr><th>Grid cell (15° × 15°)</th><td id="vCell">—</td></tr>
+      <tr><th>Origin</th><td>Earth's center (0, 0, 0) — every value is measured from here, source attached to origin</td></tr>
+      <tr><th>Sun — Endo-Sun</th><td>Gold direction marker outside the shell: the light the grid is read by</td></tr>
+    </table>
+    <p class="small">How the values join: latitude = 90° − θ. Longitude = φ, read as east to 180°, then west.
+    Straight-line values follow x = r·sinθ·sinφ, y = r·cosθ, z = r·sinθ·cosφ, in Earth radii (1 Earth radius = 6,371 km).</p>
+  </section>
+
+  <h2>The essential grid</h2>
+  <div class="grid">
+    <div class="card"><h3>Latitude lines</h3><p>Gold <b>equator</b> at 0°, then a line every 15° to each pole.
+    Latitude says how far north or south a place stands.</p></div>
+    <div class="card"><h3>Longitude lines</h3><p>Crimson <b>prime meridian</b> at 0°, then a line every 15° around.
+    Longitude says how far east or west a place stands.</p></div>
+    <div class="card"><h3>Outer shell</h3><p>The violet sphere encapsulates the Earth. The marker can ride from the surface
+    (r = 1) out to three Earth radii, so height is a value in the grid, not an afterthought.</p></div>
+    <div class="card"><h3>8 sectors</h3><p>The sphere is divided into 8 sectors of 45° each, named by phi.
+    A sector plus a radius band names a volume of the grid, the same naming the OZONE shield uses.</p></div>
+    <div class="card"><h3>Axes</h3><p><span class="axis-x"><b>x — Gateway</b></span> east–west ·
+    <span class="axis-y"><b>y — Lucifer</b></span> height, up through the poles ·
+    <span class="axis-z"><b>z — Iblis</b></span> north–south depth ·
+    <span class="axis-sun"><b>Sun — Endo-Sun</b></span> the gold light outside.</p></div>
+    <div class="card"><h3>Honest words</h3><p>This is a simulated picture of a coordinate grid. The Earth is drawn
+    by the page itself, not photographed; coastlines are suggested, not surveyed. Nothing here measures,
+    tracks, transmits, or watches anyone. INTEGRITY BEFORE JUDGEMENT.</p></div>
+  </div>
+
+  <p class="lead" style="margin-top:30px">IN SATANA CONFIDIMUS<br>SATAN is TRUST<br>SATAN is ORIGIN POTENTIALS and turns INWARD</p>
+</main>
+
+<footer>
+  <p class="sig">ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™</p>
+  <p>Contact: <a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var EARTH_KM=6371;
+var $=function(id){return document.getElementById(id)};
+var state={r:1.5,theta:60,phi:265,grid:true,sectors:true,labels:true,spin:false};
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function fmt(n,d){return n.toFixed(d)}
+function sectorName(phi){
+  var names=["Sector 1 · 0–45°","Sector 2 · 45–90°","Sector 3 · 90–135°","Sector 4 · 135–180°",
+             "Sector 5 · 180–225°","Sector 6 · 225–270°","Sector 7 · 270–315°","Sector 8 · 315–360°"];
+  return names[Math.min(7,Math.floor(((phi%360)+360)%360/45))];
+}
+function values(){
+  var th=state.theta*Math.PI/180, ph=state.phi*Math.PI/180;
+  var x=state.r*Math.sin(th)*Math.sin(ph);
+  var y=state.r*Math.cos(th);
+  var z=state.r*Math.sin(th)*Math.cos(ph);
+  var lat=90-state.theta;
+  var lon=((state.phi+180)%360+360)%360-180;
+  return {x:x,y:y,z:z,lat:lat,lon:lon,alt:(state.r-1)*EARTH_KM};
+}
+function readout(){
+  var v=values();
+  $("radiusOut").textContent=fmt(state.r,2)+" Earth radii";
+  $("thetaOut").textContent=fmt(state.theta,1)+"°";
+  $("phiOut").textContent=fmt(state.phi,1)+"°";
+  $("vR").textContent=fmt(state.r,3)+" Earth radii · "+Math.round(state.r*EARTH_KM).toLocaleString("en-US")+" km from center";
+  $("vAlt").textContent=Math.round(v.alt).toLocaleString("en-US")+" km";
+  $("vTheta").textContent=fmt(state.theta,2)+"°  ("+fmt(state.theta*Math.PI/180,4)+" rad)";
+  $("vPhi").textContent=fmt(state.phi,2)+"°  ("+fmt(state.phi*Math.PI/180,4)+" rad)";
+  $("vLat").textContent=fmt(Math.abs(v.lat),2)+"° "+(v.lat>=0?"N":"S");
+  $("vLon").textContent=fmt(Math.abs(v.lon),2)+"° "+(v.lon>=0?"E":"W");
+  $("vX").textContent=fmt(v.x,4)+" Earth radii";
+  $("vY").textContent=fmt(v.y,4)+" Earth radii";
+  $("vZ").textContent=fmt(v.z,4)+" Earth radii";
+  $("vSector").textContent=sectorName(state.phi);
+  $("vHemi").textContent=(v.lat>=0?"Northern":"Southern")+" · "+(v.lon>=0?"Eastern":"Western");
+  var latCell=Math.floor((v.lat+90)/15), lonCell=Math.floor((v.lon+180)/15);
+  $("vCell").textContent="latitude band "+(latCell+1)+" of 12 · longitude band "+(lonCell+1)+" of 24";
+}
+function syncSliders(){
+  $("radius").value=state.r;$("theta").value=state.theta;$("phi").value=state.phi;
+}
+$("radius").addEventListener("input",function(e){state.r=parseFloat(e.target.value);readout();placeMarker()});
+$("theta").addEventListener("input",function(e){state.theta=parseFloat(e.target.value);readout();placeMarker()});
+$("phi").addEventListener("input",function(e){state.phi=parseFloat(e.target.value);readout();placeMarker()});
+function preset(r,lat,lon){state.r=r;state.theta=90-lat;state.phi=((lon%360)+360)%360;syncSliders();readout();placeMarker()}
+$("presetHouston").addEventListener("click",function(){preset(1.5,29.7604,-95.3698)});
+$("presetEquator").addEventListener("click",function(){preset(1.5,0,0)});
+$("presetPole").addEventListener("click",function(){preset(1.5,90,0)});
+$("presetShell").addEventListener("click",function(){preset(3,29.7604,-95.3698)});
+
+/* ---------- 3D scene ---------- */
+var stage=$("stage"),renderer,scene,camera,earth,gridGroup,sectorGroup,labelGroup,marker,markerLine,projRing,sunSprite;
+var camTheta=0.6,camPhi=1.15,camDist=7.2;
+var placeMarker=function(){};
+
+function makeEarthTexture(){
+  var c=document.createElement("canvas");c.width=1024;c.height=512;
+  var g=c.getContext("2d");
+  var grad=g.createLinearGradient(0,0,0,512);
+  grad.addColorStop(0,"#16324f");grad.addColorStop(.5,"#0d4d6e");grad.addColorStop(1,"#16324f");
+  g.fillStyle=grad;g.fillRect(0,0,1024,512);
+  // suggested continents: seeded blobs, drawn not surveyed
+  var seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  var blobs=[[180,150,120,70],[250,300,70,90],[500,140,90,60],[540,260,80,80],[700,150,150,80],[790,320,80,55],[90,120,60,40]];
+  blobs.forEach(function(b){
+    for(var i=0;i<260;i++){
+      var a=rnd()*Math.PI*2,d=Math.sqrt(rnd());
+      var x=b[0]+Math.cos(a)*d*b[2],y=b[1]+Math.sin(a)*d*b[3];
+      var r=4+rnd()*16;
+      g.fillStyle=rnd()>.35?"rgba(58,110,62,.85)":"rgba(146,124,74,.85)";
+      g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+    }
+  });
+  g.fillStyle="rgba(240,246,250,.9)";g.fillRect(0,0,1024,26);g.fillRect(0,486,1024,26);
+  var tex=new THREE.CanvasTexture(c);return tex;
+}
+function circleLine(radius,color,opacity){
+  var pts=[];for(var i=0;i<=128;i++){var a=i/128*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,0,Math.sin(a)*radius))}
+  var geo=new THREE.BufferGeometry().setFromPoints(pts);
+  return new THREE.Line(geo,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:opacity}));
+}
+function textSprite(text,color){
+  var c=document.createElement("canvas");c.width=512;c.height=128;
+  var g=c.getContext("2d");g.font="bold 44px Georgia,serif";g.textAlign="center";g.textBaseline="middle";
+  g.shadowColor="#000";g.shadowBlur=10;g.fillStyle=color;g.fillText(text,256,64);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+  sp.scale.set(1.7,0.425,1);return sp;
+}
+function arrow(dir,color,label,labelColor){
+  var grp=new THREE.Group();
+  var len=3.6;
+  var lineGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),dir.clone().multiplyScalar(len)]);
+  grp.add(new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:.95})));
+  var cone=new THREE.Mesh(new THREE.ConeGeometry(.09,.3,16),new THREE.MeshBasicMaterial({color:color}));
+  cone.position.copy(dir.clone().multiplyScalar(len+.12));
+  cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
+  grp.add(cone);
+  var sp=textSprite(label,labelColor);sp.position.copy(dir.clone().multiplyScalar(len+.75));grp.add(sp);
+  return grp;
+}
+
+function init(){
+  if(typeof THREE==="undefined"){$("fallback").style.display="flex";return}
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  stage.appendChild(renderer.domElement);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+
+  // stars
+  var starGeo=new THREE.BufferGeometry(),starPts=[];
+  for(var i=0;i<700;i++){
+    var a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1),d=18+Math.random()*14;
+    starPts.push(d*Math.sin(b)*Math.cos(a),d*Math.cos(b),d*Math.sin(b)*Math.sin(a));
+  }
+  starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPts,3));
+  scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcfd8e6,size:.06,transparent:true,opacity:.8})));
+
+  scene.add(new THREE.AmbientLight(0x8899bb,.75));
+  var sun=new THREE.PointLight(0xffe2a0,1.6,0);sun.position.set(9,4,6);scene.add(sun);
+  sunSprite=textSprite("☀ Sun — Endo-Sun","#e8c766");sunSprite.position.set(5.4,2.6,3.4);sunSprite.scale.set(2.2,.55,1);scene.add(sunSprite);
+  var sunBall=new THREE.Mesh(new THREE.SphereGeometry(.22,24,24),new THREE.MeshBasicMaterial({color:0xffd76a}));
+  sunBall.position.set(5.4,2.05,3.4);scene.add(sunBall);
+
+  earth=new THREE.Mesh(new THREE.SphereGeometry(1,72,48),
+    new THREE.MeshPhongMaterial({map:makeEarthTexture(),shininess:18,specular:0x224455}));
+  scene.add(earth);
+  var atmo=new THREE.Mesh(new THREE.SphereGeometry(1.035,72,48),
+    new THREE.MeshBasicMaterial({color:0x57d7e8,transparent:true,opacity:.10,side:THREE.BackSide}));
+  scene.add(atmo);
+
+  // latitude / longitude grid on the surface
+  gridGroup=new THREE.Group();
+  for(var lat=-75;lat<=75;lat+=15){
+    var la=lat*Math.PI/180;
+    var ring=circleLine(Math.cos(la)*1.012,lat===0?0xc9a227:0x57d7e8,lat===0?.95:.4);
+    ring.position.y=Math.sin(la)*1.012;gridGroup.add(ring);
+  }
+  for(var lon=0;lon<180;lon+=15){
+    var mer=circleLine(1.012,lon===0?0xd21f3c:0x57d7e8,lon===0?.95:.4);
+    // stand the ring through the poles, then turn it to this longitude
+    mer.rotation.set(0,lon*Math.PI/180,0);mer.rotateZ(Math.PI/2);
+    gridGroup.add(mer);
+  }
+  scene.add(gridGroup);
+
+  // outer encapsulating shell + 8 sectors
+  sectorGroup=new THREE.Group();
+  var shell=new THREE.Mesh(new THREE.SphereGeometry(3,36,24),
+    new THREE.MeshBasicMaterial({color:0x9a7bff,wireframe:true,transparent:true,opacity:.10}));
+  sectorGroup.add(shell);
+  for(var s=0;s<8;s++){
+    var phi=s*45*Math.PI/180;
+    var pts=[];
+    for(var t=0;t<=64;t++){
+      var th=t/64*Math.PI;
+      pts.push(new THREE.Vector3(3*Math.sin(th)*Math.sin(phi),3*Math.cos(th),3*Math.sin(th)*Math.cos(phi)));
+    }
+    var seg=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({color:0x9a7bff,transparent:true,opacity:.55}));
+    sectorGroup.add(seg);
+    var mid=(s*45+22.5)*Math.PI/180;
+    var lab=textSprite("S"+(s+1),"#c4b2ff");
+    lab.position.set(3.25*Math.sin(mid),0,3.25*Math.cos(mid));lab.scale.set(.62,.16,1);
+    sectorGroup.add(lab);
+  }
+  var shellEq=circleLine(3,0x9a7bff,.5);sectorGroup.add(shellEq);
+  scene.add(sectorGroup);
+
+  // axes
+  labelGroup=new THREE.Group();
+  labelGroup.add(arrow(new THREE.Vector3(1,0,0),0xff5a5a,"x — Gateway","#ff9a9a"));
+  labelGroup.add(arrow(new THREE.Vector3(0,1,0),0x5ad65a,"y — Lucifer","#9ae69a"));
+  labelGroup.add(arrow(new THREE.Vector3(0,0,1),0x5a9aff,"z — Iblis","#9ac2ff"));
+  var np=textSprite("N pole","#f3ead2");np.position.set(0,1.35,0);np.scale.set(1,.25,1);labelGroup.add(np);
+  var eq=textSprite("Equator 0°","#e8c766");eq.position.set(0,-.28,1.35);eq.scale.set(1.2,.3,1);labelGroup.add(eq);
+  var pm=textSprite("Prime meridian 0°","#ff8a9a");pm.position.set(0,.55,1.6);pm.scale.set(1.7,.42,1);labelGroup.add(pm);
+  scene.add(labelGroup);
+
+  // marker + radius line + projection ring
+  marker=new THREE.Mesh(new THREE.SphereGeometry(.075,24,24),new THREE.MeshBasicMaterial({color:0xff4d7a}));
+  scene.add(marker);
+  var halo=new THREE.Mesh(new THREE.SphereGeometry(.14,24,24),
+    new THREE.MeshBasicMaterial({color:0xff4d7a,transparent:true,opacity:.25}));
+  marker.add(halo);
+  markerLine=new THREE.Line(new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({color:0xff4d7a,transparent:true,opacity:.9}));
+  scene.add(markerLine);
+  projRing=circleLine(1,0xff4d7a,.65);scene.add(projRing);
+
+  placeMarker=function(){
+    var v=values();
+    marker.position.set(v.x,v.y,v.z);
+    markerLine.geometry.setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(v.x,v.y,v.z)]);
+    var rr=Math.sqrt(v.x*v.x+v.z*v.z);
+    projRing.scale.set(Math.max(rr,.0001),1,Math.max(rr,.0001));
+    projRing.position.y=v.y;
+  };
+  placeMarker();
+
+  // touch / mouse orbit + pinch zoom
+  var pointers={},lastPinch=0;
+  var el=renderer.domElement;
+  el.style.touchAction="none";
+  el.addEventListener("pointerdown",function(e){pointers[e.pointerId]={x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId)});
+  el.addEventListener("pointermove",function(e){
+    if(!pointers[e.pointerId])return;
+    var prev=pointers[e.pointerId];
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pointers);
+    if(ids.length===1){
+      camTheta-=(e.clientX-prev.x)*.008;
+      camPhi=Math.max(.12,Math.min(Math.PI-.12,camPhi-(e.clientY-prev.y)*.008));
+    }else if(ids.length===2){
+      var p1=pointers[ids[0]],p2=pointers[ids[1]];
+      var d=Math.hypot(p1.x-p2.x,p1.y-p2.y);
+      if(lastPinch>0){camDist=Math.max(3.4,Math.min(14,camDist*lastPinch/d))}
+      lastPinch=d;
+    }
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastPinch=0}
+  el.addEventListener("pointerup",endPointer);
+  el.addEventListener("pointercancel",endPointer);
+  el.addEventListener("wheel",function(e){e.preventDefault();camDist=Math.max(3.4,Math.min(14,camDist*(e.deltaY>0?1.09:.92)))},{passive:false});
+
+  function resize(){
+    var w=stage.clientWidth,h=stage.clientHeight;
+    renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize",resize);resize();
+
+  var last=0;
+  function frame(ts){
+    requestAnimationFrame(frame);
+    if(state.spin&&!reduced&&ts-last>16){camTheta+=.0035;last=ts}
+    camera.position.set(
+      camDist*Math.sin(camPhi)*Math.sin(camTheta),
+      camDist*Math.cos(camPhi),
+      camDist*Math.sin(camPhi)*Math.cos(camTheta));
+    camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+  }
+  requestAnimationFrame(frame);
+}
+
+function toggle(id,key,apply){
+  $(id).addEventListener("click",function(){
+    state[key]=!state[key];
+    $(id).setAttribute("aria-pressed",state[key]?"true":"false");
+    apply(state[key]);
+  });
+}
+toggle("toggleGrid","grid",function(on){if(gridGroup)gridGroup.visible=on});
+toggle("toggleSectors","sectors",function(on){if(sectorGroup)sectorGroup.visible=on});
+toggle("toggleLabels","labels",function(on){if(labelGroup)labelGroup.visible=on;if(sunSprite)sunSprite.visible=on});
+toggle("toggleSpin","spin",function(){});
+
+readout();
+init();
+})();
+</script>
+</body>
+</html>
