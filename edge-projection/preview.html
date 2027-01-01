@@ -385,10 +385,10 @@ window.addEventListener('pagehide',function(){if(state.lens)closeLens();});
 var xrStatus=document.getElementById('xr-status');
 var vrBtn=document.getElementById('enter-vr'), arBtn=document.getElementById('enter-ar');
 function tunnelPositions(){
-  var backZ=-(0.8+state.depth/50), frontZ=-0.8, pos=[];
+  var backZ=-(2.0+state.depth/50), frontZ=-2.0, pos=[];
   // anchored omni-lens grid around origin (0,0,-1.6): origin never moves,
   // your signal presence and hovering elements move inside it.
-  var O=[0,0,-1.6], GR=0.55;
+  var O=[0,1.5,-2.0], GR=0.55; // spatial UI offset from world origin (0,0,0)
   function circle(axis,r){
     var prev=null;
     for(var i=0;i<=40;i++){
@@ -434,7 +434,7 @@ function tunnelPositions(){
   pos.push(O[0]-0.05,O[1],O[2],O[0]+0.05,O[1],O[2]);
   pos.push(O[0],O[1]-0.05,O[2],O[0],O[1]+0.05,O[2]);
   function ring(z,w,h){
-    var c=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
+    var c=[[-w/2,1.5-h/2],[w/2,1.5-h/2],[w/2,1.5+h/2],[-w/2,1.5+h/2]];
     for(var i=0;i<4;i++){var a=c[i],b=c[(i+1)%4];
       pos.push(a[0],a[1],z,b[0],b[1],z);}
     return c;
@@ -444,6 +444,15 @@ function tunnelPositions(){
                                front[i][0],front[i][1],frontZ);
   for(var r=1;r<6;r++){var t=r/6;
     ring(backZ+(frontZ-backZ)*t,0.72+0.48*t,0.45+0.30*t);}
+  // world origin (0,0,0): floor grid + axes, local-floor anchored
+  for(var g=-5;g<=5;g++){
+    pos.push(g,0,-5,g,0,5); pos.push(-5,0,g,5,0,g);
+  }
+  pos.push(0,0,0,1.5,0,0); pos.push(0,0,0,0,1.5,0); pos.push(0,0,0,0,0,-1.5);
+  // tunnel raised to eye level, pushed to HUD offset depth
+  for(var vi=0;vi<pos.length;vi+=3){
+    if(pos[vi+1]!==0||pos[vi+2]<-0.5){pos[vi+1]+=0; }
+  }
   return new Float32Array(pos);
 }
 function matMul(a,b){var o=new Float32Array(16);
@@ -456,7 +465,9 @@ async function enterXR(mode){
     if(gl.makeXRCompatible)await gl.makeXRCompatible();
     var session=await navigator.xr.requestSession(mode,
       {optionalFeatures:['local-floor']});
-    var refSpace=await session.requestReferenceSpace('local');
+    var refSpace;
+    try{refSpace=await session.requestReferenceSpace('local-floor');}
+    catch(e){refSpace=await session.requestReferenceSpace('local');}
     session.updateRenderState({baseLayer:new XRWebGLLayer(session,gl)});
     var vs=gl.createShader(gl.VERTEX_SHADER);
     gl.shaderSource(vs,'attribute vec3 p;uniform mat4 m;'+
@@ -477,7 +488,7 @@ async function enterXR(mode){
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
     var mLoc=gl.getUniformLocation(prog,'m');
-    xrStatus.textContent='Inside the tunnel ('+mode+') — origin anchored, your signal moving in the omni-lens grid. '+
+    xrStatus.textContent='Inside the tunnel ('+mode+') — world origin (0,0,0) floor-anchored, spatial UI at (0, 1.5, -2.0), walk around it in 6DoF. '+
       'Use the headset or phone controls to leave.';
     session.addEventListener('end',function(){
       xrStatus.textContent='Left the tunnel. The flat-screen tunnel still plays.';
