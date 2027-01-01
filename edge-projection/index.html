@@ -1,280 +1,111 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Edge Projection Tunnel — WebXR</title>
+<title>D3M13N 𖤐 CAPSULECRAFT™ — The Projection Tunnel</title>
+<meta name="description" content="Step inside a tunnel of light between the sealed page and the picture you see. Live preview, description, and potential of the Projection Tunnel by D3M13N CapsuleCraft.">
 <style>
-  :root{--ink:#2a1a12;--gold:#b8860b;--burgundy:#6e1423;--ivory:#f7f1e3;--card:#fffaf0}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);
-    background:linear-gradient(160deg,#fbf6ea,#f1e4c8 55%,#e8d5ae);padding:16px}
-  main{max-width:860px;margin:0 auto}
-  h1{color:var(--burgundy);margin:.2em 0}
-  .badge{display:inline-block;border:2px solid var(--gold);border-radius:999px;
-    padding:6px 14px;font-weight:bold;letter-spacing:.04em;background:var(--card)}
-  .frame{border:4px double var(--gold);border-radius:14px;background:#14090d;
-    padding:8px;margin:16px 0}
-  canvas{display:block;width:100%;height:auto;border-radius:8px;touch-action:none}
-  .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-  button{min-height:56px;min-width:56px;padding:12px 20px;font-size:1.05rem;
-    font-family:inherit;border-radius:12px;border:2px solid var(--burgundy);
-    background:var(--burgundy);color:#fff8e7;cursor:pointer}
-  button.secondary{background:var(--card);color:var(--burgundy)}
-  button:disabled{opacity:.45;cursor:not-allowed}
-  label{display:block;margin:14px 0 4px;font-weight:bold}
-  input[type=range]{width:100%;min-height:56px;accent-color:var(--burgundy)}
-  .card{background:var(--card);border:1px solid var(--gold);border-radius:12px;
-    padding:14px;margin:12px 0}
-  #status{font-style:italic}
-  footer{margin-top:24px;text-align:center}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{color:#ece6ff;font-family:Georgia,'Times New Roman',serif;line-height:1.65;
+    background-color:#040208;background-image:linear-gradient(rgba(4,2,8,.8),rgba(4,2,8,.92)),url('tunnel.png');
+    background-position:center;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
+  main{max-width:940px;margin:0 auto;padding:30px 20px 40px}
+  .hero{text-align:center;padding:36px 0 14px}
+  .kicker{color:#00ffcc;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+  h1{font-size:clamp(36px,9vw,64px);font-weight:normal;color:#fff;margin:12px 0}
+  .tag{font-style:italic;font-size:clamp(17px,4.5vw,22px);color:#d8ccff}
+  figure{margin:24px 0}
+  figure img{width:100%;height:auto;display:block;border:1px solid #3a1466;border-radius:14px}
+  figcaption{font-size:14px;color:#b9a8e8;text-align:center;margin-top:10px;font-style:italic}
+  h2{font-size:28px;font-weight:normal;color:#fff;margin:40px 0 12px}
+  p{margin:10px 0;font-size:17px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+  .card{border:1px solid #3a1466;border-radius:14px;padding:20px;background:rgba(10,4,20,.74)}
+  .card h3{font-size:19px;font-weight:normal;color:#00ffcc;margin-bottom:8px}
+  .card p{font-size:15px}
+  .preview{border:1px solid #00ffcc;border-radius:16px;overflow:hidden;margin:20px 0;background:#040208}
+  .preview iframe{width:100%;height:min(78dvh,720px);border:0;display:block}
+  .open{display:block;text-align:center;min-height:60px;padding:17px;margin:16px 0;
+    border:1px solid #e0202f;border-radius:14px;background:rgba(60,4,14,.85);
+    color:#fff;text-decoration:none;font-size:18px;letter-spacing:1px}
+  .note{border-left:3px solid #e0202f;padding:6px 0 6px 16px;margin:24px 0;background:rgba(10,4,20,.6)}
+  .small{font-size:14px;color:#b9a8e8}
+  footer{text-align:center;padding:28px 20px calc(env(safe-area-inset-bottom,0px) + 34px);
+    color:#8f7fc9;font-size:13px;letter-spacing:1px}
 </style>
 </head>
 <body>
 <main>
-  <p class="badge">EDGE TO EDGE · SEALED BACK · DISPLAYED OUTPUT · SIMULATED · NOTHING IS SENT OR TRACKED</p>
-  <h1>𖤐 Edge Projection Tunnel — WebXR</h1>
-  <p>An edge on the sealed page, an edge on the picture you see — and the
-  tunnel of light between them. On a flat screen it plays right here. If your
-  phone or headset offers WebXR, tap a button below to step inside the tunnel.
-  Nothing starts on its own, and the sealed back edge never shows what is
-  behind it.</p>
+  <section class="hero">
+    <div class="kicker">D3M13N 𖤐 CapsuleCraft™ Presents</div>
+    <h1>The Projection Tunnel</h1>
+    <p class="tag">An edge on the sealed page. An edge on the picture you see.
+    And the tunnel of light between them.</p>
+  </section>
 
-  <div class="frame">
-    <canvas id="flat" width="800" height="500" role="img"
-      aria-label="Simulated tunnel of light from a sealed dark back edge to a lit displayed front edge">
-      Simulated tunnel from a sealed back edge to a displayed front edge.
-    </canvas>
+  <figure>
+    <img src="tunnel.png" alt="A tunnel of glowing rings, crimson at the far end and cyan at the near end, joined by four rails with travelling points of light.">
+    <figcaption>Crimson is the sealed beginning. Cyan is the shining result.
+    The rings are the journey between.</figcaption>
+  </figure>
+
+  <h2>Live preview</h2>
+  <p>The tunnel itself, running below. Drag to tilt it, send a pulse from the
+  sealed edge to the displayed edge, deepen the passage, raise the glow.
+  On a phone or headset that offers immersive viewing, step inside it —
+  entry is always your tap, leaving is always your choice.</p>
+  <div class="preview">
+    <iframe src="preview.html" title="Live preview of the Projection Tunnel" loading="lazy"></iframe>
   </div>
-  <canvas id="xrgl" width="800" height="500" hidden></canvas>
+  <a class="open" href="preview.html">OPEN THE TUNNEL FULL SCREEN</a>
 
-  <p id="xr-status">Checking whether this device offers WebXR…</p>
-  <div class="row">
-    <button id="enter-vr" disabled>◎ Enter VR tunnel</button>
-    <button id="enter-ar" class="secondary" disabled>◎ Enter AR tunnel</button>
+  <h2>What it is</h2>
+  <p>Every page you have ever opened has two faces: the sealed workings
+  behind it, and the picture in front of you. The Projection Tunnel makes
+  the space between those faces visible — a passage of rings and rails
+  where a pulse of light travels from what is hidden to what is shown,
+  while the seal itself stays intact. Nothing private is ever displayed;
+  the tunnel carries the journey, not the secrets.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Walk the passage</h3>
+      <p>On immersive devices, stand inside the tunnel at eye height and
+      travel from the crimson edge to the cyan edge, rings turning around
+      you as the pulse passes.</p>
+    </div>
+    <div class="card">
+      <h3>Hold, pulse, rest</h3>
+      <p>Freeze the tunnel mid-breath, send a single pulse through it, or
+      bring it to rest. It never restarts itself — your hand is the switch.</p>
+    </div>
+    <div class="card">
+      <h3>Depth and glow</h3>
+      <p>Stretch the passage from a doorway to a cathedral, and raise its
+      glow from ember to beacon, on any screen you own.</p>
+    </div>
   </div>
-  <div class="row">
-    <button id="hold">■ Hold still</button>
-    <button id="pulse" class="secondary">◎ Send edge pulse</button>
-    <button id="reset" class="secondary">↺ Reset view</button>
+
+  <h2>The potential</h2>
+  <p>A tunnel you can stand inside is a new kind of doorway. As a display,
+  it turns any page, product, or story into a place you enter rather than
+  a surface you read. As an instrument, it gives hidden workings a visible
+  journey — trust you can watch travelling, without anything private ever
+  being exposed. As a stage, it is a room of light that fits in a pocket
+  and opens in a headset: presentations, ceremonies, galleries, and
+  gatherings held inside the passage itself.</p>
+  <p>This is a preview of a work in development. The tunnel is a drawn
+  picture and a model — it measures nothing, tracks nothing, and sends
+  nothing. Its glow is modelled, not emitted. What it proves is the
+  doorway; what walks through it next is being built.</p>
+
+  <div class="note">
+    <p>Early interest, commissions, and collaboration are welcome at
+    <a href="mailto:erik@houstonsataniccouncil.com" style="color:#00ffcc">erik@houstonsataniccouncil.com</a></p>
   </div>
-
-  <label for="depth">Tunnel depth <span id="depth-val">65</span></label>
-  <input id="depth" type="range" min="10" max="120" value="65">
-  <label for="glow">Edge glow <span id="glow-val">70</span></label>
-  <input id="glow" type="range" min="0" max="100" value="70">
-  <p id="density"></p>
-  <p id="status" aria-live="polite">The edge tunnel is lit. Seal intact.</p>
-
-  <div class="card"><strong>Back edge — sealed.</strong>
-    The private page stays behind this edge. Only abstract seal marks show.</div>
-  <div class="card"><strong>The tunnel — the edge itself.</strong>
-    Four rails and seven turning rings carry light from sealed to displayed.</div>
-  <div class="card"><strong>Front edge — displayed output.</strong>
-    The lit picture a visitor sees. A pulse can travel to it; the seal holds.</div>
-
-  <footer>
-    <p>ERIK IVAN RIVERA AKA "S𖤐S" DBA D3M13N 𖤐 CAPSULECRAFT™<br>
-    IN SATANA CONFIDIMUS · INTEGRITY BEFORE JUDGEMENT · SATAN is TRUST</p>
-  </footer>
 </main>
-<script>
-(function(){
-'use strict';
-var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var state = {depth:65, glow:70, held:reduced, pulse:-1, tiltX:0, tiltY:0, t:0};
-var flat = document.getElementById('flat');
-var ctx = flat.getContext('2d');
-var statusEl = document.getElementById('status');
-var densityEl = document.getElementById('density');
-
-function densityText(){
-  var watts = 2.0 * state.glow / 100;      // simulated budget only
-  var area = 1.2 * 0.75;                   // front edge, square metres
-  densityEl.textContent = 'Simulated glow: ' + (watts/area).toFixed(2) +
-    ' W/m² over ' + area.toFixed(2) + ' m² — modelled, not measured, ' +
-    'nothing is emitted.';
-}
-function project(x,y,z){
-  var s = 420 / Math.max(0.2, -z);
-  return [400 + (x + state.tiltX*0.15) * s, 250 - (y + state.tiltY*0.15) * s];
-}
-function rect(z,w,h,style,width){
-  var c=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
-  ctx.beginPath();
-  c.forEach(function(p,i){var q=project(p[0],p[1],z);
-    if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);});
-  ctx.closePath();ctx.strokeStyle=style;ctx.lineWidth=width;ctx.stroke();
-  return c.map(function(p){return project(p[0],p[1],z);});
-}
-function draw(){
-  var backZ = -(0.8 + state.depth/50), frontZ = -0.8;
-  var glowA = 0.25 + 0.75 * state.glow/100;
-  ctx.fillStyle = '#14090d'; ctx.fillRect(0,0,800,500);
-  var back = rect(backZ,0.72,0.45,'rgba(140,110,90,'+glowA+')',2);
-  var front = rect(frontZ,1.2,0.75,'rgba(255,205,90,'+glowA+')',3);
-  ctx.strokeStyle='rgba(255,120,90,'+glowA+')'; ctx.lineWidth=2;
-  back.forEach(function(p,i){ctx.beginPath();ctx.moveTo(p[0],p[1]);
-    ctx.lineTo(front[i][0],front[i][1]);ctx.stroke();});
-  for(var i=0;i<7;i++){
-    var t=i/6, z=backZ+(frontZ-backZ)*t;
-    var w=0.72+(1.2-0.72)*t, h=0.45+(0.75-0.45)*t;
-    var turn = state.held ? 0 : Math.sin(state.t/900 + i)*0.03;
-    rect(z,w*(1+turn),h*(1-turn),
-      'rgba(212,175,55,'+(glowA*(0.35+0.65*t))+')',1.5);
-  }
-  // eclipse core on the displayed edge
-  var c = project(0,0,frontZ);
-  ctx.beginPath();ctx.arc(c[0],c[1],34,0,Math.PI*2);
-  ctx.fillStyle='#0a0508';ctx.fill();
-  ctx.strokeStyle='rgba(255,205,90,'+glowA+')';ctx.lineWidth=3;ctx.stroke();
-  ctx.fillStyle='#f7f1e3';ctx.font='bold 15px Georgia';
-  ctx.fillText('SEALED BACK EDGE', back[0][0], back[0][1]-10);
-  ctx.fillText('DISPLAYED OUTPUT EDGE', front[0][0], front[0][1]-10);
-  if(state.pulse>=0){
-    var pz=backZ+(frontZ-backZ)*state.pulse;
-    var pw=0.72+(1.2-0.72)*state.pulse, ph=0.45+(0.75-0.45)*state.pulse;
-    rect(pz,pw,ph,'rgba(255,240,200,0.95)',4);
-  }
-}
-var last=0;
-function loop(ts){
-  if(!document.hidden && !state.held){
-    state.t = ts;
-    if(state.pulse>=0 && state.pulse<1){
-      state.pulse = Math.min(1, state.pulse + (ts-last)/1600);
-      if(state.pulse>=1) statusEl.textContent =
-        'Pulse arrived at the displayed edge. Seal intact.';
-    }
-    draw();
-  }
-  last = ts;
-  requestAnimationFrame(loop);
-}
-draw(); densityText(); requestAnimationFrame(loop);
-if(reduced) statusEl.textContent = 'Held still for reduced motion. Seal intact.';
-
-var holdBtn=document.getElementById('hold');
-function setHeld(v){state.held=v;holdBtn.textContent=v?'▶ Light the tunnel':'■ Hold still';draw();}
-setHeld(state.held);
-holdBtn.addEventListener('click',function(){setHeld(!state.held);});
-document.getElementById('pulse').addEventListener('click',function(){
-  state.pulse=0; setHeld(false);
-  statusEl.textContent='Pulse travelling the tunnel.';
-});
-document.getElementById('reset').addEventListener('click',function(){
-  state.tiltX=0;state.tiltY=0;state.pulse=-1;draw();
-  statusEl.textContent='View reset. Seal intact.';
-});
-var depthEl=document.getElementById('depth'), glowEl=document.getElementById('glow');
-depthEl.addEventListener('input',function(){
-  state.depth=+depthEl.value;
-  document.getElementById('depth-val').textContent=depthEl.value;draw();});
-glowEl.addEventListener('input',function(){
-  state.glow=+glowEl.value;
-  document.getElementById('glow-val').textContent=glowEl.value;
-  densityText();draw();});
-var drag=null;
-flat.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY];});
-flat.addEventListener('pointermove',function(e){
-  if(!drag)return;
-  state.tiltX=Math.max(-1,Math.min(1,state.tiltX+(e.clientX-drag[0])/300));
-  state.tiltY=Math.max(-1,Math.min(1,state.tiltY-(e.clientY-drag[1])/300));
-  drag=[e.clientX,e.clientY];draw();});
-flat.addEventListener('pointerup',function(){drag=null;});
-
-// ---- WebXR: offered only, entered only on tap -------------------------
-var xrStatus=document.getElementById('xr-status');
-var vrBtn=document.getElementById('enter-vr'), arBtn=document.getElementById('enter-ar');
-function tunnelPositions(){
-  var backZ=-(0.8+state.depth/50), frontZ=-0.8, pos=[];
-  function ring(z,w,h){
-    var c=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
-    for(var i=0;i<4;i++){var a=c[i],b=c[(i+1)%4];
-      pos.push(a[0],a[1],z,b[0],b[1],z);}
-    return c;
-  }
-  var back=ring(backZ,0.72,0.45), front=ring(frontZ,1.2,0.75);
-  for(var i=0;i<4;i++)pos.push(back[i][0],back[i][1],backZ,
-                               front[i][0],front[i][1],frontZ);
-  for(var r=1;r<6;r++){var t=r/6;
-    ring(backZ+(frontZ-backZ)*t,0.72+0.48*t,0.45+0.30*t);}
-  return new Float32Array(pos);
-}
-function matMul(a,b){var o=new Float32Array(16);
-  for(var c=0;c<4;c++)for(var r=0;r<4;r++){var s=0;
-    for(var k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
-async function enterXR(mode){
-  try{
-    var glCanvas=document.getElementById('xrgl');
-    var gl=glCanvas.getContext('webgl',{xrCompatible:true});
-    if(gl.makeXRCompatible)await gl.makeXRCompatible();
-    var session=await navigator.xr.requestSession(mode,
-      {optionalFeatures:['local-floor']});
-    var refSpace=await session.requestReferenceSpace('local');
-    session.updateRenderState({baseLayer:new XRWebGLLayer(session,gl)});
-    var vs=gl.createShader(gl.VERTEX_SHADER);
-    gl.shaderSource(vs,'attribute vec3 p;uniform mat4 m;'+
-      'void main(){gl_Position=m*vec4(p,1.0);}');
-    gl.compileShader(vs);
-    var fs=gl.createShader(gl.FRAGMENT_SHADER);
-    gl.shaderSource(fs,'precision mediump float;'+
-      'void main(){gl_FragColor=vec4(1.0,0.80,0.35,1.0);}');
-    gl.compileShader(fs);
-    var prog=gl.createProgram();
-    gl.attachShader(prog,vs);gl.attachShader(prog,fs);
-    gl.linkProgram(prog);gl.useProgram(prog);
-    var buf=gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-    var positions=tunnelPositions();
-    gl.bufferData(gl.ARRAY_BUFFER,positions,gl.STATIC_DRAW);
-    var loc=gl.getAttribLocation(prog,'p');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
-    var mLoc=gl.getUniformLocation(prog,'m');
-    xrStatus.textContent='Inside the tunnel ('+mode+'). '+
-      'Use the headset or phone controls to leave.';
-    session.addEventListener('end',function(){
-      xrStatus.textContent='Left the tunnel. The flat-screen tunnel still plays.';
-    });
-    function onFrame(time,frame){
-      session.requestAnimationFrame(onFrame);
-      var pose=frame.getViewerPose(refSpace);
-      if(!pose)return;
-      var layer=session.renderState.baseLayer;
-      gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
-      gl.clearColor(0.05,0.02,0.04,1);gl.clear(gl.COLOR_BUFFER_BIT);
-      pose.views.forEach(function(view){
-        var vp=layer.getViewport(view);
-        gl.viewport(vp.x,vp.y,vp.width,vp.height);
-        gl.uniformMatrix4fv(mLoc,false,
-          matMul(view.projectionMatrix,view.transform.inverse.matrix));
-        gl.drawArrays(gl.LINES,0,positions.length/3);
-      });
-    }
-    session.requestAnimationFrame(onFrame);
-  }catch(err){
-    xrStatus.textContent='WebXR could not start here ('+
-      (err&&err.name?err.name:'error')+'). The flat-screen tunnel still plays.';
-  }
-}
-vrBtn.addEventListener('click',function(){enterXR('immersive-vr');});
-arBtn.addEventListener('click',function(){enterXR('immersive-ar');});
-if('xr' in navigator){
-  Promise.all([
-    navigator.xr.isSessionSupported('immersive-vr').catch(function(){return false;}),
-    navigator.xr.isSessionSupported('immersive-ar').catch(function(){return false;})
-  ]).then(function(ok){
-    vrBtn.disabled=!ok[0]; arBtn.disabled=!ok[1];
-    xrStatus.textContent=(ok[0]||ok[1])
-      ? 'WebXR is offered on this device. Tap to enter — nothing starts on its own.'
-      : 'WebXR is not offered on this device/browser. The flat-screen tunnel plays instead.';
-  });
-}else{
-  xrStatus.textContent='WebXR is not offered on this device/browser. '+
-    'The flat-screen tunnel plays instead.';
-}
-})();
-</script>
+<footer>ERIK IVAN RIVERA AKA "S𖤐S" DBA D3M13N 𖤐 CAPSULECRAFT™<br>
+IN SATANA CONFIDIMUS</footer>
 </body>
 </html>
