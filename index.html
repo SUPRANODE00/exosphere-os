@@ -184,5 +184,36 @@ document.getElementById('rfq').addEventListener('submit', function (ev) {
   show();
 })();
 </script>
+<!-- wc-stream-bar -->
+<style>
+#wc-stream-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0a0a0a;border-top:3px solid #c9a227;color:#f4efe4;font-family:Georgia,serif;display:flex;align-items:center;gap:.6rem;padding:.45rem .7rem;box-shadow:0 -4px 18px rgba(0,0,0,.45)}
+#wc-stream-bar .wc-label{flex:1;min-width:0;font-size:.92rem;line-height:1.25}
+#wc-stream-bar .wc-label strong{color:#e8c766;letter-spacing:.04em}
+#wc-stream-bar button{min-height:56px;min-width:56px;padding:.6rem 1rem;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+#wc-stream-bar button:focus-visible{outline:3px solid #e8c766;outline-offset:2px}
+#wc-stream-player{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#0a0a0a;border-top:3px solid #c9a227;padding:.5rem}
+#wc-stream-player iframe{width:100%;height:min(46vh,360px);border:0;display:block}
+#wc-stream-player button{min-height:56px;width:100%;margin-top:.45rem;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:700 1rem Georgia,serif;cursor:pointer;touch-action:manipulation}
+body{padding-bottom:84px!important}
+</style>
+<div id="wc-stream-bar" role="region" aria-label="Music stream">
+  <div class="wc-label"><strong>𖤐 WHITECHAPEL</strong> — Hymns in Dissonance<br>Tap to stream on this page</div>
+  <button type="button" id="wc-stream-play" aria-label="Play Whitechapel, Hymns in Dissonance">▶ Play</button>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('wc-stream-play');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var bar=document.getElementById('wc-stream-bar');
+    var wrap=document.createElement('div');
+    wrap.id='wc-stream-player';
+    wrap.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/C1JVtEPbcpM?autoplay=1&amp;rel=0&amp;playsinline=1" title="Whitechapel — Hymns in Dissonance (Full Album) on YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" id="wc-stream-stop">■ Stop stream</button>';
+    bar.replaceWith(wrap);
+    document.getElementById('wc-stream-stop').addEventListener('click',function(){wrap.replaceWith(bar);});
+  });
+})();
+</script>
+<!-- /wc-stream-bar -->
 </body>
 </html>
