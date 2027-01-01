@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Projection Tunnel — D3M13N 𖤐 CAPSULECRAFT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05050a;color:#f5e9c9;font-family:Georgia,serif;overflow:hidden}
+#hud{position:fixed;top:10px;left:10px;right:10px;max-width:430px;z-index:10;background:rgba(8,4,14,.9);border:1px solid #d4af37;border-radius:14px;padding:14px}
+h1{font-size:19px;margin:0 0 6px;color:#ffd700;letter-spacing:1px}.small{font-size:13px;line-height:1.45;color:#e8dcc0;word-break:break-all}
+label{display:block;margin:12px 0 4px;font-size:14px}
+input[type=range]{width:100%;height:56px;accent-color:#c1122f}
+select,button{min-height:56px;width:100%;font-size:16px;border-radius:10px;margin-top:8px}
+select{background:#12081c;color:#f5e9c9;border:1px solid #d4af37;padding:0 10px}
+button{background:#7a0c1d;color:#fff;border:1px solid #d4af37;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#stream{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(0,0,0,.92);border-top:2px solid #c1122f;color:#ffb3c0;padding:10px 12px;font:12px monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fallback{display:none;position:fixed;inset:auto 10px 70px 10px;z-index:9;text-align:center}
+#fallback img{max-width:min(78vw,380px);border-radius:14px;border:1px solid #d4af37}
+canvas{display:block}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head><body>
+<section id="hud">
+<h1>𖤐 PROJECTION TUNNEL</h1>
+<p class="small">A sealed back picture and the front picture you see, with open space stretched between them. Drag to turn it. Slide to widen or narrow the space.</p>
+
+<label for="depth">Expand space: <span id="depthOut">65</span> units (10–120)</label>
+<input id="depth" type="range" min="10" max="120" step="1" value="65" aria-label="Expand tunnel space from 10 to 120 units">
+
+<div class="row"><button id="stop" type="button">STOP</button><button id="reset" type="button">Reset</button></div>
+
+<p class="small">Nothing is asked, sent, or stored.</p>
+<p class="small">ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™ · IN SATANA CONFIDIMUS</p>
+</section>
+<div id="fallback"><img src="displayed.jpg" alt="Satan's Vinculum displayed image"><p>3D could not load — displayed image shown.</p></div>
+<div id="stream">The tunnel is open.</div>
+<script>
+(function(){
+"use strict";
+var depthEl=document.getElementById("depth"),fmtEl=null,
+out=document.getElementById("depthOut"),stream=document.getElementById("stream");
+function convert(){out.textContent=depthEl.value;stream.textContent="Space between pictures: "+depthEl.value+" units";}
+depthEl.addEventListener("input",convert);
+document.getElementById("stop").addEventListener("click",function(){depthEl.disabled=true;});
+document.getElementById("reset").addEventListener("click",function(){depthEl.disabled=false;});
+convert();
+if(typeof THREE==="undefined"){document.getElementById("fallback").style.display="block";return;}
+var scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x05050a,0.008);
+var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,500);
+camera.position.set(26,14,58);
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
+var group=new THREE.Group(); scene.add(group);
+function rearTexture(){var c=document.createElement("canvas");c.width=c.height=512;var x=c.getContext("2d");
+x.fillStyle="#080c14";x.fillRect(0,0,512,512);x.strokeStyle="#d4af37";x.lineWidth=5;x.strokeRect(6,6,500,500);
+x.fillStyle="#ffd700";x.font="24px Georgia";x.fillText("SEALED BACK PICTURE",70,70);
+x.fillStyle="#f5e9c9";x.font="17px monospace";
+["held sealed","","the front picture","is what you see"].forEach(function(s,i){x.fillText(s,70,130+i*36)});
+return new THREE.CanvasTexture(c);}
+var frontCanvas=document.createElement("canvas");frontCanvas.width=frontCanvas.height=512;
+var fx=frontCanvas.getContext("2d"),frontTex=new THREE.CanvasTexture(frontCanvas);
+var img=new Image();img.src="displayed.jpg";
+var plane=new THREE.PlaneGeometry(24,24);
+var rear=new THREE.Mesh(plane,new THREE.MeshBasicMaterial({map:rearTexture(),side:THREE.DoubleSide}));
+var front=new THREE.Mesh(plane,new THREE.MeshBasicMaterial({map:frontTex,side:THREE.DoubleSide,transparent:true,opacity:0.96}));
+group.add(rear);group.add(front);
+var rays=[],i;
+for(i=0;i<16;i++){var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
+var line=new THREE.Line(g,new THREE.LineBasicMaterial({color:i%2?0xc1122f:0xd4af37,transparent:true,opacity:0.6}));
+group.add(line);rays.push(line);}
+var rings=[];
+for(i=0;i<8;i++){var ring=new THREE.Mesh(new THREE.RingGeometry(16.8,17.1,4),
+new THREE.MeshBasicMaterial({color:0xd4af37,side:THREE.DoubleSide,transparent:true,opacity:0.28}));
+ring.rotation.z=Math.PI/4;group.add(ring);rings.push(ring);}
+var dragging=false,px=0,py=0,ry=0.5,rx=0.15;
+renderer.domElement.addEventListener("pointerdown",function(e){dragging=true;px=e.clientX;py=e.clientY;});
+addEventListener("pointerup",function(){dragging=false;});
+addEventListener("pointermove",function(e){if(!dragging)return;ry+=(e.clientX-px)*0.008;rx+=(e.clientY-py)*0.005;px=e.clientX;py=e.clientY;});
+addEventListener("resize",function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+var clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime(),d=Number(depthEl.value),half=d/2;
+rear.position.z=-half;front.position.z=half;
+rings.forEach(function(ring,idx){ring.position.z=-half+(idx/(rings.length-1))*d;});
+rays.forEach(function(line,idx){var a=idx/16*Math.PI*2+t*0.25,pos=line.geometry.attributes.position.array;
+pos[0]=Math.cos(a)*9;pos[1]=Math.sin(a)*9;pos[2]=-half;
+pos[3]=Math.cos(a+0.35)*9;pos[4]=Math.sin(a+0.35)*9;pos[5]=half;
+line.geometry.attributes.position.needsUpdate=true;});
+fx.fillStyle="#0b0414";fx.fillRect(0,0,512,512);
+if(img.complete&&img.naturalWidth)fx.drawImage(img,56,20,400,400);
+fx.beginPath();fx.strokeStyle="#ffd700";fx.lineWidth=3;
+for(var x=20;x<492;x+=4){var y=462+Math.sin(x*0.03+t*3)*22;if(x===20)fx.moveTo(x,y);else fx.lineTo(x,y);}
+fx.stroke();frontTex.needsUpdate=true;
+group.rotation.y=ry;group.rotation.x=rx;
+renderer.render(scene,camera);}
+animate();
+})();
+</script></body></html>
