@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>D3M13N 𖤐 CAPSULECRAFT — Projects App</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4a0e18">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#241a12;background:linear-gradient(160deg,#f7f1e3,#efe3cb 55%,#e7d6b8)}
+header{padding:28px 18px;text-align:center;border-bottom:4px double #b8860b}
+h1{color:#4a0e18;margin:.2em 0}.motto{letter-spacing:.18em;color:#7a5a12}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
+button,a,.sealed{min-height:56px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;font-size:1rem}
+button{border:2px solid #b8860b;background:#fff8ea;color:#4a0e18;cursor:pointer}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:16px;max-width:1200px;margin:auto}
+.card{background:rgba(255,252,245,.92);border:2px solid #c9a227;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(74,14,24,.15)}
+.card h2{color:#4a0e18;font-size:1.15rem}.card a{background:#4a0e18;color:#f3d27a;text-decoration:none}
+.sealed{background:#efe3cb;color:#4a0e18;border:2px dashed #b8860b}
+footer{text-align:center;padding:24px;color:#4a0e18}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="motto">IN SATANA CONFIDIMUS</div>
+<h1>𖤐 Projects App</h1>
+<p>Every project in one place — public exhibits open, private work stays sealed.<br>
+49 projects · descriptions &amp; potentials in the Exhibits Overview.</p></header>
+<nav class="filters" aria-label="Filter projects"><button data-f="all">All</button><button data-f="advocacy">advocacy</button><button data-f="community">community</button><button data-f="domain">domain</button><button data-f="identity">identity</button><button data-f="music">music</button><button data-f="private">private</button><button data-f="project">project</button><button data-f="secretary">secretary</button><button data-f="showcase">showcase</button><button data-f="world">world</button></nav>
+<p id="status" style="text-align:center" aria-live="polite"></p>
+<main><article class="card" data-cat="domain"><h2>Introduction Site</h2><p>domain · public exhibit</p><a href="https://d3m13ncapsulecraft.houstonsataniccouncil.com/">Open exhibit</a></article>
+<article class="card" data-cat="domain"><h2>Houston Satanic Council</h2><p>domain · public exhibit</p><a href="https://houstonsataniccouncil.com">Open exhibit</a></article>
+<article class="card" data-cat="advocacy"><h2>INTEGRITY BEFORE JUDGEMENT</h2><p>advocacy · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/integrity/">Open exhibit</a></article>
+<article class="card" data-cat="advocacy"><h2>Erik Ivan Rivera</h2><p>advocacy · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/erik/">Open exhibit</a></article>
+<article class="card" data-cat="showcase"><h2>Showcase</h2><p>showcase · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/showcase/">Open exhibit</a></article>
+<article class="card" data-cat="showcase"><h2>The Hall</h2><p>showcase · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/hall/">Open exhibit</a></article>
+<article class="card" data-cat="identity"><h2>Trademark Sigil</h2><p>identity · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/trademark/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>O.N.E. Occult Neurological Experts</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/one/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>OZONE Shield</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/ozone-shield/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>Location Sweep</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/location-sweep/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>Earth Grid</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/earth-grid/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>Beacon Scan</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/beacon-scan/">Open exhibit</a></article>
+<article class="card" data-cat="showcase"><h2>Flux Field</h2><p>showcase · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/flux/">Open exhibit</a></article>
+<article class="card" data-cat="community"><h2>SL1TH3RL1NGUAL</h2><p>community · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/sl1th3rl1ngual/">Open exhibit</a></article>
+<article class="card" data-cat="secretary"><h2>Mira Vale</h2><p>secretary · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/mira-vale/">Open exhibit</a></article>
+<article class="card" data-cat="secretary"><h2>Secretary</h2><p>secretary · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/secretary/">Open exhibit</a></article>
+<article class="card" data-cat="world"><h2>Supratower</h2><p>world · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/supratower/">Open exhibit</a></article>
+<article class="card" data-cat="world"><h2>Supratower Island</h2><p>world · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/supratower-island/">Open exhibit</a></article>
+<article class="card" data-cat="world"><h2>Capsule Earth</h2><p>world · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/capsule-earth/">Open exhibit</a></article>
+<article class="card" data-cat="world"><h2>City Island</h2><p>world · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/city-island/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>Projection Tunnel</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/projection-tunnel/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>GlassMAC Mount</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/glassmac-mount/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>Bedrock Backplane</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/bedrock-backplane/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>Integration Essentials</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/essentials/">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>Android App</h2><p>project · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/app/">Open exhibit</a></article>
+<article class="card" data-cat="showcase"><h2>Exhibits</h2><p>showcase · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/exhibits/">Open exhibit</a></article>
+<article class="card" data-cat="showcase"><h2>Exhibits Overview — Descriptions &amp; Potentials</h2><p>showcase · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/exhibits/overview.html">Open exhibit</a></article>
+<article class="card" data-cat="music"><h2>Sovereign Lair</h2><p>music · public exhibit</p><a href="https://supranode00.github.io/exosphere-os/music/sovereign-lair.html">Open exhibit</a></article>
+<article class="card" data-cat="project"><h2>Channel Splice Telemetry (sanitized)</h2><p>project · public exhibit</p><a href="https://github.com/SUPRANODE00/channel-splice-telemetry">Open exhibit</a></article>
+<article class="card private" data-cat="private"><h2>Statecraft Potentials Matrix</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>PENTACYCLE</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Syzygy-Aero Rev 1.0</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Torque Replica &amp; GitHub Medium</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Person-as-Node Actions</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Runner Worker Agents</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Edge Projection WebXR</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>BIO-RF-001 Dielectrics</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Civilian Training Tasks 1-7</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>BLACKCORP</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Intrinsic Telemetry Service</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Organic Endpoint &amp; BLE Beacon</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Translingual Vocabulary &amp; Trade Craft</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Gateput Module</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Hermaphrodite Compartment</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Craft Potentials</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Vector Flux System</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Houston Grid SaaS</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>SWARM &amp; Exosphere Code of Law</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+<article class="card private" data-cat="private"><h2>Mandala Cortex</h2><p>private · sealed, output only on Erik's word</p><span class="sealed">🔒 Private</span></article>
+</main>
+<footer>ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™<br>
+<a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></footer>
+<script>
+const cards=[...document.querySelectorAll('.card')],status=document.getElementById('status');
+function show(f){let n=0;cards.forEach(c=>{const on=f==='all'||c.dataset.cat===f;c.hidden=!on;if(on)n++});status.textContent='Showing '+n+' projects';}
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.f)));show('all');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script></body></html>
