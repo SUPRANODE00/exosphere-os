@@ -52,7 +52,41 @@ figcaption b,footer .name,footer .sig,th,.rule .big{color:var(--burgundy)!import
 section[data-music-fill]{background:linear-gradient(180deg,#fffaf0,var(--marble))!important;border:1px solid var(--line-gold)!important;color:var(--ink)!important}
 section[data-music-fill] h2{color:var(--burgundy)!important}
 section[data-music-fill] figcaption,section[data-music-fill] p{color:var(--muted-ink)!important}
-</style></head><body>
+</style><!-- MARBLE-SHADER-3D-START -->
+<style id="marble-shader-3d">
+/* SATAN marble library + shader glow — ivory marble, gold, burgundy. Original CSS glow, no copied shader. */
+:root{--ivory:#f4efe4;--marble:#efe7d6;--marble2:#e9ddc6;--gold:#b9974f;--gold-bright:#c9a227;--burgundy:#5c1220;--burgundy2:#7a1a2e;--ink:#2a2118;--muted-ink:#5d4f3d;--line-gold:#c9b37e}
+body{background:linear-gradient(180deg,rgba(244,239,228,.94),rgba(239,231,214,.96) 55%,rgba(233,221,198,.97)),url("theme.jpg") center top/cover fixed!important;color:var(--ink)!important}
+body::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:soft-light;
+background:radial-gradient(38% 30% at 22% 28%,rgba(201,162,39,.95),transparent 70%),radial-gradient(34% 28% at 78% 22%,rgba(122,26,46,.85),transparent 70%),radial-gradient(42% 34% at 55% 82%,rgba(46,139,128,.75),transparent 72%),conic-gradient(from 210deg at 50% 50%,transparent,rgba(201,162,39,.55),transparent 32%,rgba(122,26,46,.45),transparent 64%,rgba(46,139,128,.4),transparent);
+animation:shaderGlow 14s ease-in-out infinite alternate}
+@keyframes shaderGlow{from{transform:translate3d(-2%,-1%,0) rotate(-2deg) scale(1)}to{transform:translate3d(2%,2%,0) rotate(2deg) scale(1.08)}}
+body>*{position:relative;z-index:1}
+header.site,header,nav{background:linear-gradient(180deg,rgba(255,250,240,.96),rgba(239,231,214,.94))!important;border-color:var(--gold)!important;color:var(--ink)!important;box-shadow:0 8px 28px rgba(92,18,32,.16)}
+h1,h2,h3{color:var(--burgundy)!important}
+h1{text-shadow:0 0 18px rgba(201,162,39,.55),0 2px 0 rgba(255,250,240,.8);animation:shaderTitle 5s ease-in-out infinite alternate}
+@keyframes shaderTitle{from{text-shadow:0 0 8px rgba(201,162,39,.35)}to{text-shadow:0 0 24px rgba(201,162,39,.75),0 0 42px rgba(122,26,46,.35)}}
+a{color:var(--burgundy2)!important}
+nav a{background:rgba(255,250,240,.92)!important;border-color:var(--line-gold)!important;color:var(--burgundy)!important}
+.card,.panel,figure,section[data-music-fill],.readout,.control,.note,.legend{background:linear-gradient(180deg,rgba(255,250,240,.94),rgba(239,231,214,.92))!important;border-color:var(--line-gold)!important;color:var(--ink)!important;box-shadow:0 10px 28px rgba(92,18,32,.14)}
+.card *, .panel *, figure *, .readout *, .note *{color:inherit}
+.lead,.lede,.small,.sub,.muted,.signature,.sig,.motto,.eyebrow{color:var(--muted-ink)!important}
+.badge{background:rgba(255,250,240,.92)!important;border-color:var(--gold-bright)!important;color:var(--burgundy)!important}
+button,.btn{background:var(--burgundy)!important;border-color:var(--gold-bright)!important;color:var(--ivory)!important}
+input[type=range]{accent-color:var(--burgundy2)}
+canvas{border:2px solid var(--gold)!important;border-radius:14px;animation:shaderCanvas 6s ease-in-out infinite alternate}
+@keyframes shaderCanvas{from{box-shadow:0 0 0 3px rgba(201,162,39,.25),0 0 26px rgba(201,162,39,.45),0 18px 44px rgba(92,18,32,.28)}to{box-shadow:0 0 0 3px rgba(122,26,46,.28),0 0 44px rgba(122,26,46,.5),0 0 70px rgba(46,139,128,.35),0 18px 44px rgba(92,18,32,.28)}}
+#hud{background:rgba(255,250,240,.93)!important;border:2px solid var(--gold)!important;color:var(--ink)!important;box-shadow:0 0 34px rgba(201,162,39,.55)}
+#hud h1{color:var(--burgundy)!important}#hud .small{color:var(--muted-ink)!important}
+#hud select{background:#fffaf0!important;color:var(--ink)!important;border-color:var(--gold)!important}
+#stream{background:rgba(244,239,228,.94)!important;border-top:2px solid var(--burgundy2)!important;color:var(--burgundy)!important}
+.marble-3d-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:980px;margin:26px auto;padding:14px;font-family:Georgia,serif}
+.marble-3d-links a{min-height:48px;display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--gold);border-radius:999px;background:rgba(255,250,240,.94);color:var(--burgundy)!important;text-decoration:none;box-shadow:0 0 18px rgba(201,162,39,.35)}
+body>nav:not(.marble-3d-links){position:sticky;top:0;z-index:10}
+@media(prefers-reduced-motion:reduce){body::before,h1,canvas{animation:none!important}}
+</style>
+<!-- MARBLE-SHADER-3D-END -->
+</head><body>
 <nav aria-label="Main navigation">
 <a href="https://d3m13ncapsulecraft.houstonsataniccouncil.com/">Home</a>
 <a href="https://d3m13ncapsulecraft.houstonsataniccouncil.com/#biography">Biography</a>
@@ -151,4 +185,13 @@ section[data-music-fill] figcaption,section[data-music-fill] p{color:var(--muted
 <div class="aka">DBA D3M13N 𖤐 CAPSULECRAFT</div>
 <div class="motto">Ad Astra Per Aspera</div>
 </footer>
+<!-- MARBLE-3D-LINKS-START -->
+<nav class="marble-3d-links" aria-label="3D projects">
+<a href="https://supranode00.github.io/exosphere-os/earth-grid/">Earth Grid</a>
+<a href="https://supranode00.github.io/exosphere-os/ozone-shield/">OZONE Shield</a>
+<a href="https://supranode00.github.io/exosphere-os/projection-tunnel/">Projection Tunnel</a>
+<a href="https://supranode00.github.io/exosphere-os/supratower-island/">Hover-Capsule Island</a>
+<a href="https://supranode00.github.io/exosphere-os/hall/">The Hall</a>
+</nav>
+<!-- MARBLE-3D-LINKS-END -->
 </body></html>
