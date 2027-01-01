@@ -100,6 +100,14 @@
     <button id="mv-home" class="secondary">⌂ Return to origin</button>
   </div>
   <p id="presence" aria-live="polite"></p>
+  <div class="row">
+    <button id="stake-drop">⚑ Drop stake here</button>
+    <button id="stake-lift" class="secondary" disabled>⚑ Lift stake</button>
+  </div>
+  <p id="stake-status">No stake dropped. Drop one and the radius-sweep
+  metrics anchor to it at ground level, detached from your device origin —
+  keep walking and the anchored metrics stay fixated where you left them.</p>
+
 
   <h2>EEG apparatus emulator — symbolic medium inside the tunnel</h2>
   <p>Synthetic traces only, drawn as a picture inside the tunnel. There are
@@ -319,6 +327,25 @@ function drawOmni(){
   octx.fillText('ORIGIN 0,0,0 — ANCHORED · GRID RADIUS 10.0 FT',cx-180,cy+R+58);
   // hovering reactive elements sustained at virtual positions/addresses:
   // each element hovers at its grid address; those within reach of the
+  // dropped stake: duplicate origin fixated at ground level
+  var stakeDist=null;
+  if(stake){
+    var sx=cx+stake.x*R, sy=cy; // ground level line
+    stakeDist=Math.hypot(px-sx,py-sy)/200*GRID_FEET;
+    octx.strokeStyle='rgba(255,215,120,0.8)';octx.lineWidth=2;
+    octx.beginPath();octx.moveTo(sx,sy);octx.lineTo(sx,sy-46);octx.stroke();
+    octx.fillStyle='#e0202f';
+    octx.beginPath();octx.moveTo(sx,sy-46);octx.lineTo(sx+30,sy-36);
+    octx.lineTo(sx,sy-26);octx.closePath();octx.fill();
+    octx.beginPath();octx.arc(sx,sy,8,0,Math.PI*2);
+    octx.fillStyle='#ffd778';octx.fill();
+    octx.strokeStyle='#ffffff';octx.stroke();
+    octx.setLineDash([4,4]);octx.strokeStyle='rgba(255,215,120,0.55)';
+    octx.beginPath();octx.moveTo(sx,sy);octx.lineTo(px,py);octx.stroke();
+    octx.setLineDash([]);
+    octx.fillStyle='#ffd778';octx.font='bold 14px Georgia';
+    octx.fillText('⚑ STAKE — ANCHORED ORIGIN',sx+12,sy+22);
+  }
   // signal presence light up and stay lit while presence sustains them.
   var sustained=0, nearest=null, nearestD=1e9;
   for(var ri=1;ri<=4;ri++){
@@ -360,7 +387,7 @@ function drawOmni(){
     (nearest?' · nearest '+nearest+' at '+(nearestD/200*GRID_FEET).toFixed(1)+' ft':'')+
     ' · satellite '+(Math.hypot(sat[0]-px,sat[1]-py)/200*GRID_FEET).toFixed(1)+
     ' ft · cloud antenna '+(Math.hypot(cloud[0]-px,cloud[1]-py)/200*GRID_FEET).toFixed(1)+
-    ' ft — simulated distances, nothing tracked or sent.';
+     ' ft'+(stakeDist!==null?' · ⚑ '+stakeDist.toFixed(1)+' ft from your stake':'')+' — simulated distances, nothing tracked or sent.';
   // presence steers the tunnel view: moving in the grid moves the lens
   state.tiltX=Math.max(-1,Math.min(1,xyz[0]*1.4));
   state.tiltY=Math.max(-1,Math.min(1,xyz[1]*1.4));
@@ -496,6 +523,28 @@ setInterval(function(){
   if(eeg.running&&!document.hidden&&!state.held){eeg.tick++;drawEEG();}
 },160);
 
+
+// ---- Stake: duplicate origin anchored at ground level ---------------
+var stake=null; // {x,y,z in grid units, theta, phi, r} at drop moment
+var stakeStatus=document.getElementById('stake-status');
+var stakeDrop=document.getElementById('stake-drop');
+var stakeLift=document.getElementById('stake-lift');
+stakeDrop.addEventListener('click',function(){
+  var xyz=presenceXYZ();
+  stake={x:xyz[0],z:xyz[2],theta:presence.theta,phi:presence.phi,r:presence.r};
+  stakeDrop.disabled=true; stakeLift.disabled=false;
+  stakeStatus.textContent='Stake dropped and anchored at ground level: '+
+    (Math.hypot(stake.x,stake.z)*GRID_FEET).toFixed(1)+' ft from your device origin · '+
+    gridAddress()+'. Metrics now anchor to the stake — keep walking; '+
+    'the anchored origin stays fixated where you left it.';
+  drawOmni();
+});
+stakeLift.addEventListener('click',function(){
+  stake=null; stakeDrop.disabled=false; stakeLift.disabled=true;
+  stakeStatus.textContent='Stake lifted. Metrics re-anchored to your device origin.';
+  drawOmni();
+});
+
 // ---- Camera lens receptive input: tap-only, local only -------------
 var lensVideo=document.getElementById('lens');
 var lensStatus=document.getElementById('lens-status');
@@ -578,6 +627,15 @@ function tunnelPositions(){
   var cloud=[O[0]-0.85,O[1]-0.45,O[2]-0.2];
   pos.push(cloud[0]-0.06,cloud[1],cloud[2],cloud[0]+0.06,cloud[1],cloud[2]);
   pos.push(cloud[0],cloud[1],cloud[2],me[0],me[1],me[2]);
+  // dropped stake in XR: duplicate origin fixated on the floor (y=0)
+  if(stake){
+    var stx=stake.x*0.55, stz=-2.0+stake.z*0.55;
+    pos.push(stx,0,stz,stx,0.5,stz);
+    pos.push(stx,0.5,stz,stx+0.18,0.42,stz,stx+0.18,0.42,stz,stx,0.34,stz);
+    pos.push(stx-0.12,0,stz,stx+0.12,0,stz);
+    pos.push(stx,0,stz-0.12,stx,0,stz+0.12);
+    pos.push(stx,0.25,stz,me[0],me[1],me[2]); // tether stake -> your signal
+  }
   // origin marker
   pos.push(O[0]-0.05,O[1],O[2],O[0]+0.05,O[1],O[2]);
   pos.push(O[0],O[1]-0.05,O[2],O[0],O[1]+0.05,O[2]);
