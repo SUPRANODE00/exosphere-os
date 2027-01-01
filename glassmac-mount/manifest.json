@@ -1,0 +1,215 @@
+{
+  "title": "GlassMAC Mount — D3M13N 𖤐 CAPSULECRAFT Complex",
+  "owner": "ERIK IVAN RIVERA AKA \"S𖤐S\" DBA D3M13N 𖤐 CAPSULECRAFT",
+  "motto": "IN SATANA CONFIDIMUS",
+  "contact": "erik@houstonsataniccouncil.com",
+  "updated": "2026-12-31",
+  "terminal": {
+    "name": "GlassMAC Terminal",
+    "url": "https://d3m13n.houstonsataniccouncil.info/glassmac.html"
+  },
+  "mount_type": "index_mount_only",
+  "transfer_ownership": false,
+  "credentials_included": false,
+  "notes": "Mounted as an index into GlassMAC. No repositories transferred, no ownership changed, no credentials, no private source or records listed. Private repositories are named only, with no links or contents.",
+  "public_repositories": [
+    {
+      "name": "SUPRANODE00/exosphere-os",
+      "url": "https://github.com/SUPRANODE00/exosphere-os",
+      "pages": "https://supranode00.github.io/exosphere-os/"
+    },
+    {
+      "name": "SUPRANODE00/coordinated-sim",
+      "url": "https://github.com/SUPRANODE00/coordinated-sim"
+    },
+    {
+      "name": "SUPRANODE00/GLASSMAC-PUBLIC",
+      "url": "https://github.com/SUPRANODE00/GLASSMAC-PUBLIC"
+    },
+    {
+      "name": "SUPRANODE00/CRAFT-MASTER",
+      "url": "https://github.com/SUPRANODE00/CRAFT-MASTER"
+    },
+    {
+      "name": "SUPRANODE00/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION",
+      "url": "https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION"
+    },
+    {
+      "name": "SUPRANODE00/D3M13N-PORTAL-ISLAND",
+      "url": "https://github.com/SUPRANODE00/D3M13N-PORTAL-ISLAND"
+    }
+  ],
+  "private_repositories_names_only": [
+    "SUPRANODE00/torque-compartment-assistant",
+    "SUPRANODE00/syzygy-aero-rev1",
+    "SUPRANODE00/d3m13n-supratower-private"
+  ],
+  "public_projects": [
+    {
+      "category": "domain",
+      "name": "Introduction Site",
+      "public": true,
+      "slug": "intro",
+      "url": "https://d3m13ncapsulecraft.houstonsataniccouncil.com/"
+    },
+    {
+      "category": "domain",
+      "name": "Houston Satanic Council",
+      "public": true,
+      "slug": "council",
+      "url": "https://houstonsataniccouncil.com"
+    },
+    {
+      "category": "advocacy",
+      "name": "INTEGRITY BEFORE JUDGEMENT",
+      "public": true,
+      "slug": "integrity",
+      "url": "https://supranode00.github.io/exosphere-os/integrity/"
+    },
+    {
+      "category": "advocacy",
+      "name": "Erik Ivan Rivera",
+      "public": true,
+      "slug": "erik",
+      "url": "https://supranode00.github.io/exosphere-os/erik/"
+    },
+    {
+      "category": "showcase",
+      "name": "Showcase",
+      "public": true,
+      "slug": "showcase",
+      "url": "https://supranode00.github.io/exosphere-os/showcase/"
+    },
+    {
+      "category": "showcase",
+      "name": "The Hall",
+      "public": true,
+      "slug": "hall",
+      "url": "https://supranode00.github.io/exosphere-os/hall/"
+    },
+    {
+      "category": "identity",
+      "name": "Trademark Sigil",
+      "public": true,
+      "slug": "trademark",
+      "url": "https://supranode00.github.io/exosphere-os/trademark/"
+    },
+    {
+      "category": "project",
+      "name": "O.N.E. Occult Neurological Experts",
+      "public": true,
+      "slug": "one",
+      "url": "https://supranode00.github.io/exosphere-os/one/"
+    },
+    {
+      "category": "project",
+      "name": "OZONE Shield",
+      "public": true,
+      "slug": "ozone-shield",
+      "url": "https://supranode00.github.io/exosphere-os/ozone-shield/"
+    },
+    {
+      "category": "project",
+      "name": "Location Sweep",
+      "public": true,
+      "slug": "location-sweep",
+      "url": "https://supranode00.github.io/exosphere-os/location-sweep/"
+    },
+    {
+      "category": "project",
+      "name": "Earth Grid",
+      "public": true,
+      "slug": "earth-grid",
+      "url": "https://supranode00.github.io/exosphere-os/earth-grid/"
+    },
+    {
+      "category": "project",
+      "name": "Beacon Scan",
+      "public": true,
+      "slug": "beacon-scan",
+      "url": "https://supranode00.github.io/exosphere-os/beacon-scan/"
+    },
+    {
+      "category": "showcase",
+      "name": "Flux Field",
+      "public": true,
+      "slug": "flux",
+      "url": "https://supranode00.github.io/exosphere-os/flux/"
+    },
+    {
+      "category": "community",
+      "name": "SL1TH3RL1NGUAL",
+      "public": true,
+      "slug": "sl1th3rl1ngual",
+      "url": "https://supranode00.github.io/exosphere-os/sl1th3rl1ngual/"
+    },
+    {
+      "category": "secretary",
+      "name": "Mira Vale",
+      "public": true,
+      "slug": "mira-vale",
+      "url": "https://supranode00.github.io/exosphere-os/mira-vale/"
+    },
+    {
+      "category": "secretary",
+      "name": "Secretary",
+      "public": true,
+      "slug": "secretary",
+      "url": "https://supranode00.github.io/exosphere-os/secretary/"
+    },
+    {
+      "category": "world",
+      "name": "Supratower",
+      "public": true,
+      "slug": "supratower",
+      "url": "https://supranode00.github.io/exosphere-os/supratower/"
+    },
+    {
+      "category": "world",
+      "name": "Supratower Island",
+      "public": true,
+      "slug": "supratower-island",
+      "url": "https://supranode00.github.io/exosphere-os/supratower-island/"
+    },
+    {
+      "category": "world",
+      "name": "Capsule Earth",
+      "public": true,
+      "slug": "capsule-earth",
+      "url": "https://supranode00.github.io/exosphere-os/capsule-earth/"
+    },
+    {
+      "category": "world",
+      "name": "City Island",
+      "public": true,
+      "slug": "city-island",
+      "url": "https://supranode00.github.io/exosphere-os/city-island/"
+    },
+    {
+      "category": "project",
+      "name": "Projection Tunnel",
+      "public": true,
+      "slug": "projection-tunnel",
+      "url": "https://supranode00.github.io/exosphere-os/projection-tunnel/"
+    },
+    {
+      "category": "app",
+      "name": "Android App",
+      "public": true,
+      "slug": "app",
+      "url": "https://supranode00.github.io/exosphere-os/app/"
+    },
+    {
+      "category": "database",
+      "name": "Project Links Database",
+      "public": true,
+      "slug": "projects",
+      "url": "https://supranode00.github.io/exosphere-os/projects/projects.json"
+    }
+  ],
+  "counts": {
+    "public_projects": 23,
+    "public_repositories": 6,
+    "private_repository_names": 3
+  }
+}
