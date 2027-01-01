@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOVEREIGN LAIR — Loop · D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="SOVEREIGN LAIR — Houston Blacklight Death Metal loop. The lair is inviolable. Consent is not negotiable.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;color:#2b2118;background:linear-gradient(#f4efe4,#efe7d6,#e9ddc6);line-height:1.55}
+header,main,footer{max-width:900px;margin:auto;padding:20px}
+h1{color:#5c1220;letter-spacing:.18em;text-align:center;margin:.2em 0}
+h2{color:#5c1220;letter-spacing:.12em;border-bottom:3px ridge #b9974f;padding-bottom:.3em;margin-top:1.4em}
+.sub{text-align:center;color:#7a1a2e;letter-spacing:.2em;text-transform:uppercase}
+img.hero{width:100%;border:6px ridge #b9974f;border-radius:12px}
+.card{background:#fffaf0;border:2px solid #b9974f;border-radius:12px;padding:20px;box-shadow:0 4px 18px #0002;margin:16px 0;text-align:center}
+.chorus{font-size:1.15rem;color:#5c1220;letter-spacing:.06em}
+.short-wrap{max-width:420px;margin:16px auto;aspect-ratio:9/16;background:#000;border:6px ridge #b9974f;border-radius:12px;overflow:hidden}
+.short-wrap iframe{width:100%;height:100%;border:0;display:block}
+audio{width:100%;min-height:56px;margin:8px 0}
+button,a.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;background:#5c1220;color:#f4efe4;border:2px solid #c9a227;border-radius:10px;text-decoration:none;padding:12px;margin:10px 0;font:inherit;font-size:1.05rem;cursor:pointer}
+button:focus-visible,a.btn:focus-visible{outline:3px solid #7a1a2e;outline-offset:2px}
+footer{text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<p class="sub">Satan · Ivory Marble · Gold · Burgundy</p>
+<h1>𖤐 SOVEREIGN LAIR</h1>
+<p class="sub">Houston Blacklight Death Metal</p>
+<p class="sub">Integrity Before Judgement · In Satana Confidimus</p>
+<img class="hero" src="cover.jpg" alt="Serpent and eclipse emblem artwork">
+</header>
+<main>
+<section class="card">
+<p class="chorus"><strong>THE LAIR IS INVIOLABLE!</strong><br>
+<strong>CONSENT IS NOT NEGOTIABLE!</strong><br>
+Build your fortress. Claim your ground.<br>
+<strong>OR TURN AROUND!</strong></p>
+</section>
+
+<section class="card">
+<h2>Watch — The Short, On Loop</h2>
+<p>It starts on its own, muted, and repeats. Tap the picture for sound and controls.</p>
+<div class="short-wrap">
+<iframe src="https://www.youtube-nocookie.com/embed/ehHbNDuiU3o?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=ehHbNDuiU3o&amp;playsinline=1&amp;rel=0"
+title="SOVEREIGN LAIR — YouTube Short"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<a class="btn" href="https://youtube.com/shorts/ehHbNDuiU3o">Open on YouTube</a>
+</section>
+
+<section class="card">
+<h2>Listen — Sovereign Lair Loop</h2>
+<p>The loop starts muted, as phones require. Tap once for sound.</p>
+<!-- Muted autoplay is the only autoplay phones allow; the button below unmutes. -->
+<audio id="lair-loop" autoplay muted loop playsinline preload="auto" src="sovereign-lair-loop.mp3"></audio>
+<button id="sound-btn" type="button">🔊 Tap for sound</button>
+<button id="stop-btn" type="button">■ Stop the loop</button>
+<p id="loop-status" role="status">Loop playing muted.</p>
+<a class="btn" href="sovereign-lair.html">Full Lyrics</a>
+<a class="btn" href="../exhibits/">View the Exhibits</a>
+<a class="btn" href="../integrity/">Integrity Before Judgement</a>
+<a class="btn" href="../hall/">The Hall</a>
+</section>
+</main>
+<footer>
+<p>ERIK IVAN RIVERA AKA “S𖤐S” · DBA D3M13N 𖤐 CAPSULECRAFT™</p>
+<p>IN SATANA CONFIDIMUS · INTEGRITY BEFORE JUDGEMENT</p>
+<p><a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
+</footer>
+<script>
+(function(){
+  var audio=document.getElementById('lair-loop');
+  var soundBtn=document.getElementById('sound-btn');
+  var stopBtn=document.getElementById('stop-btn');
+  var status=document.getElementById('loop-status');
+  function say(t){status.textContent=t;}
+  // Respect reduced-motion: hold the loop until the visitor asks.
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    audio.removeAttribute('autoplay');audio.pause();
+    say('Loop held still. Tap for sound when ready.');
+  }else{
+    var p=audio.play();
+    if(p&&p.catch){p.catch(function(){say('Tap for sound to start the loop.');});}
+  }
+  soundBtn.addEventListener('click',function(){
+    audio.muted=false;
+    var p=audio.play();
+    if(p&&p.catch){p.catch(function(){say('Sound could not start. Try again.');});}
+    say('Loop playing with sound. THE LAIR IS INVIOLABLE!');
+  });
+  stopBtn.addEventListener('click',function(){
+    audio.pause();audio.currentTime=0;
+    say('Loop stopped.');
+  });
+})();
+</script>
+</body>
+</html>
