@@ -154,6 +154,21 @@
     resources are modelled only — simulated gain, no power drawn, nothing
     transmits.</div>
   <p id="antenna" aria-live="polite"></p>
+
+  <div class="card"><strong>Electric bubble.</strong> A charged spherical
+    shell encompasses your virtual position — latitude and longitude rings,
+    electric arcs across its surface, your spherical coordinates at its
+    centre. Simulated charge only: no current, nothing transmits.</div>
+  <p id="bubble" aria-live="polite"></p>
+  <div class="card"><strong>Backend → frontend externalizing.</strong>
+    Your stake address externalizes from the backend registry on your
+    domain to this frontend through the receptive transmitting resource
+    address below. Public lookup needs no token; registering a stake
+    stays operator-gated.</div>
+  <p id="externalize" aria-live="polite"></p>
+  <div class="row">
+    <button id="ext-check" class="secondary">⇪ Check backend address</button>
+  </div>
   <div class="card"><strong>Back edge — sealed.</strong>
     The private page stays behind this edge. Only abstract seal marks show.</div>
   <div class="card"><strong>The tunnel — the edge itself.</strong>
@@ -431,6 +446,40 @@ function drawOmni(){
     (Math.hypot(px-ax,py-mastTop)/200*GRID_FEET).toFixed(1)+' ft · modelled gain +'+
     (2.15+(window._sustained||0)*0.35).toFixed(1)+' dBi from '+(window._sustained||0)+
     ' sustained elements · power drawn 0 W · nothing transmits.';
+  // electric bubble: spherical-coordinate shell encompassing your position
+  var bubR=64+8*Math.sin(state.t/300);
+  for(var blat=-2;blat<=2;blat++){
+    var latY=py+blat*bubR/2.6, latW=bubR*Math.cos(blat*0.42);
+    octx.beginPath();octx.ellipse(px,latY,latW,bubR*0.22,0,0,Math.PI*2);
+    octx.strokeStyle='rgba(120,220,255,'+(0.35+0.12*Math.abs(blat))+')';
+    octx.lineWidth=1.6;octx.stroke();
+  }
+  for(var blon=0;blon<6;blon++){
+    var lonA=blon*Math.PI/6+state.t/2400;
+    octx.beginPath();octx.ellipse(px,py,Math.abs(bubR*Math.cos(lonA))+2,bubR,0,0,Math.PI*2);
+    octx.strokeStyle='rgba(0,255,204,0.4)';octx.lineWidth=1.4;octx.stroke();
+  }
+  // electric arcs across the shell
+  octx.strokeStyle='rgba(190,240,255,0.95)';octx.lineWidth=2;
+  for(var arc=0;arc<5;arc++){
+    var a0=state.t/700+arc*1.256, axx=px, ayy=py;
+    octx.beginPath();octx.moveTo(axx,ayy);
+    for(var seg=1;seg<=4;seg++){
+      var aa=a0+seg*0.35, rr=bubR*seg/4;
+      axx=px+rr*Math.cos(aa)+(Math.sin(state.t/90+arc*7+seg*13)*7);
+      ayy=py+rr*Math.sin(aa)*0.82+(Math.cos(state.t/80+arc*5+seg*11)*7);
+      octx.lineTo(axx,ayy);
+    }
+    octx.stroke();
+  }
+  octx.fillStyle='#bdf0ff';octx.font='bold 13px Georgia';
+  octx.fillText('ELECTRIC BUBBLE Ø '+(bubR/200*GRID_FEET*2).toFixed(1)+' FT',px-bubR,py-bubR-12);
+  var bubEl=document.getElementById('bubble');
+  if(bubEl)bubEl.textContent='Bubble centre = your virtual position: r '+
+    (presence.r*GRID_FEET).toFixed(1)+' ft · θ '+
+    Math.round(presence.theta*180/Math.PI)+'° polar · φ '+
+    Math.round(((presence.phi*180/Math.PI)+360)%360)+'° azimuth · shell Ø '+
+    (bubR/200*GRID_FEET*2).toFixed(1)+' ft · simulated charge, no current.';
   // signal presence light up and stay lit while presence sustains them.
   var sustained=0, nearest=null, nearestD=1e9;
   for(var ri=1;ri<=4;ri++){
@@ -680,6 +729,29 @@ stakeLink.addEventListener('click',function(){
   }
 })();
 
+
+// ---- Backend -> frontend externalizing process -----------------------
+var REGISTRY_ADDR='https://d3m13ncapsulecraft.houstonsataniccouncil.com/stake/stake_api.php';
+var extEl=document.getElementById('externalize');
+function extStatus(msg){ if(extEl)extEl.textContent=msg; }
+extStatus('Receptive transmitting resource address: '+REGISTRY_ADDR+
+  ' · backend registry externalizes stake addresses to this frontend.');
+document.getElementById('ext-check').addEventListener('click',function(){
+  extStatus('Checking backend address '+REGISTRY_ADDR+' …');
+  var probe=stake?stake.uuid:'00000000-0000-4000-8000-000000000000';
+  fetch(REGISTRY_ADDR+'?stake='+encodeURIComponent(probe))
+    .then(function(r){return r.text().then(function(t){return {s:r.status,t:t};});})
+    .then(function(res){
+      if(res.s===503)extStatus('Backend reached at '+REGISTRY_ADDR+
+        ' — API live, registry not configured yet (database password + config pending). Frontend externalizing ready.');
+      else if(res.s===404)extStatus('Backend live and answering at '+REGISTRY_ADDR+
+        ' — stake not registered yet. Externalizing process operational.');
+      else extStatus('Backend answered '+res.s+' at '+REGISTRY_ADDR+': '+res.t.slice(0,160));
+    })
+    .catch(function(e){extStatus('Backend address not reachable from here yet: '+
+      REGISTRY_ADDR+' ('+e.message+'). Frontend holds the address ready.');});
+});
+
 // ---- Camera lens receptive input: tap-only, local only -------------
 var lensVideo=document.getElementById('lens');
 var lensStatus=document.getElementById('lens-status');
@@ -783,6 +855,14 @@ function tunnelPositions(){
   pos.push(anx,1.83,anz,me[0],me[1],me[2]); // feed line
   pos.push(anx,1.83,anz,sat[0],sat[1],sat[2]); // hardwire rail satellite
   pos.push(anx,1.83,anz,cloud[0],cloud[1],cloud[2]); // hardwire rail cloud
+  // electric bubble shell in XR around your signal (simulated charge)
+  for(var bx=0;bx<24;bx++){
+    var ba=bx/24*Math.PI*2, bb=(bx+1)/24*Math.PI*2;
+    pos.push(me[0]+0.32*Math.cos(ba),me[1]+0.32*Math.sin(ba),me[2],
+             me[0]+0.32*Math.cos(bb),me[1]+0.32*Math.sin(bb),me[2]);
+    pos.push(me[0]+0.32*Math.cos(ba),me[1],me[2]+0.32*Math.sin(ba),
+             me[0]+0.32*Math.cos(bb),me[1],me[2]+0.32*Math.sin(bb));
+  }
   // origin marker
   pos.push(O[0]-0.05,O[1],O[2],O[0]+0.05,O[1],O[2]);
   pos.push(O[0],O[1]-0.05,O[2],O[0],O[1]+0.05,O[2]);
