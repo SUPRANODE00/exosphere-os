@@ -66,6 +66,29 @@
   <p id="density"></p>
   <p id="status" aria-live="polite">The edge tunnel is lit. Seal intact.</p>
 
+
+  <h2>Omni-lens grid — anchored origin</h2>
+  <p>The origin is anchored at the centre and never moves. <strong>You</strong>
+  move inside the grid: drag on the lens, or use the step buttons. The
+  satellite above and the cloud antenna show your signal presence travelling
+  the spherical grid. Simulated presence only — no real location is read,
+  tracked, or sent.</p>
+  <canvas id="omni" width="800" height="500" role="img"
+    aria-label="Omni-lens spherical grid with anchored origin, satellite, cloud antenna, and your moving signal presence. Drag to move.">
+  </canvas>
+  <div class="row">
+    <button id="mv-n" class="secondary">↑ North</button>
+    <button id="mv-s" class="secondary">↓ South</button>
+    <button id="mv-w" class="secondary">← West</button>
+    <button id="mv-e" class="secondary">→ East</button>
+  </div>
+  <div class="row">
+    <button id="mv-in" class="secondary">◎ Toward origin</button>
+    <button id="mv-out" class="secondary">◉ Away from origin</button>
+    <button id="mv-home" class="secondary">⌂ Return to origin</button>
+  </div>
+  <p id="presence" aria-live="polite"></p>
+
   <div class="card"><strong>Back edge — sealed.</strong>
     The private page stays behind this edge. Only abstract seal marks show.</div>
   <div class="card"><strong>The tunnel — the edge itself.</strong>
@@ -182,6 +205,110 @@ flat.addEventListener('pointermove',function(e){
   state.tiltY=Math.max(-1,Math.min(1,state.tiltY-(e.clientY-drag[1])/300));
   drag=[e.clientX,e.clientY];draw();});
 flat.addEventListener('pointerup',function(){drag=null;});
+
+
+// ---- Omni-lens grid: anchored origin, moving signal presence --------
+var omni=document.getElementById('omni'), octx=omni.getContext('2d');
+var presenceEl=document.getElementById('presence');
+// Spherical presence: r = distance from anchored origin, theta = polar
+// angle from zenith, phi = azimuth. Origin itself never moves.
+var presence={r:0.55, theta:Math.PI/2, phi:0};
+function presenceXYZ(){
+  return [presence.r*Math.sin(presence.theta)*Math.cos(presence.phi),
+          presence.r*Math.cos(presence.theta),
+          presence.r*Math.sin(presence.theta)*Math.sin(presence.phi)];
+}
+function gridAddress(){
+  var lat=Math.round(90-presence.theta*180/Math.PI);
+  var lon=Math.round(((presence.phi*180/Math.PI)+540)%360-180);
+  var ring=Math.round(presence.r*10);
+  return 'GRID r'+ring+' · lat '+(lat>=0?lat+'°N':(-lat)+'°S')+
+         ' · lon '+(lon>=0?lon+'°E':(-lon)+'°W');
+}
+function drawOmni(){
+  var cx=400, cy=270, R=200;
+  octx.fillStyle='#07030f'; octx.fillRect(0,0,800,500);
+  // spherical grid: latitude rings + longitude spokes around origin
+  for(var i=1;i<=4;i++){
+    octx.beginPath();octx.arc(cx,cy,R*i/4,0,Math.PI*2);
+    octx.strokeStyle='rgba(0,255,204,'+(0.12+0.08*i)+')';octx.lineWidth=1;octx.stroke();
+  }
+  for(var j=0;j<12;j++){
+    var a=j*Math.PI/6;
+    octx.beginPath();octx.moveTo(cx,cy);
+    octx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));
+    octx.strokeStyle='rgba(0,255,204,0.14)';octx.stroke();
+  }
+  // zenith axis (antipodal) + 90-degree axis
+  octx.strokeStyle='rgba(255,176,0,0.55)';octx.lineWidth=1.5;
+  octx.beginPath();octx.moveTo(cx,cy-R-34);octx.lineTo(cx,cy+R+34);octx.stroke();
+  octx.beginPath();octx.moveTo(cx-R-34,cy);octx.lineTo(cx+R+34,cy);octx.stroke();
+  // satellite on orbit + beam to presence
+  var satA=state.held?0.8:state.t/6000;
+  var sat=[cx+(R+52)*Math.cos(satA), cy-(R+52)*Math.abs(Math.sin(satA))*0.55-30];
+  var xyz=presenceXYZ();
+  var px=cx+xyz[0]*R, py=cy-xyz[1]*R;
+  octx.strokeStyle='rgba(255,176,0,0.5)';octx.setLineDash([5,5]);
+  octx.beginPath();octx.moveTo(sat[0],sat[1]);octx.lineTo(px,py);octx.stroke();
+  octx.setLineDash([]);
+  octx.fillStyle='#ffb000';octx.font='bold 26px Georgia';
+  octx.fillText('🛰',sat[0]-13,sat[1]+9);
+  octx.font='bold 13px Georgia';octx.fillText('SATELLITE',sat[0]-34,sat[1]-16);
+  // cloud antenna at horizon + beam
+  var cloud=[cx-R-58,cy+86];
+  octx.strokeStyle='rgba(120,200,255,0.5)';octx.setLineDash([5,5]);
+  octx.beginPath();octx.moveTo(cloud[0],cloud[1]);octx.lineTo(px,py);octx.stroke();
+  octx.setLineDash([]);
+  octx.fillStyle='#9fd8ff';octx.font='bold 26px Georgia';
+  octx.fillText('☁',cloud[0]-13,cloud[1]+9);
+  octx.font='bold 13px Georgia';octx.fillText('CLOUD ANTENNA',cloud[0]-52,cloud[1]+30);
+  // anchored origin
+  octx.beginPath();octx.arc(cx,cy,7,0,Math.PI*2);
+  octx.fillStyle='#ffffff';octx.fill();
+  octx.strokeStyle='#e0202f';octx.lineWidth=3;octx.stroke();
+  octx.fillStyle='#ffffff';octx.font='bold 14px Georgia';
+  octx.fillText('ORIGIN 0,0,0 — ANCHORED',cx-92,cy+R+58);
+  // signal presence
+  var pulse=state.held?10:10+4*Math.sin(state.t/300);
+  octx.beginPath();octx.arc(px,py,pulse+8,0,Math.PI*2);
+  octx.strokeStyle='rgba(224,32,47,0.55)';octx.lineWidth=2;octx.stroke();
+  octx.beginPath();octx.arc(px,py,9,0,Math.PI*2);
+  octx.fillStyle='#e0202f';octx.fill();
+  octx.strokeStyle='#ffffff';octx.lineWidth=2;octx.stroke();
+  octx.fillStyle='#ffffff';octx.font='bold 14px Georgia';
+  octx.fillText('YOUR SIGNAL',px+14,py-10);
+  presenceEl.textContent='Signal presence: r = '+presence.r.toFixed(2)+
+    ' · θ = '+Math.round(presence.theta*180/Math.PI)+'° · φ = '+
+    Math.round(((presence.phi*180/Math.PI)+360)%360)+'° · '+
+    gridAddress()+' — simulated, nothing tracked or sent.';
+  // presence steers the tunnel view: moving in the grid moves the lens
+  state.tiltX=Math.max(-1,Math.min(1,xyz[0]*1.4));
+  state.tiltY=Math.max(-1,Math.min(1,xyz[1]*1.4));
+}
+function movePresence(dTheta,dPhi,dR){
+  presence.theta=Math.max(0.08,Math.min(Math.PI-0.08,presence.theta+dTheta));
+  presence.phi+=dPhi;
+  presence.r=Math.max(0.05,Math.min(1,presence.r+dR));
+  drawOmni(); draw();
+}
+document.getElementById('mv-n').addEventListener('click',function(){movePresence(-0.14,0,0);});
+document.getElementById('mv-s').addEventListener('click',function(){movePresence(0.14,0,0);});
+document.getElementById('mv-w').addEventListener('click',function(){movePresence(0,-0.18,0);});
+document.getElementById('mv-e').addEventListener('click',function(){movePresence(0,0.18,0);});
+document.getElementById('mv-in').addEventListener('click',function(){movePresence(0,0,-0.1);});
+document.getElementById('mv-out').addEventListener('click',function(){movePresence(0,0,0.1);});
+document.getElementById('mv-home').addEventListener('click',function(){
+  presence={r:0.05,theta:Math.PI/2,phi:0};drawOmni();draw();
+  statusEl.textContent='Returned to the anchored origin. Seal intact.';});
+var odrag=null;
+omni.addEventListener('pointerdown',function(e){odrag=[e.clientX,e.clientY];});
+omni.addEventListener('pointermove',function(e){
+  if(!odrag)return;
+  movePresence((e.clientY-odrag[1])/260,(e.clientX-odrag[0])/220,0);
+  odrag=[e.clientX,e.clientY];});
+omni.addEventListener('pointerup',function(){odrag=null;});
+drawOmni();
+setInterval(function(){if(!document.hidden&&!state.held){drawOmni();}},120);
 
 // ---- WebXR: offered only, entered only on tap -------------------------
 var xrStatus=document.getElementById('xr-status');
