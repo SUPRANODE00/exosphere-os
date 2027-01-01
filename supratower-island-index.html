@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hover-Capsule Island — Mira Vale, Secretary · D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="Mira Vale, Chief Calendar Officer and secretary, keeps the schedule at the hover-capsule island above the Supratower. Ivory marble, gold, burgundy.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#2b2118;
+background:linear-gradient(180deg,#f4efe4,#efe7d6 55%,#e9ddc6);line-height:1.55}
+a{color:#5c1220}header,main,footer{max-width:980px;margin:auto;padding:20px}
+header{text-align:center;border-bottom:3px double #b9974f}
+.kicker{letter-spacing:.28em;font-size:.78rem;color:#7a1a2e;text-transform:uppercase}
+h1{margin:.25em 0;color:#5c1220;font-size:clamp(2rem,7vw,3.6rem);letter-spacing:.04em}
+h2{color:#5c1220;border-bottom:1px solid #b9974f;padding-bottom:.3em}
+.sub{font-style:italic;color:#5a4a33}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+nav a,button{min-height:56px;display:inline-flex;align-items:center;padding:12px 18px;
+border:1px solid #b9974f;border-radius:999px;background:#fffaf0;color:#5c1220;
+text-decoration:none;font:inherit;cursor:pointer}
+button{background:#5c1220;color:#f4efe4;border-color:#c9a227}
+button:active,nav a:active{transform:scale(.98)}
+figure{margin:20px 0}figure img{width:100%;height:auto;display:block;border:6px ridge #b9974f;border-radius:14px}
+figcaption{text-align:center;font-size:.9rem;color:#5a4a33;margin-top:8px;letter-spacing:.14em}
+.stage{position:relative;border:6px ridge #b9974f;border-radius:16px;overflow:hidden;background:#171019;min-height:420px}
+canvas#veil{display:block;width:100%;height:min(68vh,560px);touch-action:none}
+.badge{position:absolute;top:12px;left:12px;background:rgba(244,239,228,.92);color:#5c1220;
+border:1px solid #c9a227;border-radius:999px;padding:8px 14px;font-size:.85rem;letter-spacing:.08em}
+.panel{background:rgba(255,250,240,.88);border:1px solid #b9974f;border-radius:16px;padding:18px;margin:18px 0;
+box-shadow:0 10px 30px rgba(92,18,32,.12)}
+.controls{display:grid;gap:14px}.controls label{font-weight:bold;color:#5c1220}
+input[type=range]{width:100%;height:56px;accent-color:#7a1a2e}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fffaf0;border:1px solid #d8c49a;border-top:4px solid #7a1a2e;border-radius:12px;padding:16px}
+.card h3{margin:.2em 0;color:#5c1220}
+#welcome{font-size:1.08rem;min-height:3em}
+audio{width:100%;margin-top:10px}
+footer{text-align:center;border-top:3px double #b9974f;color:#5a4a33}
+.sig{color:#5c1220;font-weight:bold;letter-spacing:.06em}
+body>nav:not(.marble-3d-links){position:sticky;top:0;z-index:10}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><!-- MARBLE-SHADER-3D-START -->
+<style id="marble-shader-3d">
+/* SATAN marble library + shader glow — ivory marble, gold, burgundy. Original CSS glow, no copied shader. */
+:root{--ivory:#f4efe4;--marble:#efe7d6;--marble2:#e9ddc6;--gold:#b9974f;--gold-bright:#c9a227;--burgundy:#5c1220;--burgundy2:#7a1a2e;--ink:#2a2118;--muted-ink:#5d4f3d;--line-gold:#c9b37e}
+body{background:linear-gradient(180deg,rgba(244,239,228,.94),rgba(239,231,214,.96) 55%,rgba(233,221,198,.97)),url("theme.jpg") center top/cover fixed!important;color:var(--ink)!important}
+body::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:soft-light;
+background:radial-gradient(38% 30% at 22% 28%,rgba(201,162,39,.95),transparent 70%),radial-gradient(34% 28% at 78% 22%,rgba(122,26,46,.85),transparent 70%),radial-gradient(42% 34% at 55% 82%,rgba(46,139,128,.75),transparent 72%),conic-gradient(from 210deg at 50% 50%,transparent,rgba(201,162,39,.55),transparent 32%,rgba(122,26,46,.45),transparent 64%,rgba(46,139,128,.4),transparent);
+animation:shaderGlow 14s ease-in-out infinite alternate}
+@keyframes shaderGlow{from{transform:translate3d(-2%,-1%,0) rotate(-2deg) scale(1)}to{transform:translate3d(2%,2%,0) rotate(2deg) scale(1.08)}}
+body>*{position:relative;z-index:1}
+header.site,header,nav{background:linear-gradient(180deg,rgba(255,250,240,.96),rgba(239,231,214,.94))!important;border-color:var(--gold)!important;color:var(--ink)!important;box-shadow:0 8px 28px rgba(92,18,32,.16)}
+h1,h2,h3{color:var(--burgundy)!important}
+h1{text-shadow:0 0 18px rgba(201,162,39,.55),0 2px 0 rgba(255,250,240,.8);animation:shaderTitle 5s ease-in-out infinite alternate}
+@keyframes shaderTitle{from{text-shadow:0 0 8px rgba(201,162,39,.35)}to{text-shadow:0 0 24px rgba(201,162,39,.75),0 0 42px rgba(122,26,46,.35)}}
+a{color:var(--burgundy2)!important}
+nav a{background:rgba(255,250,240,.92)!important;border-color:var(--line-gold)!important;color:var(--burgundy)!important}
+.card,.panel,figure,section[data-music-fill],.readout,.control,.note,.legend{background:linear-gradient(180deg,rgba(255,250,240,.94),rgba(239,231,214,.92))!important;border-color:var(--line-gold)!important;color:var(--ink)!important;box-shadow:0 10px 28px rgba(92,18,32,.14)}
+.card *, .panel *, figure *, .readout *, .note *{color:inherit}
+.lead,.lede,.small,.sub,.muted,.signature,.sig,.motto,.eyebrow{color:var(--muted-ink)!important}
+.badge{background:rgba(255,250,240,.92)!important;border-color:var(--gold-bright)!important;color:var(--burgundy)!important}
+button,.btn{background:var(--burgundy)!important;border-color:var(--gold-bright)!important;color:var(--ivory)!important}
+input[type=range]{accent-color:var(--burgundy2)}
+canvas{border:2px solid var(--gold)!important;border-radius:14px;animation:shaderCanvas 6s ease-in-out infinite alternate}
+@keyframes shaderCanvas{from{box-shadow:0 0 0 3px rgba(201,162,39,.25),0 0 26px rgba(201,162,39,.45),0 18px 44px rgba(92,18,32,.28)}to{box-shadow:0 0 0 3px rgba(122,26,46,.28),0 0 44px rgba(122,26,46,.5),0 0 70px rgba(46,139,128,.35),0 18px 44px rgba(92,18,32,.28)}}
+#hud{background:rgba(255,250,240,.93)!important;border:2px solid var(--gold)!important;color:var(--ink)!important;box-shadow:0 0 34px rgba(201,162,39,.55)}
+#hud h1{color:var(--burgundy)!important}#hud .small{color:var(--muted-ink)!important}
+#hud select{background:#fffaf0!important;color:var(--ink)!important;border-color:var(--gold)!important}
+#stream{background:rgba(244,239,228,.94)!important;border-top:2px solid var(--burgundy2)!important;color:var(--burgundy)!important}
+.marble-3d-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:980px;margin:26px auto;padding:14px;font-family:Georgia,serif}
+.marble-3d-links a{min-height:48px;display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--gold);border-radius:999px;background:rgba(255,250,240,.94);color:var(--burgundy)!important;text-decoration:none;box-shadow:0 0 18px rgba(201,162,39,.35)}
+@media(prefers-reduced-motion:reduce){body::before,h1,canvas{animation:none!important}}
+</style>
+<!-- MARBLE-SHADER-3D-END -->
+</head><body>
+<header>
+<div class="kicker">Supratower · Above the Clouds</div>
+<h1>𖤐 Hover-Capsule Island</h1>
+<p class="sub">Mira Vale, Chief Calendar Officer and secretary, keeps the island schedule —<br>
+welcoming guests, coordinating arrivals, and holding the day in order.</p>
+<nav aria-label="Island">
+<a href="../mira-vale/">Meet Mira Vale</a><a href="../secretary/">Secretary</a>
+<a href="../supratower/">Supratower</a><a href="../ozone-shield/">OZONE Shield</a>
+<a href="../hall/">The Hall</a><a href="../integrity/">Integrity Before Judgement</a>
+</nav>
+<figure><img src="theme.jpg" alt="Marble library hall with gold SATAN lettering, columns, and a horned figure in burgundy">
+<figcaption>SATAN · IVORY MARBLE · GOLD · BURGUNDY</figcaption></figure>
+</header>
+<main>
+<section class="panel" aria-labelledby="veil-h">
+<h2 id="veil-h">The Island Veil — Living Light</h2>
+<p>An original animated light-picture, drawn live on your phone: the capsule island
+hovering inside its protective shell, the eclipse eye above it, and rings of
+clear air turning slowly around Mira's office. Drag on the picture to look around it.</p>
+<div class="stage"><span class="badge">LIVE PICTURE · TOUCH TO TURN</span>
+<canvas id="veil" aria-label="Animated picture of the hover-capsule island inside its shell"></canvas></div>
+<div class="controls">
+<label>Clarity of the shell <input id="clarity" type="range" min="0" max="100" value="72"></label>
+<label>Altitude wind <input id="wind" type="range" min="0" max="100" value="38"></label>
+<label>Turning speed <input id="turn" type="range" min="0" max="100" value="42"></label>
+<div class="row"><button id="pulse" type="button">Guarding pulse</button>
+<button id="still" type="button">Hold still</button><button id="resume" type="button">Resume</button></div>
+</div>
+<p class="sub">A picture for the eye only — it measures nothing, tracks no one, and sends nothing.</p>
+</section>
+
+<section class="panel" aria-labelledby="mira-h">
+<h2 id="mira-h">Mira Vale at the Island</h2>
+<p id="welcome">“Welcome to the hover-capsule island. I am Mira Vale, secretary of
+D3M13N 𖤐 CAPSULECRAFT. Come through me first, and I will keep your visit in order —
+integrity before judgement.”</p>
+<div class="row">
+<button type="button" data-say="Arrivals are received at the island gate. Mira notes the hour, the guest, and the purpose — nothing is rushed, nothing is lost.">Arrivals</button>
+<button type="button" data-say="The island calendar is kept in two books: the public hours anyone may see, and the private hours that stay private. Mira guards the line between them.">Calendar</button>
+<button type="button" data-say="Correspondence for the house is received, sorted, and answered in turn. Write to erik@houstonsataniccouncil.com and Mira will place it on the schedule.">Correspondence</button>
+</div>
+</section>
+
+<section class="grid" aria-label="Island essentials">
+<article class="card"><h3>The Capsule</h3><p>A contained island home in the sky — one calm place,
+held whole inside its shell, above the noise of the ground.</p></article>
+<article class="card"><h3>The Shell</h3><p>Three clear layers turn around the island: an outer veil,
+a middle sphere, and an inner guard around Mira's office.</p></article>
+<article class="card"><h3>The Office</h3><p>Mira's desk faces the eclipse eye. From it she keeps
+appointments, arrivals, and letters for the whole house.</p></article>
+<article class="card"><h3>The Five Senses</h3><p>Sight, sound, scent, taste, and touch are
+honoured at the island table — a guest is received whole, never in part.</p></article>
+</section>
+
+<section class="panel" aria-labelledby="music-h">
+<h2 id="music-h">𖤐 IN SATANA CONFIDIMUS — Death Metal Loop</h2>
+<p>Death metal, as preferred: original distorted riff and blast-beat drums. Tap play; tap pause any time.</p>
+<audio controls loop preload="none" src="../music/death-metal-loop.mp3"></audio>
+</section>
+</main>
+<footer>
+<p class="sig">ERIK IVAN RIVERA AKA “S𖤐S” · DBA D3M13N 𖤐 CAPSULECRAFT™</p>
+<p>IN SATANA CONFIDIMUS · INTEGRITY BEFORE JUDGEMENT<br>
+<a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
+</footer>
+<script>
+(function(){
+"use strict";
+var say=document.querySelectorAll("[data-say]"),welcome=document.getElementById("welcome");
+say.forEach(function(b){b.addEventListener("click",function(){welcome.textContent="“"+b.getAttribute("data-say")+"”";});});
+var cv=document.getElementById("veil"),gl=cv.getContext("webgl",{antialias:true});
+var clarity=document.getElementById("clarity"),wind=document.getElementById("wind"),turn=document.getElementById("turn");
+var pulseAt=-10,held=false,yaw=0,drag=null;
+document.getElementById("pulse").addEventListener("click",function(){pulseAt=performance.now()/1000;});
+document.getElementById("still").addEventListener("click",function(){held=true;});
+document.getElementById("resume").addEventListener("click",function(){held=false;});
+cv.addEventListener("pointerdown",function(e){drag={x:e.clientX,yaw:yaw};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",function(e){if(drag)yaw=drag.yaw+(e.clientX-drag.x)*0.008;});
+cv.addEventListener("pointerup",function(){drag=null;});
+if(!gl){cv.outerHTML='<img src="theme.jpg" alt="Marble library hall" style="width:100%;display:block">';return;}
+/* Original fragment picture, written for this island. */
+var vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+var fs=[
+"precision highp float;",
+"uniform vec2 R;uniform float T,CL,WI,YA,PU;",
+"float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}",
+"float noise(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);",
+" return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
+"void main(){",
+" vec2 uv=(2.*gl_FragCoord.xy-R)/min(R.x,R.y);",
+" float t=T*(0.25+0.75*WI);",
+" vec3 ivory=vec3(0.957,0.937,0.894),gold=vec3(0.788,0.635,0.153),",
+"      burg=vec3(0.361,0.071,0.125),deep=vec3(0.09,0.05,0.11),teal=vec3(0.1,0.55,0.52);",
+" vec3 col=mix(deep,burg*0.85,clamp(uv.y*0.5+0.55,0.,1.));",
+" col=mix(col,ivory*0.55,pow(clamp(1.-abs(uv.y+0.15),0.,1.),3.)*0.35);",
+" float stars=step(0.998,hash(floor(uv*90.)))*(0.5+0.5*sin(T*2.+hash(floor(uv*90.))*40.));",
+" col+=ivory*stars*0.7;",
+" vec2 c=vec2(sin(YA)*0.08,0.08); vec2 q=uv-c;",
+" float shell=length(q*vec2(1.,1.12));",
+" for(int i=0;i<3;i++){float r=0.86-float(i)*0.13;",
+"   float ring=smoothstep(0.012,0.,abs(shell-r));",
+"   float dash=0.55+0.45*sin(atan(q.y,q.x)*24.-t*(2.+float(i)));",
+"   col+=mix(teal,gold,float(i)/2.)*ring*dash*(0.35+0.65*CL);}",
+" float veil=noise(q*4.+vec2(t*0.35,-t*0.2))*noise(q*9.-vec2(t*0.2,0.));",
+" col+=teal*veil*smoothstep(0.9,0.35,shell)*0.35*CL;",
+" float pulse=smoothstep(0.05,0.,abs(shell-fract(PU)*0.95))*step(0.,PU)*step(PU,1.);",
+" col+=gold*pulse*1.4;",
+" vec2 e=uv-vec2(sin(YA)*0.05,0.52); float ed=length(e);",
+" col+=gold*smoothstep(0.30,0.16,ed)*0.55;",
+" col=mix(col,vec3(0.02),smoothstep(0.155,0.145,ed));",
+" col+=gold*smoothstep(0.02,0.,abs(ed-0.165))*1.2;",
+" float eye=smoothstep(0.055,0.02,length(e*vec2(1.,2.6)));",
+" col+=burg*eye*1.3+ivory*smoothstep(0.018,0.008,length(e))*0.9;",
+" vec2 isl=uv-vec2(sin(YA)*0.06,-0.28+0.02*sin(T*0.7));",
+" float rock=smoothstep(0.02,-0.02,isl.y+0.55*abs(isl.x)-0.10+0.05*noise(isl*7.));",
+" rock*=smoothstep(0.62,0.55,abs(isl.x));",
+" col=mix(col,mix(burg*0.7,deep,clamp(-isl.y*2.2,0.,1.)),rock);",
+" float deck=smoothstep(0.015,0.,abs(isl.y-0.10))*smoothstep(0.60,0.52,abs(isl.x));",
+" col+=gold*deck*1.1;",
+" float tower=smoothstep(0.012,0.,abs(isl.x))*smoothstep(0.42,0.10,isl.y)*step(0.10,isl.y);",
+" col+=gold*tower;",
+" float win=smoothstep(0.035,0.02,length(isl-vec2(0.,0.30)));",
+" col+=ivory*win*(0.8+0.2*sin(T*3.));",
+" float sea=noise(vec2(uv.x*7.+t*1.4,uv.y*26.));",
+" col+=mix(teal,gold,0.4)*sea*smoothstep(-0.55,-0.95,uv.y)*0.30;",
+" col*=1.-0.28*dot(uv,uv);",
+" gl_FragColor=vec4(col,1.);}"
+].join("\n");
+function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+var prog=gl.createProgram();
+gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
+gl.linkProgram(prog);gl.useProgram(prog);
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+var loc=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+var U={};["R","T","CL","WI","YA","PU"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n);});
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var start=performance.now()/1000,frozen=0;
+function frame(){
+ var now=performance.now()/1000,elapsed=held?frozen:(now-start);
+ if(!held)frozen=elapsed;
+ var dpr=Math.min(window.devicePixelRatio||1,2);
+ var w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
+ var speed=turn.value/100;
+ gl.uniform2f(U.R,w,h);
+ gl.uniform1f(U.T,reduced?4:elapsed*(0.3+speed*1.4));
+ gl.uniform1f(U.CL,clarity.value/100);
+ gl.uniform1f(U.WI,wind.value/100);
+ gl.uniform1f(U.YA,yaw+(reduced?0:elapsed*0.05*speed));
+ var pu=(now-pulseAt)/1.6;gl.uniform1f(U.PU,pu<1?pu:-1);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script><!-- MARBLE-3D-LINKS-START -->
+<nav class="marble-3d-links" aria-label="3D projects">
+<a href="https://supranode00.github.io/exosphere-os/earth-grid/">Earth Grid</a>
+<a href="https://supranode00.github.io/exosphere-os/ozone-shield/">OZONE Shield</a>
+<a href="https://supranode00.github.io/exosphere-os/projection-tunnel/">Projection Tunnel</a>
+<a href="https://supranode00.github.io/exosphere-os/supratower-island/">Hover-Capsule Island</a>
+<a href="https://supranode00.github.io/exosphere-os/hall/">The Hall</a>
+</nav>
+<!-- MARBLE-3D-LINKS-END -->
+<!-- wc-stream-bar -->
+<style>
+#wc-stream-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0a0a0a;border-top:3px solid #c9a227;color:#f4efe4;font-family:Georgia,serif;display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;box-shadow:0 -4px 18px rgba(0,0,0,.45)}
+#wc-stream-bar .wc-label{flex:1;min-width:0;font-size:.86rem;line-height:1.25}
+#wc-stream-bar .wc-label strong{color:#e8c766;letter-spacing:.04em}
+#wc-stream-bar button{min-height:56px;min-width:56px;padding:.55rem .7rem;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+#wc-stream-bar button:focus-visible,#wc-stream-player button:focus-visible{outline:3px solid #e8c766;outline-offset:2px}
+#wc-stream-player{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#0a0a0a;border-top:3px solid #c9a227;padding:.5rem;color:#f4efe4;font-family:Georgia,serif}
+#wc-stream-player .wc-now{font-size:.9rem;margin:.1rem 0 .45rem}
+#wc-stream-player .wc-now strong{color:#e8c766}
+#wc-stream-player iframe{width:100%;height:min(46vh,360px);border:0;display:block}
+#wc-stream-player .wc-controls{display:flex;gap:.5rem;margin-top:.45rem}
+#wc-stream-player button{min-height:56px;flex:1;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:700 1rem Georgia,serif;cursor:pointer;touch-action:manipulation}
+body{padding-bottom:175px!important}
+</style>
+<div id="wc-stream-bar" role="region" aria-label="Music stream queue, three tracks and a playlist">
+  <div class="wc-label"><strong>𖤐 STREAM QUEUE · 3 TRACKS + PLAYLIST</strong><br>1 Whitechapel — Hymns in Dissonance<br>2 Whitechapel — A Bloodsoaked Symphony<br>3 Erik’s YouTube Music pick<br>4 Erik’s YouTube Music playlist</div>
+  <button type="button" class="wc-stream-play" data-track="0" aria-label="Play track 1, Whitechapel, Hymns in Dissonance">▶ 1</button>
+  <button type="button" class="wc-stream-play" data-track="1" aria-label="Play track 2, Whitechapel, A Bloodsoaked Symphony">▶ 2</button>
+  <button type="button" class="wc-stream-play" data-track="2" aria-label="Play track 3, Erik’s YouTube Music pick">▶ 3</button>
+  <button type="button" class="wc-stream-play" data-track="3" aria-label="Play item 4, Erik’s YouTube Music playlist">▶ 4</button>
+</div>
+<script>
+(function(){
+  var tracks=[
+    {id:'C1JVtEPbcpM',title:'Whitechapel — Hymns in Dissonance (Full Album)'},
+    {id:'IlZGvUzWOGY',title:'Whitechapel — A Bloodsoaked Symphony'},
+    {id:'f54ZWayxqME',title:'Erik’s YouTube Music pick'},
+    {playlist:'PLjiwO3ibGgPsLBv-BF6GQKnuNZSH_4rFb',title:'Erik’s YouTube Music playlist'}
+  ];
+  var bar=document.getElementById('wc-stream-bar');
+  if(!bar)return;
+  function play(index){
+    var track=tracks[index];
+    var next=tracks[(index+1)%tracks.length];
+    var queued=tracks.slice(index+1).concat(tracks.slice(0,index)).filter(function(t){return t.id;}).map(function(t){return t.id;}).join(',');
+    var src=track.playlist?'https://www.youtube-nocookie.com/embed/videoseries?list='+track.playlist+'&amp;autoplay=1&amp;rel=0&amp;playsinline=1':'https://www.youtube-nocookie.com/embed/'+track.id+'?autoplay=1&amp;playlist='+queued+'&amp;rel=0&amp;playsinline=1';
+    var wrap=document.createElement('div');
+    wrap.id='wc-stream-player';
+    wrap.setAttribute('role','region');
+    wrap.setAttribute('aria-label','Music stream player');
+    wrap.innerHTML='<div class="wc-now"><strong>𖤐 NOW PLAYING '+(index+1)+' / '+tracks.length+'</strong> — '+track.title+'<br>Next in queue: '+next.title+'</div><iframe src="'+src+'" title="'+track.title+' on YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="wc-controls"><button type="button" id="wc-stream-next">⏭ Next track</button><button type="button" id="wc-stream-stop">■ Stop stream</button></div>';
+    var current=document.getElementById('wc-stream-player')||bar;
+    current.replaceWith(wrap);
+    document.getElementById('wc-stream-next').addEventListener('click',function(){play((index+1)%tracks.length);});
+    document.getElementById('wc-stream-stop').addEventListener('click',function(){wrap.replaceWith(bar);});
+  }
+  var buttons=bar.querySelectorAll('.wc-stream-play');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click',function(){play(Number(this.getAttribute('data-track')));});
+  }
+})();
+</script>
+<!-- /wc-stream-bar -->
+</body></html>

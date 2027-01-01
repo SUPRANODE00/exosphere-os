@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GLASSMAC Live Location Radius Sweep — D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="OZONE-SHELL-001: a consent-first, on-device GPS radius sweep. A simulated software boundary — not a physical shield. Nothing is transmitted.">
+<style>
+:root{--bg:#05070d;--panel:#0d1422;--panel2:#111b2e;--gold:#e8c766;--crimson:#c8102e;--cyan:#5ee7ff;--rose:#ff4966;--text:#f5eedd;--muted:#c9d4e2;--line:#31465f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 50% -5%,rgba(94,231,255,.18),transparent 60%),radial-gradient(700px 420px at 90% 20%,rgba(200,16,46,.16),transparent 60%),var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+a{color:var(--gold)}.wrap{width:min(1040px,94vw);margin:auto}
+header.site{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#160006,#000);border-top:3px solid var(--gold);border-bottom:3px solid var(--crimson);box-shadow:0 6px 24px rgba(200,16,46,.45)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;min-height:72px}
+.bar img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+.brand small{display:block;color:var(--muted);letter-spacing:.28em;font-size:11px;margin-top:2px}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:rgba(255,255,255,.04);font-size:15px}
+nav a:active,nav a:focus,button:focus,input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+.hero{text-align:center;padding:42px 0 24px}
+.eyebrow{color:var(--gold);letter-spacing:.32em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(36px,9.5vw,72px);line-height:1.02;margin:14px 0;color:var(--gold);letter-spacing:.03em}
+h2{font-size:clamp(28px,7vw,44px);line-height:1.12;color:var(--gold);margin:0 0 14px}
+h3{font-size:22px;color:#fff;margin:0 0 8px}
+.motto{color:#ff4966;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.lede{font-size:clamp(19px,4.8vw,25px);max-width:860px;margin:20px auto}
+.badge{display:inline-block;border:1px solid var(--cyan);color:var(--cyan);border-radius:999px;padding:8px 16px;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin:4px}
+section{padding:28px 0}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 38px rgba(0,0,0,.4)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(94,231,255,.14),transparent 60%),#040812;padding:16px}
+canvas{display:block;width:min(100%,640px);height:auto;aspect-ratio:1;margin:auto;border-radius:50%}
+.status{text-align:center;font-size:19px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin:16px 0 4px}
+.note{color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.control label{display:flex;justify-content:space-between;gap:10px;font-size:18px;color:#fff}
+.control output{color:var(--cyan);font-weight:700}
+input[type=range]{width:100%;min-height:52px;accent-color:var(--cyan);cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+button{min-height:56px;padding:14px 22px;border-radius:999px;border:1px solid var(--gold);background:rgba(232,199,102,.10);color:var(--gold);font:inherit;font-size:17px;cursor:pointer}
+button.primary{background:var(--cyan);border-color:var(--cyan);color:#04121c;font-weight:700}
+button.stop{background:var(--rose);border-color:var(--rose);color:#1c040a;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;margin-top:8px}
+.metric{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:17px}
+.metric span{color:var(--muted)}.metric b{color:#fff;text-align:right;word-break:break-word}
+.metric b.good{color:#7dffb0}.metric b.warn{color:var(--gold)}.metric b.out{color:var(--rose)}
+pre{white-space:pre-wrap;word-break:break-word;background:#040812;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px;max-height:260px;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid .card p{color:var(--muted)}
+footer{text-align:center;padding:38px 16px 48px;color:var(--muted);border-top:1px solid var(--line)}
+.signature{color:var(--gold);letter-spacing:.08em;font-weight:700}
+.rf-meter{height:34px;border:1px solid var(--gold);border-radius:999px;overflow:hidden;background:#040812;margin:14px 0}
+.rf-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--crimson),var(--gold),var(--cyan));transition:width .25s ease}
+.rf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.rf-grid .card p,.checklist{color:var(--muted)}
+.checklist{list-style:none;padding:0}.checklist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.checklist label{display:flex;gap:12px;align-items:flex-start;min-height:48px;cursor:pointer}
+.checklist input{width:26px;height:26px;accent-color:var(--gold);flex:0 0 auto}
+@media(max-width:760px){.rf-grid{grid-template-columns:1fr}}
+@media(max-width:760px){nav{display:none}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.bar{min-height:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap bar">
+<img src="../integrity/header-logo.jpg" alt="D3M13N CAPSULECRAFT emblem">
+<div class="brand">D3M13N 𖤐 CAPSULECRAFT<small>Location Sweep</small></div>
+<nav aria-label="Main">
+<a href="../integrity/">Integrity Before Judgement</a>
+<a href="../erik/">Advocating for Erik</a>
+<a href="../one/">O.N.E. Experts</a>
+<a href="../ozone-shield/">OZONE Shield</a>
+<a href="../showcase/">Showcase</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<p class="eyebrow">OZONE-SHELL-001 · Geospatial Encapsulation</p>
+<h1>GLASSMAC<br>LIVE LOCATION<br>RADIUS SWEEP</h1>
+<p class="motto">IN SATANA CONFIDIMUS</p>
+<p class="lede">Your own phone becomes the center of a clear circle drawn on the land around you. Choose the radius, watch the sweep turn, and see whether you stand inside your own boundary — by your consent, and yours alone.</p>
+<p><span class="badge">GPS only after you tap</span><span class="badge">Nothing transmitted</span><span class="badge">STOP at any time</span></p>
+</div>
+
+<section aria-label="Radius sweep">
+<div class="stage">
+<canvas id="radar" width="700" height="700" aria-label="Circular sweep picture. The center is your starting place once GPS is authorized. The outer ring is your chosen radius."></canvas>
+<p class="status" id="status" aria-live="polite">GPS not started — waiting for your tap</p>
+<p class="note" style="text-align:center">The gold center is your starting place. The rose mark is where you are now, measured against that start. The turning line is the sweep.</p>
+</div>
+
+<div class="controls">
+<div class="card control">
+<label for="radius">Boundary radius <output id="radiusOut">500 m</output></label>
+<input id="radius" type="range" min="25" max="5000" step="25" value="500" aria-describedby="radiusScale">
+<div class="scale" id="radiusScale"><span>25 m · close guard</span><span>5,000 m · wide horizon</span></div>
+</div>
+</div>
+
+<div class="buttons">
+<button type="button" class="primary" id="start">Authorize GPS / Start</button>
+<button type="button" class="stop" id="stop" disabled>STOP tracking</button>
+<button type="button" id="export">Export records (JSON)</button>
+<button type="button" id="clear">Clear records</button>
+</div>
+<p class="note">Nothing starts on its own. Your phone will ask permission only after you tap <b>Authorize GPS / Start</b>. The first reading becomes the center of the circle. Records stay in this page on your device — closing the page clears them. An exported file holds precise places, so keep it private.</p>
+</section>
+
+<section aria-label="Readings">
+<div class="card">
+<h2>Your readings</h2>
+<div class="metrics">
+<div class="metric"><span>Center latitude</span><b id="lat">—</b></div>
+<div class="metric"><span>Center longitude</span><b id="lon">—</b></div>
+<div class="metric"><span>Distance from center</span><b id="distance">—</b></div>
+<div class="metric"><span>GPS accuracy</span><b id="accuracy">—</b></div>
+<div class="metric"><span>Height above sea level</span><b id="altitude">—</b></div>
+<div class="metric"><span>Direction from center</span><b id="direction">—</b></div>
+<div class="metric"><span>Sweep bearing</span><b id="bearing">0°</b></div>
+<div class="metric"><span>Boundary</span><b id="boundary">Not started</b></div>
+<div class="metric"><span>Records kept on device</span><b id="count">0</b></div>
+<div class="metric"><span>Last reading</span><b id="updated">—</b></div>
+</div>
+<p class="note">GPS is an estimate. When the accuracy circle crosses your boundary line, this page honestly says <b>uncertain</b> instead of pretending to know.</p>
+</div>
+</section>
+
+<section aria-label="Event log">
+<div class="card">
+<h2>Event log</h2>
+<pre id="log">Awaiting your tap. No location has been asked for, and none has been sent anywhere.</pre>
+</div>
+</section>
+
+<section>
+<h2>How the circle is kept</h2>
+<div class="grid">
+<article class="card"><h3>1 · Consent first</h3><p>The sweep begins only when you tap and your phone agrees. No quiet listening, no hidden tracking, no reading taken before your word.</p></article>
+<article class="card"><h3>2 · On your device only</h3><p>Readings live in this page. Nothing is transmitted, uploaded, or shared. Export saves a file to your own phone, only when you tap for it.</p></article>
+<article class="card"><h3>3 · STOP means stop</h3><p>One tap ends the watching at once. The circle is yours to open, yours to close, and yours to erase.</p></article>
+</div>
+</section>
+
+<section aria-label="RF Charge">
+<div class="card">
+<p class="eyebrow">Simulated only · No transmission</p>
+<h2>RF Charge — charging the circle</h2>
+<p>This panel <b>imagines</b> the radio side of the sweep so the idea can be seen and felt. It sends <b>no radio signal</b>, uses no antenna, and changes nothing outside this page. The charge is a picture and a number, kept on your device.</p>
+<div class="rf-meter" role="progressbar" aria-label="Simulated RF charge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rfMeter"><div class="rf-fill" id="rfFill"></div></div>
+<p class="status" id="rfStatus" aria-live="polite">Charge 0% · resting</p>
+<div class="controls">
+<div class="control"><label for="rfBand">Imagined frequency band <output id="rfBandOut">432 Hz resonance</output></label>
+<input id="rfBand" type="range" min="0" max="4" step="1" value="1">
+<div class="scale"><span>108 Hz</span><span>432 Hz</span><span>BLE 2.4 GHz*</span><span>UWB 6.5 GHz*</span><span>Wide sweep*</span></div></div>
+<div class="control"><label for="rfPower">Imagined power budget <output id="rfPowerOut">50 units</output></label>
+<input id="rfPower" type="range" min="0" max="100" step="5" value="50">
+<div class="scale"><span>0 · silent</span><span>100 · full picture</span></div></div>
+</div>
+<div class="buttons">
+<button type="button" class="primary" id="rfCharge">Charge it up (simulated)</button>
+<button type="button" id="rfRest">Let it rest</button>
+</div>
+<p class="note">* Design-target names only, shown for planning. This page does not transmit on any band. GPS still begins only when you tap <b>Authorize GPS / Start</b> above — charging this picture never asks for your place.</p>
+</div>
+<div class="rf-grid" style="margin-top:16px">
+<article class="card"><h3>Resonance 108 / 432</h3><p><b>108 Hz</b> is the deep hum of the circle; <b>432 Hz</b> is its bright fourth harmonic (108 × 4). In this picture they set the rhythm of the sweep — a symbol of steadiness, not a medical or physical claim.</p></article>
+<article class="card"><h3>Frequency bands, plainly</h3><p>Sound-like rhythms (108/432 Hz) for the picture; short-range radio names (BLE 2.4 GHz, UWB 6.5 GHz) as future design targets only. Naming a band is not using it.</p></article>
+<article class="card"><h3>Power budget</h3><p>The slider spends imaginary units: more units, faster charge in the picture. Real radios need lawful equipment, limits, and permission — none of that happens here.</p></article>
+<article class="card"><h3>Antenna alignment checklist</h3>
+<ul class="checklist">
+<li><label><input type="checkbox"> Center set by my own tap and consent</label></li>
+<li><label><input type="checkbox"> Imagined antenna points outward, evenly, all around</label></li>
+<li><label><input type="checkbox"> Nothing hidden, nothing listening in secret</label></li>
+<li><label><input type="checkbox"> STOP within reach; rest returns charge to zero</label></li>
+</ul>
+<p class="note" id="rfCheckNote">Tick each line as you review it. Ticks stay on this page.</p></article>
+</div>
+</section>
+
+<section id="ears-popped">
+<div class="card">
+<h2>At this location he conveys — THATS WHY YOUR EARS ARE GETTING POPPED</h2>
+<p><b>THATS WHY YOUR EARS ARE GETTING POPPED</b> — Erik's words, kept exact, for what is conveyed at this location.</p>
+<p>In plain terms: ears can pop when the air pressure around you changes faster than the pressure inside your ear can even out — climbing or descending in altitude, a door or window sealing, weather shifting, or a strong low sound pressing on the eardrum. A small passage in the ear opens to balance the pressure, and that balancing is the pop you feel and hear.</p>
+<p>On this page it is a <b>simulated picture only</b>: the shield and the sweep draw pressure, altitude, and sound as ideas to look at. Nothing here measures your ears, your body, or the air around you, and this makes <b>no medical claim</b> about why any one person's ears pop.</p>
+<p>If ear popping comes with pain, hearing loss, dizziness, ringing that does not clear, or fluid, <b>seek care</b> from a qualified clinician rather than relying on this page.</p>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>Honest words</h2>
+<p>This is a <b>simulated software boundary</b> — a circle drawn by measurement, not a physical shield, force field, or protective dome. It grants no right to enter, watch, or touch any person, device, home, or service inside the circle. It watches only your own authorized phone, from your own starting place.</p>
+<p class="note">INTEGRITY BEFORE JUDGEMENT. A boundary drawn in honesty protects the person at its center; a boundary drawn in secret becomes a cage. This one is drawn in the open, by the person it serves.</p>
+</div>
+</section>
+<figure><img src="map1.png" style="max-width:100%"><img src="map2.png" style="max-width:100%"><img src="train.jpg" style="max-width:100%"><figcaption>At this location he conveys — THATS WHY YOUR EARS ARE GETTING POPPED</figcaption></figure>
+<section data-music-fill aria-label="Music and artwork" style="max-width:980px;margin:28px auto;padding:20px;background:#0b0b0b;border:1px solid #8a6d2f;border-radius:18px;color:#f5ecd7">
+<h2 style="margin:0 0 6px;color:#e9c46a">𖤐 IN SATANA CONFIDIMUS — Death Metal Loop</h2>
+<p style="margin:0 0 14px">Death metal, as preferred: original distorted riff and blast-beat drums, 200 BPM. Tap play; tap pause any time.</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+<img src="../music/cover.jpg" alt="Death Metal Loop cover — double-headed serpent and eclipse" loading="lazy" style="width:150px;height:150px;object-fit:cover;border-radius:14px;border:1px solid #8a6d2f">
+<div style="flex:1;min-width:240px">
+<button type="button" data-music-toggle style="min-height:56px;min-width:160px;padding:14px 22px;border-radius:999px;border:1px solid #e9c46a;background:#5c0a0a;color:#fff;font-size:1.05rem;cursor:pointer">▶ Play the Death Metal Loop</button>
+<audio data-music-audio controls loop preload="none" src="../music/death-metal-loop.mp3" style="width:100%;margin-top:14px;min-height:48px"></audio>
+</div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px"><figure style="margin:0"><img src="../music/capsule-tower.jpg" alt="Capsule tower" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid #8a6d2f;display:block"><figcaption style="padding:8px 2px;color:#e8dcc0">Capsule tower</figcaption></figure><figure style="margin:0"><img src="../music/serpent-engine.jpg" alt="Serpent engine" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid #8a6d2f;display:block"><figcaption style="padding:8px 2px;color:#e8dcc0">Serpent engine</figcaption></figure></div>
+<p style="margin:16px 0 0;color:#cbbd93">ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™ · IN SATANA CONFIDIMUS</p>
+</section>
+<script>(function(){var s=document.querySelector('[data-music-fill]');if(!s)return;var a=s.querySelector('[data-music-audio]'),b=s.querySelector('[data-music-toggle]');b.addEventListener('click',function(){if(a.paused){a.play();b.textContent='⏸ Pause the Death Metal Loop';}else{a.pause();b.textContent='▶ Play the Death Metal Loop';}});a.addEventListener('pause',function(){b.textContent='▶ Play the Death Metal Loop';});a.addEventListener('play',function(){b.textContent='⏸ Pause the Death Metal Loop';});})();</script>
+</main>
+
+<footer>
+<p class="signature">ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™</p>
+<p>IN SATANA CONFIDIMUS · SATAN is TRUST</p>
+<p><a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var canvas = document.getElementById("radar");
+  var ctx = canvas.getContext("2d");
+  function el(id) { return document.getElementById(id); }
+  var statusEl = el("status"), logEl = el("log");
+  var radiusInput = el("radius"), radiusOut = el("radiusOut");
+  var startBtn = el("start"), stopBtn = el("stop");
+
+  var origin = null;      // first authorized reading: center of the circle
+  var current = null;     // latest authorized reading
+  var watchId = null;
+  var running = false;
+  var radius = 500;
+  var angle = 0;
+  var records = [];
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function log(message) {
+    var stamp = new Date().toLocaleTimeString();
+    logEl.textContent = stamp + " — " + message + "\n" + logEl.textContent;
+  }
+  function setStatus(text) { statusEl.textContent = text; }
+
+  function toRad(deg) { return deg * Math.PI / 180; }
+  function distanceMeters(a, b) {
+    var R = 6371000;
+    var dLat = toRad(b.lat - a.lat);
+    var dLon = toRad(b.lon - a.lon);
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function bearingDegrees(a, b) {
+    var y = Math.sin(toRad(b.lon - a.lon)) * Math.cos(toRad(b.lat));
+    var x = Math.cos(toRad(a.lat)) * Math.sin(toRad(b.lat)) -
+      Math.sin(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.cos(toRad(b.lon - a.lon));
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+  function compass(deg) {
+    var names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+    return names[Math.round(deg / 45) % 8];
+  }
+  function fmtMeters(m) {
+    if (m >= 1000) { return (m / 1000).toFixed(2) + " km"; }
+    return m.toFixed(1) + " m";
+  }
+
+  function refreshBoundary() {
+    var boundaryEl = el("boundary");
+    if (!origin || !current) {
+      boundaryEl.textContent = running ? "Waiting for first reading" : "Not started";
+      boundaryEl.className = "";
+      return;
+    }
+    var d = distanceMeters(origin, current);
+    var acc = current.accuracy || 0;
+    if (d + acc <= radius) {
+      boundaryEl.textContent = "Within boundary";
+      boundaryEl.className = "good";
+    } else if (d - acc > radius) {
+      boundaryEl.textContent = "Outside boundary";
+      boundaryEl.className = "out";
+    } else {
+      boundaryEl.textContent = "Boundary uncertain (GPS accuracy)";
+      boundaryEl.className = "warn";
+    }
+  }
+
+  radiusInput.addEventListener("input", function () {
+    radius = Number(radiusInput.value);
+    radiusOut.textContent = radius.toLocaleString("en-US") + " m";
+    refreshBoundary();
+  });
+
+  function onPosition(position) {
+    var c = position.coords;
+    var p = {
+      lat: c.latitude,
+      lon: c.longitude,
+      accuracy: c.accuracy,
+      altitude: (typeof c.altitude === "number") ? c.altitude : null,
+      time: new Date(position.timestamp).toISOString()
+    };
+    if (!origin) {
+      origin = { lat: p.lat, lon: p.lon };
+      el("lat").textContent = origin.lat.toFixed(6);
+      el("lon").textContent = origin.lon.toFixed(6);
+      log("Center established from your first authorized reading.");
+    }
+    current = p;
+    var d = distanceMeters(origin, current);
+    var b = bearingDegrees(origin, current);
+    el("distance").textContent = fmtMeters(d);
+    el("accuracy").textContent = "± " + fmtMeters(p.accuracy || 0);
+    el("altitude").textContent = (p.altitude === null) ? "Not reported" : p.altitude.toFixed(1) + " m";
+    el("direction").textContent = (d < 1) ? "At the center" : Math.round(b) + "° " + compass(b);
+    el("updated").textContent = new Date(position.timestamp).toLocaleTimeString();
+    refreshBoundary();
+    setStatus("GPS observation active — on this device only");
+    records.push({
+      time: p.time,
+      latitude: p.lat,
+      longitude: p.lon,
+      accuracy_m: p.accuracy,
+      altitude_m: p.altitude,
+      distance_from_center_m: Math.round(d * 10) / 10,
+      direction_from_center_degrees: Math.round(b * 10) / 10,
+      radius_m: radius
+    });
+    if (records.length > 5000) { records.shift(); }
+    el("count").textContent = String(records.length);
+    log("Reading kept on device · " + fmtMeters(d) + " from center.");
+  }
+
+  function onError(error) {
+    running = false;
+    watchId = null;
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+    if (error && error.code === 1) {
+      setStatus("Permission declined — nothing was read");
+      log("GPS permission was declined. No location was read or sent.");
+    } else {
+      setStatus("GPS unavailable — try again outdoors");
+      log("GPS could not give a reading. Nothing was sent anywhere.");
+    }
+  }
+
+  startBtn.addEventListener("click", function () {
+    if (running) { return; }
+    if (!window.isSecureContext) {
+      setStatus("A secure page (https) is required for GPS");
+      log("GPS needs a secure page. Nothing was read.");
+      return;
+    }
+    if (!navigator.geolocation) {
+      setStatus("GPS is not supported on this device");
+      log("This device does not offer GPS to the page.");
+      return;
+    }
+    running = true;
+    startBtn.disabled = true;
+    stopBtn.disabled = false;
+    setStatus("Asking your phone for permission…");
+    log("You tapped authorize. Asking your phone for GPS permission.");
+    watchId = navigator.geolocation.watchPosition(onPosition, onError, {
+      enableHighAccuracy: true,
+      maximumAge: 2000,
+      timeout: 20000
+    });
+  });
+
+  stopBtn.addEventListener("click", function () {
+    if (watchId !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchId);
+    }
+    watchId = null;
+    running = false;
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+    setStatus("Tracking stopped — the circle is closed");
+    log("STOP received. Watching has ended. Records remain only in this page until you clear or close it.");
+  });
+
+  el("clear").addEventListener("click", function () {
+    records = [];
+    el("count").textContent = "0";
+    log("Records cleared from this page.");
+  });
+
+  el("export").addEventListener("click", function () {
+    var data = {
+      title: "GLASSMAC Live Location Radius Sweep",
+      shell: "OZONE-SHELL-001",
+      note: "Simulated software boundary, not a physical shield. Kept on device; exported only by the owner's tap. Contains precise places — keep private.",
+      center: origin ? { latitude: origin.lat, longitude: origin.lon } : null,
+      radius_m: radius,
+      readings: records,
+      transmitted: false,
+      exported_at: new Date().toISOString()
+    };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "glassmac-location-sweep.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    log("Records exported to a file on your device (" + records.length + " readings). Nothing was transmitted.");
+  });
+
+  function draw() {
+    var w = canvas.width, c = w / 2, maxR = c - 56;
+    ctx.clearRect(0, 0, w, w);
+
+    // soft field
+    var grad = ctx.createRadialGradient(c, c, 10, c, c, maxR);
+    grad.addColorStop(0, "rgba(94,231,255,0.16)");
+    grad.addColorStop(1, "rgba(94,231,255,0.02)");
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(c, c, maxR, 0, Math.PI * 2); ctx.fill();
+
+    // rings at quarters of the chosen radius
+    ctx.lineWidth = 2;
+    for (var i = 1; i <= 4; i++) {
+      ctx.strokeStyle = (i === 4) ? "rgba(232,199,102,0.9)" : "rgba(49,70,95,0.9)";
+      ctx.beginPath(); ctx.arc(c, c, maxR * i / 4, 0, Math.PI * 2); ctx.stroke();
+    }
+    // cross lines
+    ctx.strokeStyle = "rgba(49,70,95,0.8)";
+    ctx.beginPath();
+    ctx.moveTo(c, c - maxR); ctx.lineTo(c, c + maxR);
+    ctx.moveTo(c - maxR, c); ctx.lineTo(c + maxR, c);
+    ctx.stroke();
+
+    // sweep wedge + leading line
+    var a = toRad(angle - 90);
+    ctx.fillStyle = "rgba(94,231,255,0.13)";
+    ctx.beginPath();
+    ctx.moveTo(c, c);
+    ctx.arc(c, c, maxR, a - 0.5, a);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#5ee7ff"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(c, c);
+    ctx.lineTo(c + Math.cos(a) * maxR, c + Math.sin(a) * maxR);
+    ctx.stroke();
+
+    // current place, scaled by radius (clamped to the rim)
+    if (origin && current) {
+      var d = distanceMeters(origin, current);
+      var b = toRad(bearingDegrees(origin, current) - 90);
+      var r = Math.min(maxR, (d / radius) * maxR);
+      var px = c + Math.cos(b) * r, py = c + Math.sin(b) * r;
+      // accuracy halo
+      var halo = Math.min(maxR, ((current.accuracy || 0) / radius) * maxR);
+      if (halo > 4) {
+        ctx.fillStyle = "rgba(255,73,102,0.16)";
+        ctx.beginPath(); ctx.arc(px, py, halo, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#ff4966";
+      ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // center
+    ctx.fillStyle = "#e8c766";
+    ctx.beginPath(); ctx.arc(c, c, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#160006"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(c, c, 9, 0, Math.PI * 2); ctx.stroke();
+
+    // labels
+    ctx.fillStyle = "#c9d4e2";
+    ctx.font = "20px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("N", c, c - maxR - 14);
+    ctx.fillStyle = "#e8c766";
+    ctx.fillText(radius.toLocaleString("en-US") + " m", c, c + maxR + 34);
+    if (!origin) {
+      ctx.fillStyle = "rgba(245,238,221,0.85)";
+      ctx.font = "19px Georgia, serif";
+      ctx.fillText("Tap Authorize GPS to set your center", c, c + 44);
+    }
+
+    el("bearing").textContent = Math.round(angle) + "° " + compass(angle);
+    angle = (angle + (reduced ? 0.15 : 1.1)) % 360;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+var bands=["108 Hz resonance","432 Hz resonance","BLE 2.4 GHz design target*","UWB 6.5 GHz design target*","Wide sweep design target*"];
+var band=el("rfBand"),power=el("rfPower"),fill=el("rfFill"),meter=el("rfMeter"),status=el("rfStatus");
+var charge=0,timer=null,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function paint(){
+ fill.style.width=charge+"%";meter.setAttribute("aria-valuenow",String(Math.round(charge)));
+ status.textContent="Charge "+Math.round(charge)+"% · "+(charge>=100?"full picture — still simulated, nothing sent":timer?"charging in picture only":"resting");
+ el("rfBandOut").textContent=bands[Number(band.value)];
+ el("rfPowerOut").textContent=power.value+" units";
+}
+function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+band.addEventListener("input",paint);power.addEventListener("input",paint);
+el("rfCharge").addEventListener("click",function(){
+ stopTimer();var step=Math.max(1,Number(power.value)/10);
+ if(reduced){charge=100;paint();return;}
+ timer=setInterval(function(){charge=Math.min(100,charge+step);if(charge>=100)stopTimer();paint();},120);paint();
+});
+el("rfRest").addEventListener("click",function(){stopTimer();charge=0;paint();});
+var boxes=document.querySelectorAll(".checklist input");
+boxes.forEach(function(b){b.addEventListener("change",function(){
+ var done=0;boxes.forEach(function(x){if(x.checked)done++;});
+ el("rfCheckNote").textContent=done+" of "+boxes.length+" reviewed. Ticks stay on this page.";
+});});
+paint();
+})();
+</script>
+<!-- wc-stream-bar -->
+<style>
+#wc-stream-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0a0a0a;border-top:3px solid #c9a227;color:#f4efe4;font-family:Georgia,serif;display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;box-shadow:0 -4px 18px rgba(0,0,0,.45)}
+#wc-stream-bar .wc-label{flex:1;min-width:0;font-size:.86rem;line-height:1.25}
+#wc-stream-bar .wc-label strong{color:#e8c766;letter-spacing:.04em}
+#wc-stream-bar button{min-height:56px;min-width:56px;padding:.55rem .7rem;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+#wc-stream-bar button:focus-visible,#wc-stream-player button:focus-visible{outline:3px solid #e8c766;outline-offset:2px}
+#wc-stream-player{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#0a0a0a;border-top:3px solid #c9a227;padding:.5rem;color:#f4efe4;font-family:Georgia,serif}
+#wc-stream-player .wc-now{font-size:.9rem;margin:.1rem 0 .45rem}
+#wc-stream-player .wc-now strong{color:#e8c766}
+#wc-stream-player iframe{width:100%;height:min(46vh,360px);border:0;display:block}
+#wc-stream-player .wc-controls{display:flex;gap:.5rem;margin-top:.45rem}
+#wc-stream-player button{min-height:56px;flex:1;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:700 1rem Georgia,serif;cursor:pointer;touch-action:manipulation}
+body{padding-bottom:175px!important}
+</style>
+<div id="wc-stream-bar" role="region" aria-label="Music stream queue, three tracks and a playlist">
+  <div class="wc-label"><strong>𖤐 STREAM QUEUE · 3 TRACKS + PLAYLIST</strong><br>1 Whitechapel — Hymns in Dissonance<br>2 Whitechapel — A Bloodsoaked Symphony<br>3 Erik’s YouTube Music pick<br>4 Erik’s YouTube Music playlist</div>
+  <button type="button" class="wc-stream-play" data-track="0" aria-label="Play track 1, Whitechapel, Hymns in Dissonance">▶ 1</button>
+  <button type="button" class="wc-stream-play" data-track="1" aria-label="Play track 2, Whitechapel, A Bloodsoaked Symphony">▶ 2</button>
+  <button type="button" class="wc-stream-play" data-track="2" aria-label="Play track 3, Erik’s YouTube Music pick">▶ 3</button>
+  <button type="button" class="wc-stream-play" data-track="3" aria-label="Play item 4, Erik’s YouTube Music playlist">▶ 4</button>
+</div>
+<script>
+(function(){
+  var tracks=[
+    {id:'C1JVtEPbcpM',title:'Whitechapel — Hymns in Dissonance (Full Album)'},
+    {id:'IlZGvUzWOGY',title:'Whitechapel — A Bloodsoaked Symphony'},
+    {id:'f54ZWayxqME',title:'Erik’s YouTube Music pick'},
+    {playlist:'PLjiwO3ibGgPsLBv-BF6GQKnuNZSH_4rFb',title:'Erik’s YouTube Music playlist'}
+  ];
+  var bar=document.getElementById('wc-stream-bar');
+  if(!bar)return;
+  function play(index){
+    var track=tracks[index];
+    var next=tracks[(index+1)%tracks.length];
+    var queued=tracks.slice(index+1).concat(tracks.slice(0,index)).filter(function(t){return t.id;}).map(function(t){return t.id;}).join(',');
+    var src=track.playlist?'https://www.youtube-nocookie.com/embed/videoseries?list='+track.playlist+'&amp;autoplay=1&amp;rel=0&amp;playsinline=1':'https://www.youtube-nocookie.com/embed/'+track.id+'?autoplay=1&amp;playlist='+queued+'&amp;rel=0&amp;playsinline=1';
+    var wrap=document.createElement('div');
+    wrap.id='wc-stream-player';
+    wrap.setAttribute('role','region');
+    wrap.setAttribute('aria-label','Music stream player');
+    wrap.innerHTML='<div class="wc-now"><strong>𖤐 NOW PLAYING '+(index+1)+' / '+tracks.length+'</strong> — '+track.title+'<br>Next in queue: '+next.title+'</div><iframe src="'+src+'" title="'+track.title+' on YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="wc-controls"><button type="button" id="wc-stream-next">⏭ Next track</button><button type="button" id="wc-stream-stop">■ Stop stream</button></div>';
+    var current=document.getElementById('wc-stream-player')||bar;
+    current.replaceWith(wrap);
+    document.getElementById('wc-stream-next').addEventListener('click',function(){play((index+1)%tracks.length);});
+    document.getElementById('wc-stream-stop').addEventListener('click',function(){wrap.replaceWith(bar);});
+  }
+  var buttons=bar.querySelectorAll('.wc-stream-play');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click',function(){play(Number(this.getAttribute('data-track')));});
+  }
+})();
+</script>
+<!-- /wc-stream-bar -->
+</body>
+</html>
