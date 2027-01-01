@@ -197,6 +197,47 @@ canvas{border:2px solid var(--gold)!important;border-radius:14px;animation:shade
 <p style="margin:16px 0 0;color:#cbbd93">ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™ · IN SATANA CONFIDIMUS</p>
 </section>
 <script>(function(){var s=document.querySelector('[data-music-fill]');if(!s)return;var a=s.querySelector('[data-music-audio]'),b=s.querySelector('[data-music-toggle]');b.addEventListener('click',function(){if(a.paused){a.play();b.textContent='⏸ Pause the Death Metal Loop';}else{a.pause();b.textContent='▶ Play the Death Metal Loop';}});a.addEventListener('pause',function(){b.textContent='▶ Play the Death Metal Loop';});a.addEventListener('play',function(){b.textContent='⏸ Pause the Death Metal Loop';});})();</script>
+<section class="card" id="encapPanel" style="margin:16px 0;padding:16px">
+<h3>𖤐 W/m² Feeds — Antipodal Zenith + 90° Encapsulation</h3>
+<p><strong>Feed A</strong> runs along the zenith–antipode axis through origin. <strong>Feed B</strong> sits 90° away on the great circle whose every point is 90° from both ends. Simulated picture and arithmetic only — nothing transmits, receives, scans, measures, or tracks.</p>
+<label for="encapLat">Origin latitude</label>
+<input id="encapLat" type="number" inputmode="decimal" step="any" value="29.7604" style="min-height:56px;width:100%">
+<label for="encapLon">Origin longitude</label>
+<input id="encapLon" type="number" inputmode="decimal" step="any" value="-95.3698" style="min-height:56px;width:100%">
+<label for="encapPower">Simulated power (watts)</label>
+<input id="encapPower" type="number" inputmode="decimal" min="0" step="any" value="1" style="min-height:56px;width:100%">
+<label for="encapRadii">Shell radius (Earth radii)</label>
+<input id="encapRadii" type="number" inputmode="decimal" min="0" step="any" value="3" style="min-height:56px;width:100%">
+<button type="button" id="encapCalc" style="min-height:56px;width:100%">Work out feeds + shell W/m²</button>
+<p id="encapOut" aria-live="polite"></p>
+<p>Radio aspects, simulated labels only: 108 Hz / 432 Hz tones; BLE 2.4 GHz (λ ≈ 12.5 cm) and UWB 6.5 GHz (λ ≈ 4.6 cm) design targets. Hierarchy externalized: levels named, STOP and appeal visible, no hidden ranks — see <a href="../essentials/">Integration Essentials</a>.</p>
+</section>
+<script>
+(function(){
+function unit(lat,lon){var la=lat*Math.PI/180,lo=lon*Math.PI/180;return [Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)];}
+function latLon(v){return [Math.asin(Math.max(-1,Math.min(1,v[1])))*180/Math.PI,Math.atan2(v[0],v[2])*180/Math.PI];}
+function fmt(x){return x.toFixed(4);}
+document.getElementById('encapCalc').addEventListener('click',function(){
+  var lat=parseFloat(document.getElementById('encapLat').value);
+  var lon=parseFloat(document.getElementById('encapLon').value);
+  var pw=parseFloat(document.getElementById('encapPower').value);
+  var rr=parseFloat(document.getElementById('encapRadii').value);
+  var out=document.getElementById('encapOut');
+  if(!isFinite(lat)||!isFinite(lon)||lat<-90||lat>90||!isFinite(pw)||pw<0||!isFinite(rr)||rr<=0){out.textContent='Enter latitude −90 to 90, power 0 or more, radius above 0.';return;}
+  lon=((lon+180)%360+360)%360-180;
+  var antiLat=-lat, antiLon=((lon+360)%360)-180;
+  var u=unit(lat,lon);
+  var ref=Math.abs(u[1])<0.9?[0,1,0]:[0,0,1];
+  var d=ref[0]*u[0]+ref[1]*u[1]+ref[2]*u[2];
+  var v=[ref[0]-d*u[0],ref[1]-d*u[1],ref[2]-d*u[2]];
+  var n=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]); v=v.map(function(a){return a/n;});
+  var w=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  var pts=[v,w,v.map(function(a){return -a;}),w.map(function(a){return -a;})].map(latLon);
+  var rm=rr*6371008.8, s=pw/(4*Math.PI*rm*rm);
+  out.textContent='Feed A antipode: '+fmt(antiLat)+', '+fmt(antiLon)+'. Feed B 90° points: '+pts.map(function(q){return fmt(q[0])+', '+fmt(q[1]);}).join(' · ')+'. Shell mean '+s.toExponential(4)+' W/m² — simulated estimate only.';
+});
+})();
+</script>
 </main>
 
 <footer>
