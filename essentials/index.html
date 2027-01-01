@@ -35,6 +35,7 @@ td,th{border:1px solid #b08d57;padding:8px;text-align:left}
 <li><strong>Developer-deployed only.</strong> Systems we deploy ourselves, with open tools.</li>
 <li><strong>Sell the loop, not the box.</strong> Fixed scope, severity clocks, fault-to-fix, monthly reporting.</li>
 <li><strong>State power per square metre.</strong> Whenever power crosses a surface — sunlight, radio, heat, light — state it in watts per square metre (W/m²), with the area, distance, and whether it was measured or simulated.</li>
+<li><strong>Externalize the hierarchy.</strong> Every level of command is shown outside the system: named level, named accountable human, what it may and may never decide, its STOP, and its appeal route. No hidden ranks. Automation proposes; a named human disposes.</li>
 </ol>
 <h2>Watts per square metre (W/m²)</h2>
 <p>A watt alone says how much; W/m² says how concentrated. Strong midday sun is about 1,000 W/m².</p>
@@ -64,6 +65,31 @@ document.getElementById('calc').addEventListener('click',function(){
   if(!isFinite(p)||!isFinite(a)||p<0||a<=0){out.textContent='Enter power of 0 or more and an area above 0.';return;}
   var s=p/a;
   out.textContent=s.toPrecision(6)+' W/m²  ('+(s*0.1).toPrecision(6)+' mW/cm²) — estimate only.';
+});
+</script>
+<h2>Antipodal zenith axis + 90° encapsulation</h2>
+<p>Two simulated feeds wrap the planet in the <a href="../earth-grid/" style="color:#d4af37">Earth Grid</a> picture. <strong>Feed A</strong> runs along the zenith–antipode axis: Houston 29.7604, −95.3698 and its antipode −29.7604, 84.6302, opposed ends of one line through origin. <strong>Feed B</strong> sits 90° away, on the great circle whose every point is 90° from both ends. Axis plus ring names the whole shell.</p>
+<div class="card">
+<p><strong>Shell W/m²:</strong> simulated mean density = watts ÷ (4 × π × shell radius²). At 3 Earth radii, 1 simulated watt spreads to about 2.2×10⁻¹⁶ W/m² — a naming picture, not a power claim.</p>
+<label for="shellPower">Simulated power (watts)</label>
+<input id="shellPower" type="number" inputmode="decimal" min="0" step="any" value="1">
+<label for="shellRadii">Shell radius (Earth radii)</label>
+<input id="shellRadii" type="number" inputmode="decimal" min="0" step="any" value="3">
+<button id="shellCalc" type="button">Work out shell W/m²</button>
+<p id="shellResult" aria-live="polite"></p>
+</div>
+<p><strong>Radio aspects, simulated only:</strong> 108 Hz and 432 Hz tones, BLE 2.4 GHz and UWB 6.5 GHz as design-target names with wavelengths (about 12.5 cm and 4.6 cm). Nothing here transmits, receives, scans, or tracks.</p>
+<h2>Externalizing hierarchy</h2>
+<p>Levels named, decisions bounded, STOP and appeal at every level, audit visible, no hidden ranks or shadow bans. The hierarchy commands the system, never the person. INTEGRITY BEFORE JUDGEMENT.</p>
+<script>
+document.getElementById('shellCalc').addEventListener('click',function(){
+  var p=parseFloat(document.getElementById('shellPower').value);
+  var r=parseFloat(document.getElementById('shellRadii').value);
+  var out=document.getElementById('shellResult');
+  if(!isFinite(p)||!isFinite(r)||p<0||r<=0){out.textContent='Enter power of 0 or more and a radius above 0.';return;}
+  var rm=r*6371008.8;
+  var s=p/(4*Math.PI*rm*rm);
+  out.textContent=s.toExponential(4)+' W/m² mean on the shell — simulated estimate only, nothing transmits.';
 });
 </script>
 <footer>ERIK IVAN RIVERA AKA "S𖤐S" DBA D3M13N 𖤐 CAPSULECRAFT</footer>
