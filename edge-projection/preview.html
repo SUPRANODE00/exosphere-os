@@ -140,6 +140,14 @@
   <p id="eeg-status" aria-live="polite">Emulator stopped. Synthetic traces
   only — no electrodes, no measurement, no medical claim.</p>
 
+
+  <div class="card"><strong>Antenna hardwiring — virtual extensions.</strong>
+    A virtual mast rises from your stake (or device origin), guy-wired to
+    ground anchors, with ground-plane radials, a feed line to your signal,
+    and hardwire rails to the satellite and cloud antenna. Essential
+    resources are modelled only — simulated gain, no power drawn, nothing
+    transmits.</div>
+  <p id="antenna" aria-live="polite"></p>
   <div class="card"><strong>Back edge — sealed.</strong>
     The private page stays behind this edge. Only abstract seal marks show.</div>
   <div class="card"><strong>The tunnel — the edge itself.</strong>
@@ -346,6 +354,44 @@ function drawOmni(){
     octx.fillStyle='#ffd778';octx.font='bold 14px Georgia';
     octx.fillText('⚑ STAKE — ANCHORED ORIGIN',sx+12,sy+22);
   }
+  // antenna hardwiring virtual extensions from stake or device origin
+  var ax=stake?cx+stake.x*R:cx, ay=cy;
+  var mastTop=ay-120;
+  octx.strokeStyle='rgba(255,215,120,0.9)';octx.lineWidth=3;
+  octx.beginPath();octx.moveTo(ax,ay);octx.lineTo(ax,mastTop);octx.stroke();
+  // element crossbars
+  [0.25,0.5,0.75,1].forEach(function(f){
+    var yy=ay-120*f, ww=16+34*f;
+    octx.lineWidth=2;octx.beginPath();
+    octx.moveTo(ax-ww,yy);octx.lineTo(ax+ww,yy);octx.stroke();});
+  // guy wires to ground anchors
+  octx.strokeStyle='rgba(255,215,120,0.45)';octx.lineWidth=1.5;
+  [-90,-45,45,90].forEach(function(dx){
+    octx.beginPath();octx.moveTo(ax,mastTop+8);octx.lineTo(ax+dx,ay);octx.stroke();
+    octx.beginPath();octx.arc(ax+dx,ay,4,0,Math.PI*2);
+    octx.fillStyle='#ffd778';octx.fill();});
+  // ground-plane radials
+  octx.strokeStyle='rgba(0,255,204,0.4)';
+  for(var gi=0;gi<8;gi++){
+    var ga=gi*Math.PI/4;
+    octx.beginPath();octx.moveTo(ax,ay);
+    octx.lineTo(ax+70*Math.cos(ga),ay+18*Math.sin(ga));octx.stroke();}
+  // feed line mast -> your signal; hardwire rails mast -> satellite/cloud
+  octx.strokeStyle='rgba(224,32,47,0.75)';octx.lineWidth=2.5;
+  octx.beginPath();octx.moveTo(ax,mastTop);octx.lineTo(px,py);octx.stroke();
+  octx.strokeStyle='rgba(255,176,0,0.6)';octx.setLineDash([7,5]);
+  octx.beginPath();octx.moveTo(ax,mastTop);octx.lineTo(sat[0],sat[1]);octx.stroke();
+  octx.strokeStyle='rgba(120,200,255,0.6)';
+  octx.beginPath();octx.moveTo(ax,mastTop);octx.lineTo(cloud[0],cloud[1]);octx.stroke();
+  octx.setLineDash([]);
+  octx.fillStyle='#ffd778';octx.font='bold 13px Georgia';
+  octx.fillText('VIRTUAL MAST 6.0 FT',ax+10,mastTop-8);
+  var antEl=document.getElementById('antenna');
+  if(antEl)antEl.textContent='Essential resources (simulated): mast 6.0 ft · '+
+    '4 guy anchors · 8 ground radials · feed line '+
+    (Math.hypot(px-ax,py-mastTop)/200*GRID_FEET).toFixed(1)+' ft · modelled gain +'+
+    (2.15+sustained*0.35).toFixed(1)+' dBi from '+sustained+
+    ' sustained elements · power drawn 0 W · nothing transmits.';
   // signal presence light up and stay lit while presence sustains them.
   var sustained=0, nearest=null, nearestD=1e9;
   for(var ri=1;ri<=4;ri++){
@@ -636,6 +682,18 @@ function tunnelPositions(){
     pos.push(stx,0,stz-0.12,stx,0,stz+0.12);
     pos.push(stx,0.25,stz,me[0],me[1],me[2]); // tether stake -> your signal
   }
+  // antenna hardwiring virtual extensions in XR (simulated, no RF)
+  var anx=stake?stake.x*0.55:0, anz=stake?-2.0+stake.z*0.55:-2.0;
+  pos.push(anx,0,anz,anx,1.83,anz); // 6.0 ft mast
+  [0.46,0.92,1.37,1.83].forEach(function(hy){
+    var hw=0.12+hy*0.18;
+    pos.push(anx-hw,hy,anz,anx+hw,hy,anz);});
+  [[-0.7,0],[0.7,0],[0,-0.7],[0,0.7]].forEach(function(gd){
+    pos.push(anx,1.75,anz,anx+gd[0],0,anz+gd[1]); // guy wires
+    pos.push(anx,0,anz,anx+gd[0]*1.4,0,anz+gd[1]*1.4);}); // radials
+  pos.push(anx,1.83,anz,me[0],me[1],me[2]); // feed line
+  pos.push(anx,1.83,anz,sat[0],sat[1],sat[2]); // hardwire rail satellite
+  pos.push(anx,1.83,anz,cloud[0],cloud[1],cloud[2]); // hardwire rail cloud
   // origin marker
   pos.push(O[0]-0.05,O[1],O[2],O[0]+0.05,O[1],O[2]);
   pos.push(O[0],O[1]-0.05,O[2],O[0],O[1]+0.05,O[2]);
