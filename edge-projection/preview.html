@@ -41,13 +41,25 @@
   behind it.</p>
 
   <div class="frame">
+    <div id="stage" style="position:relative">
+    <video id="lens" autoplay playsinline muted hidden
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px"></video>
     <canvas id="flat" width="800" height="500" role="img"
       aria-label="Simulated tunnel of light from a sealed dark back edge to a lit displayed front edge">
       Simulated tunnel from a sealed back edge to a displayed front edge.
     </canvas>
+    </div>
   </div>
   <canvas id="xrgl" width="800" height="500" hidden></canvas>
 
+
+  <div class="row">
+    <button id="lens-on">◉ Open camera lens</button>
+    <button id="lens-off" class="secondary" disabled>■ Close lens</button>
+  </div>
+  <p id="lens-status">Camera lens closed. Tap to combine your camera's
+  receptive input with the tunnel — the picture stays on this device,
+  nothing is recorded, uploaded, or sent.</p>
   <p id="xr-status">Checking whether this device offers WebXR…</p>
   <div class="row">
     <button id="enter-vr" disabled>◎ Enter VR tunnel</button>
@@ -105,7 +117,7 @@
 (function(){
 'use strict';
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var state = {depth:65, glow:70, held:reduced, pulse:-1, tiltX:0, tiltY:0, t:0};
+var state = {depth:65, glow:70, held:reduced, pulse:-1, tiltX:0, tiltY:0, t:0, lens:false};
 var flat = document.getElementById('flat');
 var ctx = flat.getContext('2d');
 var statusEl = document.getElementById('status');
@@ -133,7 +145,8 @@ function rect(z,w,h,style,width){
 function draw(){
   var backZ = -(0.8 + state.depth/50), frontZ = -0.8;
   var glowA = 0.25 + 0.75 * state.glow/100;
-  ctx.fillStyle = '#14090d'; ctx.fillRect(0,0,800,500);
+  if(state.lens){ctx.clearRect(0,0,800,500);}
+  else{ctx.fillStyle = '#14090d'; ctx.fillRect(0,0,800,500);}
   var back = rect(backZ,0.72,0.45,'rgba(140,110,90,'+glowA+')',2);
   var front = rect(frontZ,1.2,0.75,'rgba(255,205,90,'+glowA+')',3);
   ctx.strokeStyle='rgba(255,120,90,'+glowA+')'; ctx.lineWidth=2;
@@ -268,6 +281,30 @@ function drawOmni(){
   octx.strokeStyle='#e0202f';octx.lineWidth=3;octx.stroke();
   octx.fillStyle='#ffffff';octx.font='bold 14px Georgia';
   octx.fillText('ORIGIN 0,0,0 — ANCHORED',cx-92,cy+R+58);
+  // hovering reactive elements sustained at virtual positions/addresses:
+  // each element hovers at its grid address; those within reach of the
+  // signal presence light up and stay lit while presence sustains them.
+  var sustained=0, nearest=null, nearestD=1e9;
+  for(var ri=1;ri<=4;ri++){
+    for(var sj=0;sj<12;sj++){
+      var ang=sj*Math.PI/6, rr=R*ri/4;
+      var hover=state.held?0:3*Math.sin(state.t/700+ri*1.7+sj);
+      var nx=cx+rr*Math.cos(ang), ny=cy+rr*Math.sin(ang)+hover;
+      var dd=Math.hypot(nx-px,ny-py);
+      var lit=dd<86;
+      if(lit)sustained++;
+      if(dd<nearestD){nearestD=dd;nearest='ELEMENT r'+ri+' · spoke '+(sj*30)+'°';}
+      octx.beginPath();octx.arc(nx,ny,lit?7:4,0,Math.PI*2);
+      octx.fillStyle=lit?'rgba(255,215,120,0.98)':'rgba(160,230,220,0.5)';
+      octx.fill();
+      if(lit){
+        octx.beginPath();octx.arc(nx,ny,13,0,Math.PI*2);
+        octx.strokeStyle='rgba(255,176,0,0.65)';octx.lineWidth=1.5;octx.stroke();
+        octx.strokeStyle='rgba(255,215,120,0.35)';
+        octx.beginPath();octx.moveTo(nx,ny);octx.lineTo(px,py);octx.stroke();
+      }
+    }
+  }
   // signal presence
   var pulse=state.held?10:10+4*Math.sin(state.t/300);
   octx.beginPath();octx.arc(px,py,pulse+8,0,Math.PI*2);
@@ -280,7 +317,7 @@ function drawOmni(){
   presenceEl.textContent='Signal presence: r = '+presence.r.toFixed(2)+
     ' · θ = '+Math.round(presence.theta*180/Math.PI)+'° · φ = '+
     Math.round(((presence.phi*180/Math.PI)+360)%360)+'° · '+
-    gridAddress()+' — simulated, nothing tracked or sent.';
+    gridAddress()+' · '+sustained+' hovering elements sustained'+(nearest?' · nearest '+nearest:'')+' — simulated, nothing tracked or sent.';
   // presence steers the tunnel view: moving in the grid moves the lens
   state.tiltX=Math.max(-1,Math.min(1,xyz[0]*1.4));
   state.tiltY=Math.max(-1,Math.min(1,xyz[1]*1.4));
@@ -310,11 +347,92 @@ omni.addEventListener('pointerup',function(){odrag=null;});
 drawOmni();
 setInterval(function(){if(!document.hidden&&!state.held){drawOmni();}},120);
 
+
+// ---- Camera lens receptive input: tap-only, local only -------------
+var lensVideo=document.getElementById('lens');
+var lensStatus=document.getElementById('lens-status');
+var lensOn=document.getElementById('lens-on'), lensOff=document.getElementById('lens-off');
+var lensStream=null;
+function closeLens(msg){
+  if(lensStream){lensStream.getTracks().forEach(function(t){t.stop();});lensStream=null;}
+  lensVideo.srcObject=null; lensVideo.hidden=true; state.lens=false;
+  lensOn.disabled=false; lensOff.disabled=true;
+  lensStatus.textContent=msg||'Camera lens closed. Nothing was recorded or sent.';
+  draw();
+}
+lensOn.addEventListener('click',async function(){
+  try{
+    lensStream=await navigator.mediaDevices.getUserMedia(
+      {video:{facingMode:'environment'},audio:false});
+    lensVideo.srcObject=lensStream; lensVideo.hidden=false; state.lens=true;
+    lensOn.disabled=true; lensOff.disabled=false;
+    lensStatus.textContent='Camera lens open — your receptive input is now '+
+      'the living background of the tunnel and omni-lens grid. Local only: '+
+      'nothing recorded, uploaded, or sent. Close lens stops it instantly.';
+    draw();
+  }catch(err){
+    closeLens('Camera could not open here ('+(err&&err.name?err.name:'error')+
+      '). The tunnel still plays without it.');
+  }
+});
+lensOff.addEventListener('click',function(){closeLens();});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden&&state.lens)closeLens('Camera lens closed while hidden. Nothing was recorded or sent.');
+});
+window.addEventListener('pagehide',function(){if(state.lens)closeLens();});
+
 // ---- WebXR: offered only, entered only on tap -------------------------
 var xrStatus=document.getElementById('xr-status');
 var vrBtn=document.getElementById('enter-vr'), arBtn=document.getElementById('enter-ar');
 function tunnelPositions(){
   var backZ=-(0.8+state.depth/50), frontZ=-0.8, pos=[];
+  // anchored omni-lens grid around origin (0,0,-1.6): origin never moves,
+  // your signal presence and hovering elements move inside it.
+  var O=[0,0,-1.6], GR=0.55;
+  function circle(axis,r){
+    var prev=null;
+    for(var i=0;i<=40;i++){
+      var a=i/40*Math.PI*2, pt;
+      if(axis==='y')pt=[O[0]+r*Math.cos(a),O[1],O[2]+r*Math.sin(a)];
+      else if(axis==='x')pt=[O[0],O[1]+r*Math.cos(a),O[2]+r*Math.sin(a)];
+      else pt=[O[0]+r*Math.cos(a),O[1]+r*Math.sin(a),O[2]];
+      if(prev)pos.push(prev[0],prev[1],prev[2],pt[0],pt[1],pt[2]);
+      prev=pt;
+    }
+  }
+  [0.25,0.5,0.75,1].forEach(function(f){
+    circle('z',GR*f); circle('y',GR*f); circle('x',GR*f);});
+  // zenith + 90-degree axes through anchored origin
+  pos.push(O[0],O[1]-GR-0.15,O[2],O[0],O[1]+GR+0.15,O[2]);
+  pos.push(O[0]-GR-0.15,O[1],O[2],O[0]+GR+0.15,O[1],O[2]);
+  pos.push(O[0],O[1],O[2]-GR-0.15,O[0],O[1],O[2]+GR+0.15);
+  // hovering reactive elements at virtual addresses, sustained near you
+  var xyz=presenceXYZ();
+  var me=[O[0]+xyz[0]*GR,O[1]+xyz[1]*GR,O[2]+xyz[2]*GR];
+  for(var ri=1;ri<=4;ri++)for(var sj=0;sj<12;sj++){
+    var ang=sj*Math.PI/6, rr=GR*ri/4;
+    var ex=O[0]+rr*Math.cos(ang), ey=O[1]+rr*Math.sin(ang), ez=O[2];
+    var d=Math.hypot(ex-me[0],ey-me[1],ez-me[2]);
+    var sz=d<0.34?0.035:0.016;
+    pos.push(ex-sz,ey,ez,ex+sz,ey,ez, ex,ey-sz,ez,ex,ey+sz,ez);
+    if(d<0.34)pos.push(ex,ey,ez,me[0],me[1],me[2]); // tether when sustained
+  }
+  // your signal presence: bright cross + beam to satellite marker
+  var ms=0.07;
+  pos.push(me[0]-ms,me[1],me[2],me[0]+ms,me[1],me[2]);
+  pos.push(me[0],me[1]-ms,me[2],me[0],me[1]+ms,me[2]);
+  pos.push(me[0],me[1],me[2]-ms,me[0],me[1],me[2]+ms);
+  var sat=[O[0]+0.8,O[1]+0.75,O[2]-0.3];
+  pos.push(sat[0]-0.06,sat[1],sat[2],sat[0]+0.06,sat[1],sat[2]);
+  pos.push(sat[0],sat[1]-0.06,sat[2],sat[0],sat[1]+0.06,sat[2]);
+  pos.push(sat[0],sat[1],sat[2],me[0],me[1],me[2]);
+  // cloud antenna marker + beam
+  var cloud=[O[0]-0.85,O[1]-0.45,O[2]-0.2];
+  pos.push(cloud[0]-0.06,cloud[1],cloud[2],cloud[0]+0.06,cloud[1],cloud[2]);
+  pos.push(cloud[0],cloud[1],cloud[2],me[0],me[1],me[2]);
+  // origin marker
+  pos.push(O[0]-0.05,O[1],O[2],O[0]+0.05,O[1],O[2]);
+  pos.push(O[0],O[1]-0.05,O[2],O[0],O[1]+0.05,O[2]);
   function ring(z,w,h){
     var c=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
     for(var i=0;i<4;i++){var a=c[i],b=c[(i+1)%4];
@@ -354,12 +472,12 @@ async function enterXR(mode){
     var buf=gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER,buf);
     var positions=tunnelPositions();
-    gl.bufferData(gl.ARRAY_BUFFER,positions,gl.STATIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER,positions,gl.DYNAMIC_DRAW);
     var loc=gl.getAttribLocation(prog,'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
     var mLoc=gl.getUniformLocation(prog,'m');
-    xrStatus.textContent='Inside the tunnel ('+mode+'). '+
+    xrStatus.textContent='Inside the tunnel ('+mode+') — origin anchored, your signal moving in the omni-lens grid. '+
       'Use the headset or phone controls to leave.';
     session.addEventListener('end',function(){
       xrStatus.textContent='Left the tunnel. The flat-screen tunnel still plays.';
@@ -368,6 +486,13 @@ async function enterXR(mode){
       session.requestAnimationFrame(onFrame);
       var pose=frame.getViewerPose(refSpace);
       if(!pose)return;
+      // you move inside: presence glides the grid unless held still
+      if(!state.held){presence.phi+=0.0016;drawOmni();}
+      positions=tunnelPositions();
+      gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+      gl.bufferData(gl.ARRAY_BUFFER,positions,gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
       var layer=session.renderState.baseLayer;
       gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
       gl.clearColor(0.05,0.02,0.04,1);gl.clear(gl.COLOR_BUFFER_BIT);
