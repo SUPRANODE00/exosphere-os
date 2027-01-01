@@ -429,7 +429,7 @@ function drawOmni(){
   if(antEl)antEl.textContent='Essential resources (simulated): mast 6.0 ft · '+
     '4 guy anchors · 8 ground radials · feed line '+
     (Math.hypot(px-ax,py-mastTop)/200*GRID_FEET).toFixed(1)+' ft · modelled gain +'+
-    (2.15+sustained*0.35).toFixed(1)+' dBi from '+sustained+
+    (2.15+(window._sustained||0)*0.35).toFixed(1)+' dBi from '+(window._sustained||0)+
     ' sustained elements · power drawn 0 W · nothing transmits.';
   // signal presence light up and stay lit while presence sustains them.
   var sustained=0, nearest=null, nearestD=1e9;
@@ -440,7 +440,7 @@ function drawOmni(){
       var nx=cx+rr*Math.cos(ang), ny=cy+rr*Math.sin(ang)+hover;
       var dd=Math.hypot(nx-px,ny-py);
       var lit=dd<86;
-      if(lit)sustained++;
+      if(lit)sustained++;window._sustained=sustained;
       if(dd<nearestD){nearestD=dd;nearest='ELEMENT r'+ri+' · spoke '+(sj*30)+'°';}
       octx.beginPath();octx.arc(nx,ny,lit?7:4,0,Math.PI*2);
       octx.fillStyle=lit?'rgba(255,215,120,0.98)':'rgba(160,230,220,0.5)';
