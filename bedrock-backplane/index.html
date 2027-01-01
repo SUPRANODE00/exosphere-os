@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedrock Backplane — D3M13N 𖤐 CAPSULECRAFT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#2b2118;
+background:linear-gradient(#f4efe4,#efe7d6,#e9ddc6)}
+header{text-align:center;padding:18px 12px 6px}
+h1{color:#5c1220;letter-spacing:.12em;margin:6px 0}
+.gold{color:#8a6d1f;letter-spacing:.2em;font-size:.8rem}
+#stage{position:relative;height:62vh;margin:12px;border:3px ridge #b9974f;
+border-radius:14px;overflow:hidden;background:#17100c;touch-action:none}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+canvas{position:absolute;inset:0}
+.hud{position:absolute;top:10px;left:10px;background:rgba(244,239,228,.92);
+border:1px solid #b9974f;border-radius:10px;padding:10px 12px;font-size:.9rem}
+.controls{display:flex;gap:10px;justify-content:center;padding:4px 12px 8px;flex-wrap:wrap}
+button{min-height:56px;min-width:120px;border-radius:12px;border:2px solid #b9974f;
+background:#5c1220;color:#f4efe4;font-size:1rem;cursor:pointer}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:10px 12px}
+.card{background:#fbf7ec;border:1px solid #b9974f;border-radius:12px;padding:12px;text-align:center}
+footer{text-align:center;padding:14px;font-size:.85rem;color:#5c1220}
+</style></head><body>
+<header><div class="gold">SATAN · IVORY MARBLE · GOLD · BURGUNDY</div>
+<h1>𖤐 BEDROCK BACKPLANE</h1>
+<div>Four slots · one sealed shell · SUPRANODE00</div></header>
+<div id="stage"><img src="theme.jpg" alt="Marble library theme">
+<div class="hud"><strong>HOST:</strong> SUPRANODE00<br>
+<span id="telemetry">SLOTS: 4 ACTIVE | BALANCE: HELD</span></div></div>
+<div class="controls"><button id="stopBtn" type="button">STOP</button>
+<button id="resumeBtn" type="button">Resume</button></div>
+<section class="slots">
+<div class="card"><strong>NODE-01</strong><br>Avatar · x Gateway</div>
+<div class="card"><strong>NODE-02</strong><br>Bot Head · y Lucifer</div>
+<div class="card"><strong>NODE-03</strong><br>Radius Sweep · z Iblis</div>
+<div class="card"><strong>NODE-04</strong><br>Curator · Sun Endo-Sun</div>
+</section>
+<footer>Drag the picture to turn it. This page measures, tracks and sends nothing.<br>
+ERIK IVAN RIVERA AKA “S𖤐S” · DBA D3M13N 𖤐 CAPSULECRAFT™<br>
+IN SATANA CONFIDIMUS · INTEGRITY BEFORE JUDGEMENT</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var stage=document.getElementById('stage'),tel=document.getElementById('telemetry');
+if(!window.THREE){tel.textContent='3D unavailable — marble picture shown.';return;}
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(62,stage.clientWidth/stage.clientHeight,0.1,300);
+camera.position.set(0,4,18);
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(stage.clientWidth,stage.clientHeight);
+stage.appendChild(renderer.domElement);
+var chassis=new THREE.Mesh(new THREE.BoxGeometry(12,12,0.6),
+new THREE.MeshBasicMaterial({color:0xc9a227,wireframe:true}));
+scene.add(chassis);
+var colors=[0xc9a227,0x7a1a2e,0x5c1220,0xf4efe4],slots=[];
+for(var i=0;i<4;i++){var s=new THREE.Mesh(new THREE.BoxGeometry(2,8.4,1.2),
+new THREE.MeshBasicMaterial({color:colors[i],wireframe:true}));
+s.position.set(-3.75+i*2.5,0,0.5);chassis.add(s);slots.push(s);}
+var running=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var dragX=null,turn=0;
+stage.addEventListener('pointerdown',function(e){dragX=e.clientX;});
+stage.addEventListener('pointermove',function(e){if(dragX!==null){turn+=(e.clientX-dragX)*0.01;dragX=e.clientX;}});
+stage.addEventListener('pointerup',function(){dragX=null;});
+document.getElementById('stopBtn').addEventListener('click',function(){
+running=false;tel.textContent='STOPPED — explicit Resume only.';});
+document.getElementById('resumeBtn').addEventListener('click',function(){
+running=true;tel.textContent='SLOTS: 4 ACTIVE | BALANCE: HELD';});
+function animate(t){requestAnimationFrame(animate);
+if(running){chassis.rotation.y=Math.sin(t*0.0008)*0.45+turn;
+slots.forEach(function(s,idx){s.position.z=0.5+Math.sin(t*0.003+idx)*0.25;});}
+renderer.render(scene,camera);}
+animate(0);
+})();
+</script></body></html>
