@@ -1,381 +1,243 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>S𖤐S Supratower — Ozone Capsule Island</title>
+<title>Hover-Capsule Island — Mira Vale, Secretary · D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="Mira Vale, Chief Calendar Officer and secretary, keeps the schedule at the hover-capsule island above the Supratower. Ivory marble, gold, burgundy.">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#04060b;color:#f3ead8;font-family:system-ui,sans-serif;overflow:hidden}
-#app{display:grid;grid-template-rows:52px 1fr 44dvh;height:100dvh}
-header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#0b0e18;border-bottom:1px solid #c9a22755}
-header b{letter-spacing:.1em}header span{color:#c9a227;font-size:12px}
-#badge{margin-left:auto;background:#7a1020;border:1px solid #c9a227;border-radius:999px;padding:6px 12px;font-size:12px}
-#view{position:relative;min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:absolute;left:10px;top:10px;background:#000a;border:1px solid #c9a22766;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.55;pointer-events:none}
-#panel{overflow:auto;background:#0b0e18;border-top:1px solid #c9a22755;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
-h3{margin:14px 0 6px;color:#c9a227;font-size:13px;letter-spacing:.12em}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-button{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #c9a22788;background:#151a2c;color:#f3ead8;font-size:14px}
-button.on{background:#7a1020;border-color:#e8c766}
-label{display:grid;grid-template-columns:140px 1fr 56px;align-items:center;gap:8px;min-height:44px;font-size:13px}
-input[type=range]{width:100%;height:36px;accent-color:#c9a227}
-pre{background:#05060a;border:1px solid #ffffff22;border-radius:12px;padding:10px;font-size:11px;overflow:auto;max-height:170px}
-@media(min-width:900px){#app{grid-template-rows:52px 1fr;grid-template-columns:1fr 380px}header{grid-column:1/3}#panel{border-top:0;border-left:1px solid #c9a22755}}
-</style></head><body>
-<div id="app">
-<header><b>S𖤐S SUPRATOWER</b><span>FLOATING ISLAND · EARTH OZONE CAPSULE</span><div id="badge">CAPSULE SEALED</div></header>
-<div id="view"><div id="hud">Apex 612 m · Roof 540 m<br>Portal span 48 m · Mira Level 63<br>Bubble radius —</div></div>
-<section id="panel">
-<h3>UNIVERSE WINDOWS</h3><div class="row" id="windows"></div>
-<h3>LAYERS</h3><div class="row" id="layers"></div>
-<h3>BUILDING</h3><div id="building"></div>
-<h3>OZONE CAPSULE</h3><div id="bubbleCtl"></div>
-<h3>CAMERA</h3><div class="row">
-<button data-cam="full">Full tower</button><button data-cam="portal">Bridge portal</button>
-<button data-cam="office">Mira office</button><button data-cam="helipad">Helipad</button>
-<button data-cam="orbit" id="orbitBtn">Auto-orbit</button>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#2b2118;
+background:linear-gradient(180deg,#f4efe4,#efe7d6 55%,#e9ddc6);line-height:1.55}
+a{color:#5c1220}header,main,footer{max-width:980px;margin:auto;padding:20px}
+header{text-align:center;border-bottom:3px double #b9974f}
+.kicker{letter-spacing:.28em;font-size:.78rem;color:#7a1a2e;text-transform:uppercase}
+h1{margin:.25em 0;color:#5c1220;font-size:clamp(2rem,7vw,3.6rem);letter-spacing:.04em}
+h2{color:#5c1220;border-bottom:1px solid #b9974f;padding-bottom:.3em}
+.sub{font-style:italic;color:#5a4a33}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+nav a,button{min-height:56px;display:inline-flex;align-items:center;padding:12px 18px;
+border:1px solid #b9974f;border-radius:999px;background:#fffaf0;color:#5c1220;
+text-decoration:none;font:inherit;cursor:pointer}
+button{background:#5c1220;color:#f4efe4;border-color:#c9a227}
+button:active,nav a:active{transform:scale(.98)}
+figure{margin:20px 0}figure img{width:100%;height:auto;display:block;border:6px ridge #b9974f;border-radius:14px}
+figcaption{text-align:center;font-size:.9rem;color:#5a4a33;margin-top:8px;letter-spacing:.14em}
+.stage{position:relative;border:6px ridge #b9974f;border-radius:16px;overflow:hidden;background:#171019;min-height:420px}
+canvas#veil{display:block;width:100%;height:min(68vh,560px);touch-action:none}
+.badge{position:absolute;top:12px;left:12px;background:rgba(244,239,228,.92);color:#5c1220;
+border:1px solid #c9a227;border-radius:999px;padding:8px 14px;font-size:.85rem;letter-spacing:.08em}
+.panel{background:rgba(255,250,240,.88);border:1px solid #b9974f;border-radius:16px;padding:18px;margin:18px 0;
+box-shadow:0 10px 30px rgba(92,18,32,.12)}
+.controls{display:grid;gap:14px}.controls label{font-weight:bold;color:#5c1220}
+input[type=range]{width:100%;height:56px;accent-color:#7a1a2e}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fffaf0;border:1px solid #d8c49a;border-top:4px solid #7a1a2e;border-radius:12px;padding:16px}
+.card h3{margin:.2em 0;color:#5c1220}
+#welcome{font-size:1.08rem;min-height:3em}
+audio{width:100%;margin-top:10px}
+footer{text-align:center;border-top:3px double #b9974f;color:#5a4a33}
+.sig{color:#5c1220;font-weight:bold;letter-spacing:.06em}
+body>nav:not(.marble-3d-links){position:sticky;top:0;z-index:10}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><!-- MARBLE-SHADER-3D-START -->
+<style id="marble-shader-3d">
+/* SATAN marble library + shader glow — ivory marble, gold, burgundy. Original CSS glow, no copied shader. */
+:root{--ivory:#f4efe4;--marble:#efe7d6;--marble2:#e9ddc6;--gold:#b9974f;--gold-bright:#c9a227;--burgundy:#5c1220;--burgundy2:#7a1a2e;--ink:#2a2118;--muted-ink:#5d4f3d;--line-gold:#c9b37e}
+body{background:linear-gradient(180deg,rgba(244,239,228,.94),rgba(239,231,214,.96) 55%,rgba(233,221,198,.97)),url("theme.jpg") center top/cover fixed!important;color:var(--ink)!important}
+body::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:soft-light;
+background:radial-gradient(38% 30% at 22% 28%,rgba(201,162,39,.95),transparent 70%),radial-gradient(34% 28% at 78% 22%,rgba(122,26,46,.85),transparent 70%),radial-gradient(42% 34% at 55% 82%,rgba(46,139,128,.75),transparent 72%),conic-gradient(from 210deg at 50% 50%,transparent,rgba(201,162,39,.55),transparent 32%,rgba(122,26,46,.45),transparent 64%,rgba(46,139,128,.4),transparent);
+animation:shaderGlow 14s ease-in-out infinite alternate}
+@keyframes shaderGlow{from{transform:translate3d(-2%,-1%,0) rotate(-2deg) scale(1)}to{transform:translate3d(2%,2%,0) rotate(2deg) scale(1.08)}}
+body>*{position:relative;z-index:1}
+header.site,header,nav{background:linear-gradient(180deg,rgba(255,250,240,.96),rgba(239,231,214,.94))!important;border-color:var(--gold)!important;color:var(--ink)!important;box-shadow:0 8px 28px rgba(92,18,32,.16)}
+h1,h2,h3{color:var(--burgundy)!important}
+h1{text-shadow:0 0 18px rgba(201,162,39,.55),0 2px 0 rgba(255,250,240,.8);animation:shaderTitle 5s ease-in-out infinite alternate}
+@keyframes shaderTitle{from{text-shadow:0 0 8px rgba(201,162,39,.35)}to{text-shadow:0 0 24px rgba(201,162,39,.75),0 0 42px rgba(122,26,46,.35)}}
+a{color:var(--burgundy2)!important}
+nav a{background:rgba(255,250,240,.92)!important;border-color:var(--line-gold)!important;color:var(--burgundy)!important}
+.card,.panel,figure,section[data-music-fill],.readout,.control,.note,.legend{background:linear-gradient(180deg,rgba(255,250,240,.94),rgba(239,231,214,.92))!important;border-color:var(--line-gold)!important;color:var(--ink)!important;box-shadow:0 10px 28px rgba(92,18,32,.14)}
+.card *, .panel *, figure *, .readout *, .note *{color:inherit}
+.lead,.lede,.small,.sub,.muted,.signature,.sig,.motto,.eyebrow{color:var(--muted-ink)!important}
+.badge{background:rgba(255,250,240,.92)!important;border-color:var(--gold-bright)!important;color:var(--burgundy)!important}
+button,.btn{background:var(--burgundy)!important;border-color:var(--gold-bright)!important;color:var(--ivory)!important}
+input[type=range]{accent-color:var(--burgundy2)}
+canvas{border:2px solid var(--gold)!important;border-radius:14px;animation:shaderCanvas 6s ease-in-out infinite alternate}
+@keyframes shaderCanvas{from{box-shadow:0 0 0 3px rgba(201,162,39,.25),0 0 26px rgba(201,162,39,.45),0 18px 44px rgba(92,18,32,.28)}to{box-shadow:0 0 0 3px rgba(122,26,46,.28),0 0 44px rgba(122,26,46,.5),0 0 70px rgba(46,139,128,.35),0 18px 44px rgba(92,18,32,.28)}}
+#hud{background:rgba(255,250,240,.93)!important;border:2px solid var(--gold)!important;color:var(--ink)!important;box-shadow:0 0 34px rgba(201,162,39,.55)}
+#hud h1{color:var(--burgundy)!important}#hud .small{color:var(--muted-ink)!important}
+#hud select{background:#fffaf0!important;color:var(--ink)!important;border-color:var(--gold)!important}
+#stream{background:rgba(244,239,228,.94)!important;border-top:2px solid var(--burgundy2)!important;color:var(--burgundy)!important}
+.marble-3d-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:980px;margin:26px auto;padding:14px;font-family:Georgia,serif}
+.marble-3d-links a{min-height:48px;display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--gold);border-radius:999px;background:rgba(255,250,240,.94);color:var(--burgundy)!important;text-decoration:none;box-shadow:0 0 18px rgba(201,162,39,.35)}
+@media(prefers-reduced-motion:reduce){body::before,h1,canvas{animation:none!important}}
+</style>
+<!-- MARBLE-SHADER-3D-END -->
+</head><body>
+<header>
+<div class="kicker">Supratower · Above the Clouds</div>
+<h1>𖤐 Hover-Capsule Island</h1>
+<p class="sub">Mira Vale, Chief Calendar Officer and secretary, keeps the island schedule —<br>
+welcoming guests, coordinating arrivals, and holding the day in order.</p>
+<nav aria-label="Island">
+<a href="../mira-vale/">Meet Mira Vale</a><a href="../secretary/">Secretary</a>
+<a href="../supratower/">Supratower</a><a href="../ozone-shield/">OZONE Shield</a>
+<a href="../hall/">The Hall</a><a href="../integrity/">Integrity Before Judgement</a>
+</nav>
+<figure><img src="theme.jpg" alt="Marble library hall with gold SATAN lettering, columns, and a horned figure in burgundy">
+<figcaption>SATAN · IVORY MARBLE · GOLD · BURGUNDY</figcaption></figure>
+</header>
+<main>
+<section class="panel" aria-labelledby="veil-h">
+<h2 id="veil-h">The Island Veil — Living Light</h2>
+<p>An original animated light-picture, drawn live on your phone: the capsule island
+hovering inside its protective shell, the eclipse eye above it, and rings of
+clear air turning slowly around Mira's office. Drag on the picture to look around it.</p>
+<div class="stage"><span class="badge">LIVE PICTURE · TOUCH TO TURN</span>
+<canvas id="veil" aria-label="Animated picture of the hover-capsule island inside its shell"></canvas></div>
+<div class="controls">
+<label>Clarity of the shell <input id="clarity" type="range" min="0" max="100" value="72"></label>
+<label>Altitude wind <input id="wind" type="range" min="0" max="100" value="38"></label>
+<label>Turning speed <input id="turn" type="range" min="0" max="100" value="42"></label>
+<div class="row"><button id="pulse" type="button">Guarding pulse</button>
+<button id="still" type="button">Hold still</button><button id="resume" type="button">Resume</button></div>
 </div>
+<p class="sub">A picture for the eye only — it measures nothing, tracks no one, and sends nothing.</p>
+</section>
 
-<h3>PENTASENSORY LENS</h3>
-<p style="font-size:13px;line-height:1.55;margin:6px 0">The island receives through five senses. Enable each source on your phone; the capsule, spine, and ozone band answer in real time. Nothing is recorded or sent anywhere — sensing stays on your device.</p>
+<section class="panel" aria-labelledby="mira-h">
+<h2 id="mira-h">Mira Vale at the Island</h2>
+<p id="welcome">“Welcome to the hover-capsule island. I am Mira Vale, secretary of
+D3M13N 𖤐 CAPSULECRAFT. Come through me first, and I will keep your visit in order —
+integrity before judgement.”</p>
 <div class="row">
-<button id="senseSight">Sight · camera light</button>
-<button id="senseSound">Sound · microphone</button>
-<button id="senseTouch">Touch · motion &amp; press</button>
-<button id="senseAir">Air · ozone breath</button>
-<button id="senseTaste">Taste · mineral note</button>
+<button type="button" data-say="Arrivals are received at the island gate. Mira notes the hour, the guest, and the purpose — nothing is rushed, nothing is lost.">Arrivals</button>
+<button type="button" data-say="The island calendar is kept in two books: the public hours anyone may see, and the private hours that stay private. Mira guards the line between them.">Calendar</button>
+<button type="button" data-say="Correspondence for the house is received, sorted, and answered in turn. Write to erik@houstonsataniccouncil.com and Mira will place it on the schedule.">Correspondence</button>
 </div>
-<div id="senseMeters" style="font-size:13px;line-height:1.9;margin-top:8px">
-Sight <span id="mSight">—</span><br>Sound <span id="mSound">—</span><br>
-Touch <span id="mTouch">—</span><br>Air <span id="mAir">—</span><br>Taste <span id="mTaste">—</span>
-</div>
+</section>
 
-<h3>EMULATED LIFE</h3>
-<p style="font-size:13px;line-height:1.55;margin:6px 0">Altitude wind rises as your view climbs the tower. The omni-lens widens your receptive field. Threshold crossings answer through touch.</p>
-<div class="row">
-<button id="windBtn">Altitude wind · off</button>
-<button id="lensBtn">Omni-lens · normal</button>
-</div>
-<label><span>Omni-lens field</span><input id="lensRange" type="range" min="40" max="110" step="1" value="45"><output id="lensOut">45°</output></label>
-<h3>STATE PACKET</h3><div class="row">
-<button id="exportBtn">Export JSON</button><button id="copyBtn">Copy JSON</button>
-</div>
-<pre id="telemetry"></pre>
-</section></div>
+<section class="grid" aria-label="Island essentials">
+<article class="card"><h3>The Capsule</h3><p>A contained island home in the sky — one calm place,
+held whole inside its shell, above the noise of the ground.</p></article>
+<article class="card"><h3>The Shell</h3><p>Three clear layers turn around the island: an outer veil,
+a middle sphere, and an inner guard around Mira's office.</p></article>
+<article class="card"><h3>The Office</h3><p>Mira's desk faces the eclipse eye. From it she keeps
+appointments, arrivals, and letters for the whole house.</p></article>
+<article class="card"><h3>The Five Senses</h3><p>Sight, sound, scent, taste, and touch are
+honoured at the island table — a guest is received whole, never in part.</p></article>
+</section>
 
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-
-// Scale: 1 unit = 10 m. Apex 612m=61.2, roof 540m=54, portal span 48m=4.8
-const S={window:'Sun',spine:1.4,sign:1,traffic:1,bubbleR:42,bubbleGlow:1,stars:1,orbit:false,
- layers:{facade:true,structure:true,office:true,bubble:true,traffic:true}};
-const WIN={x:{name:'x · Gateway',color:0x2b6cff},y:{name:'y · Lucifer',color:0xff2233},
- z:{name:'z · Iblis',color:0x8a2be2},Sun:{name:'Sun · Endo-Sun',color:0xffb84d}};
-const view=document.getElementById('view');
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x04060b);
-scene.fog=new THREE.Fog(0x04060b,90,240);
-const camera=new THREE.PerspectiveCamera(45,1,.1,600);camera.position.set(38,34,58);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.target.set(0,26,0);controls.enableDamping=true;controls.maxPolarAngle=1.58;
-scene.add(new THREE.HemisphereLight(0xdfe8ff,0x140a1e,1.1));
-const sun=new THREE.DirectionalLight(0xffe6bb,2.2);sun.position.set(40,70,30);scene.add(sun);
-const spineLight=new THREE.PointLight(0xff2233,900,90);spineLight.position.set(0,30,4);scene.add(spineLight);
-
-const M={glass:new THREE.MeshStandardMaterial({color:0x16233f,roughness:.25,metalness:.55}),
- steel:new THREE.MeshStandardMaterial({color:0x8b93a5,roughness:.4,metalness:.8}),
- dark:new THREE.MeshStandardMaterial({color:0x0d1018,roughness:.7}),
- gold:new THREE.MeshStandardMaterial({color:0xc9a227,metalness:.85,roughness:.3}),
- crimson:new THREE.MeshBasicMaterial({color:0xff2233}),
- water:new THREE.MeshStandardMaterial({color:0x0a2a44,roughness:.15,metalness:.4}),
- ground:new THREE.MeshStandardMaterial({color:0x10131c,roughness:.95})};
-function mesh(g,m,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o}
-
-// Ground, river, bridge
-const ground=mesh(new THREE.CircleGeometry(90,64),M.ground,0,-.05,0);
-ground.rotation.x=-Math.PI/2;scene.add(ground);
-const river=mesh(new THREE.PlaneGeometry(180,16),M.water,0,0,14);
-river.rotation.x=-Math.PI/2;scene.add(river);
-const trafficG=new THREE.Group();scene.add(trafficG);
-const deck=mesh(new THREE.BoxGeometry(90,.5,5),M.dark,0,3.2,14);trafficG.add(deck);
-const cars=[];
-for(let i=0;i<26;i++){const c=mesh(new THREE.BoxGeometry(1.1,.32,.5),
- new THREE.MeshBasicMaterial({color:i%3?0xffd9a0:0xff4455}),
- -44+Math.random()*88,3.65,14+(i%2?1.2:-1.2));c.userData.v=(i%2?1:-1)*(.14+Math.random()*.12);
- trafficG.add(c);cars.push(c)}
-
-// Tower groups
-const facade=new THREE.Group(),structure=new THREE.Group(),office=new THREE.Group();
-scene.add(facade,structure,office);
-// Portal piers + transfer truss (Levels 12-16 ~ +9.6 units)
-[-2.4,2.4].forEach(x=>{structure.add(mesh(new THREE.BoxGeometry(1.6,12,3.4),M.steel,x,6,0))});
-for(let i=0;i<7;i++){const beam=mesh(new THREE.BoxGeometry(.28,4.6,.28),M.gold,-2.4+i*.8,11,1.55);
- beam.rotation.z=i%2?.7:-.7;structure.add(beam)}
-structure.add(mesh(new THREE.BoxGeometry(6.4,.5,3.8),M.steel,0,13.2,0));
-// Tapered shaft: stacked floor slabs with diagrid
-const floors=54;
-for(let i=0;i<floors;i++){const y=13.6+i*.75,k=1-i/floors*.42;
- const slab=mesh(new THREE.BoxGeometry(5.6*k,.62,4.4*k),M.glass,0,y,0);facade.add(slab);
- if(i%3===0){[-1,1].forEach(s=>{const d=mesh(new THREE.BoxGeometry(.14,2.4,.14),M.steel,
-   s*2.8*k,y+.7,2.2*k);d.rotation.z=s*.5;structure.add(d)})}
- if(i%4===1){const lit=mesh(new THREE.PlaneGeometry(4.6*k,.3),
-   new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.5}),0,y,2.21*k);
-   facade.add(lit)}}
-// Crimson spine
-const spine=mesh(new THREE.BoxGeometry(.34,42,.18),M.crimson,0,33,2.05);facade.add(spine);
-// Sign band Level 62 (+26.4) + Mira office Level 63
-const sign=mesh(new THREE.BoxGeometry(7.4,1.5,.3),
- new THREE.MeshBasicMaterial({color:0x2a0a12}),0,26.4,2.5);facade.add(sign);
-const signGlow=mesh(new THREE.PlaneGeometry(7,.9),
- new THREE.MeshBasicMaterial({color:0xffb84d,transparent:true,opacity:.85}),0,26.4,2.67);
-facade.add(signGlow);
-const officeBox=mesh(new THREE.BoxGeometry(4.6,1.7,3.4),
- new THREE.MeshStandardMaterial({color:0x3a2a10,emissive:0xc9a227,emissiveIntensity:.55,
- transparent:true,opacity:.92}),0,27.9,0);office.add(officeBox);
-const seal=mesh(new THREE.TorusGeometry(.55,.06,10,48),M.gold,0,27.9,1.78);office.add(seal);
-// Helipad Level 125 roof (54) + spire to 61.2
-const pad=mesh(new THREE.CylinderGeometry(2.6,2.6,.35,40),M.dark,0,54.2,0);structure.add(pad);
-const padRing=mesh(new THREE.TorusGeometry(2.1,.07,8,48),
- new THREE.MeshBasicMaterial({color:0xffb84d}),0,54.42,0);
-padRing.rotation.x=Math.PI/2;structure.add(padRing);
-const heli=new THREE.Group();
-heli.add(mesh(new THREE.SphereGeometry(.55,16,12),M.dark));
-const rotor=mesh(new THREE.BoxGeometry(3.4,.05,.22),M.steel,0,.62,0);heli.add(rotor);
-heli.add(mesh(new THREE.BoxGeometry(1.7,.16,.16),M.dark,-1.25,.1,0));
-scene.add(heli);
-for(let i=0;i<9;i++){const y=54.6+i*.78,r=1.15*(1-i/10);
- const seg=mesh(new THREE.CylinderGeometry(r*.82,r,.78,8,1,true),
-  new THREE.MeshStandardMaterial({color:0x8b93a5,wireframe:true}),0,y,0);structure.add(seg)}
-const beacon=mesh(new THREE.SphereGeometry(.32,16,12),
- new THREE.MeshBasicMaterial({color:0xff2233}),0,61.2,0);scene.add(beacon);
-
-// Universe bubble: fresnel shell + stars + window rings
-const bubbleMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
- side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
- uniforms:{uTime:{value:0},uColor:{value:new THREE.Color(WIN.Sun.color)},uGlow:{value:1}},
- vertexShader:`varying vec3 vN;varying vec3 vV;varying vec3 vP;
-  void main(){vP=position;vec4 wp=modelMatrix*vec4(position,1.);
-  vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-wp.xyz);
-  gl_Position=projectionMatrix*viewMatrix*wp;}`,
- fragmentShader:`uniform float uTime,uGlow;uniform vec3 uColor;
-  varying vec3 vN;varying vec3 vV;varying vec3 vP;
-  void main(){float fres=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.6);
-  float lat=sin(atan(vP.y,length(vP.xz))*24.+uTime*.4)*.5+.5;
-  float lon=sin(atan(vP.x,vP.z)*36.-uTime*.25)*.5+.5;
-  float grid=smoothstep(.96,1.,max(lat,lon))*.35;
-  vec3 col=uColor*(fres*1.6+grid)*uGlow;
-  gl_FragColor=vec4(col,clamp(fres*.85+grid,.03,.95));}`});
-const bubble=mesh(new THREE.SphereGeometry(1,64,48),bubbleMat,0,28,0);
-bubble.scale.setScalar(S.bubbleR);scene.add(bubble);
-const starGeo=new THREE.BufferGeometry(),sp=[];
-for(let i=0;i<2600;i++){const v=new THREE.Vector3().randomDirection()
- .multiplyScalar(95+Math.random()*70);sp.push(v.x,v.y+28,v.z)}
-starGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
-const stars=new THREE.Points(starGeo,new THREE.PointsMaterial(
- {color:0xffffff,size:.55,transparent:true,opacity:.9}));scene.add(stars);
-const winRings={};
-Object.entries(WIN).forEach(([k,w],i)=>{
- const r=mesh(new THREE.TorusGeometry(30+i*3.4,.09,8,180),
-  new THREE.MeshBasicMaterial({color:w.color,transparent:true,opacity:k==='Sun'?.95:.3}),0,28,0);
- r.rotation.set(i*.62,i*1.05,0);scene.add(r);winRings[k]=r});
-
-
-// Floating island: terrain disc, rock underside, falls, ozone capsule mesh
-const island=new THREE.Group();scene.add(island);
-const isleTop=mesh(new THREE.CylinderGeometry(17,13.5,2.2,48),
- new THREE.MeshStandardMaterial({color:0x1d2b1e,roughness:.9}),0,-1.2,6);island.add(isleTop);
-const isleRock=mesh(new THREE.ConeGeometry(13.5,15,48),
- new THREE.MeshStandardMaterial({color:0x2a2118,roughness:1,flatShading:true}),0,-9.8,6);
-isleRock.rotation.x=Math.PI;island.add(isleRock);
-const isleRim=mesh(new THREE.TorusGeometry(17,.22,10,90),
- new THREE.MeshBasicMaterial({color:0xc9a227}),0,-.15,6);
-isleRim.rotation.x=Math.PI/2;island.add(isleRim);
-for(let i=0;i<70;i++){const a=Math.random()*6.28,r=6+Math.random()*10;
- const tree=mesh(new THREE.ConeGeometry(.32,1.5,7),
-  new THREE.MeshStandardMaterial({color:0x1f4d2a,roughness:.9}),
-  Math.cos(a)*r,.7,6+Math.sin(a)*r*.7);island.add(tree)}
-const falls=[];
-for(let i=0;i<5;i++){const a=i/5*6.28+.5;
- const fall=mesh(new THREE.PlaneGeometry(.8,13),
-  new THREE.MeshBasicMaterial({color:0x7fd4ff,transparent:true,opacity:.4,side:THREE.DoubleSide}),
-  Math.cos(a)*15.5,-7,6+Math.sin(a)*11);fall.rotation.y=-a;island.add(fall);falls.push(fall)}
-// Ozone layer band + capsule mesh shell
-const ozoneBand=mesh(new THREE.TorusGeometry(58,3.2,18,120),
- new THREE.MeshBasicMaterial({color:0x3fa9ff,transparent:true,opacity:.16}),0,28,0);
-ozoneBand.rotation.x=Math.PI/2.25;scene.add(ozoneBand);
-const capsuleMesh=mesh(new THREE.SphereGeometry(1,36,24),
- new THREE.MeshBasicMaterial({color:0x66c7ff,wireframe:true,transparent:true,opacity:.14}),0,28,0);
-scene.add(capsuleMesh);
-const capsuleMesh2=mesh(new THREE.SphereGeometry(1,18,12),
- new THREE.MeshBasicMaterial({color:0xc9a227,wireframe:true,transparent:true,opacity:.1}),0,28,0);
-scene.add(capsuleMesh2);
-// cloud sea far below
-for(let i=0;i<46;i++){const a=Math.random()*6.28,r=24+Math.random()*55;
- const cloud=mesh(new THREE.SphereGeometry(3+Math.random()*5,14,10),
-  new THREE.MeshStandardMaterial({color:0xdfe9f5,transparent:true,opacity:.5,roughness:1}),
-  Math.cos(a)*r,-26-Math.random()*7,Math.sin(a)*r);
- cloud.scale.y=.32;scene.add(cloud)}
-
-// UI
-const $=id=>document.getElementById(id);
-function btnRow(el,items,fn,active){items.forEach(v=>{const b=document.createElement('button');
- b.textContent=typeof v==='string'?v:v[1];const val=typeof v==='string'?v:v[0];
- if(val===active)b.classList.add('on');
- b.onclick=()=>{[...el.children].forEach(x=>x.classList.remove('on'));
- b.classList.add('on');fn(val)};el.appendChild(b)})}
-btnRow($('windows'),Object.entries(WIN).map(([k,w])=>[k,w.name]),v=>{S.window=v;
- bubbleMat.uniforms.uColor.value.set(WIN[v].color);
- Object.entries(winRings).forEach(([k,r])=>r.material.opacity=k===v?.95:.3)},'Sun');
-Object.keys(S.layers).forEach(k=>{const b=document.createElement('button');
- b.textContent=k;b.classList.add('on');
- b.onclick=()=>{S.layers[k]=!S.layers[k];b.classList.toggle('on',S.layers[k]);
-  ({facade,structure,office,bubble,traffic:trafficG})[k].visible=S.layers[k]};
- $('layers').appendChild(b)});
-function slider(el,label,min,max,step,get,set){const l=document.createElement('label');
- l.innerHTML=`<span>${label}</span>`;const i=document.createElement('input');
- i.type='range';i.min=min;i.max=max;i.step=step;i.value=get();
- const o=document.createElement('output');o.textContent=(+i.value).toFixed(1);
- i.oninput=()=>{set(+i.value);o.textContent=(+i.value).toFixed(1)};
- l.append(i,o);el.appendChild(l)}
-slider($('building'),'Crimson spine',0,3,.05,()=>S.spine,v=>S.spine=v);
-slider($('building'),'Sign glow',0,2,.05,()=>S.sign,v=>S.sign=v);
-slider($('building'),'Bridge traffic',0,3,.05,()=>S.traffic,v=>S.traffic=v);
-slider($('bubbleCtl'),'Bubble radius',24,70,.5,()=>S.bubbleR,v=>S.bubbleR=v);
-slider($('bubbleCtl'),'Bubble glow',0,2.5,.05,()=>S.bubbleGlow,v=>S.bubbleGlow=v);
-slider($('bubbleCtl'),'Star field',0,1,.05,()=>S.stars,v=>S.stars=v);
-document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{
- const c=b.dataset.cam;
- if(c==='full'){camera.position.set(38,34,58);controls.target.set(0,26,0)}
- if(c==='portal'){camera.position.set(14,7,26);controls.target.set(0,8,4)}
- if(c==='office'){camera.position.set(11,29,15);controls.target.set(0,27.9,0)}
- if(c==='helipad'){camera.position.set(15,58,19);controls.target.set(0,55,0)}
- if(c==='orbit'){S.orbit=!S.orbit;b.classList.toggle('on',S.orbit)}});
-function packet(){return{schema:'supratower.bubble.v1',
- timestamp_utc:new Date().toISOString(),building:'S𖤐S Supratower',
- dimensions_m:{apex:612,roof:540,portal_span:48,sign_band_level:62,
-  secretary_office_level:63,helipad_level:125},
- universe_window:S.window,bubble:{radius_m:S.bubbleR*10,glow:S.bubbleGlow,sealed:true},
- layers:S.layers,note:'Concept emulator; not stamped engineering.'}}
-$('exportBtn').onclick=()=>{const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify(packet(),null,2)],
- {type:'application/json'}));a.download='supratower-bubble.json';a.click()};
-$('copyBtn').onclick=()=>navigator.clipboard?.writeText(JSON.stringify(packet(),null,2));
-
-
-// Pentasensory receptive lens — on-device only, nothing recorded or sent
-const SENSE={sight:0,sound:0,touch:0,air:.5,taste:.3};
-const bar=v=>'█'.repeat(Math.round(v*14))+'░'.repeat(14-Math.round(v*14));
-function senseHud(){const m={Sight:SENSE.sight,Sound:SENSE.sound,Touch:SENSE.touch,Air:SENSE.air,Taste:SENSE.taste};
- for(const k in m){const el=document.getElementById('m'+k);if(el)el.textContent=bar(m[k])}}
-setInterval(senseHud,200);
-document.getElementById('senseSight').onclick=async e=>{
- try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-  const v=document.createElement('video');v.srcObject=stream;v.muted=true;await v.play();
-  const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');
-  e.target.classList.add('on');e.target.textContent='Sight · receiving';
-  setInterval(()=>{x.drawImage(v,0,0,16,16);const d=x.getImageData(0,0,16,16).data;
-   let sum=0;for(let i=0;i<d.length;i+=4)sum+=(d[i]+d[i+1]+d[i+2])/3;
-   SENSE.sight=Math.min(1,sum/(16*16)/255*1.6)},250);
- }catch(_){e.target.textContent='Sight · permission denied'}};
-document.getElementById('senseSound').onclick=async e=>{
- try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  const ctx=new AudioContext(),src=ctx.createMediaStreamSource(stream),
-   an=ctx.createAnalyser();an.fftSize=256;src.connect(an);
-  const data=new Uint8Array(an.frequencyBinCount);
-  e.target.classList.add('on');e.target.textContent='Sound · receiving';
-  setInterval(()=>{an.getByteFrequencyData(data);
-   SENSE.sound=Math.min(1,data.reduce((a,b)=>a+b,0)/data.length/110)},120);
- }catch(_){e.target.textContent='Sound · permission denied'}};
-document.getElementById('senseTouch').onclick=async e=>{
- if(window.DeviceOrientationEvent?.requestPermission)
-  await DeviceOrientationEvent.requestPermission().catch(()=>{});
- e.target.classList.add('on');e.target.textContent='Touch · receiving';
- addEventListener('deviceorientation',ev=>{
-  SENSE.touch=Math.min(1,(Math.abs(ev.beta||0)+Math.abs(ev.gamma||0))/120)});
- addEventListener('pointerdown',()=>{SENSE.touch=1;
-  if(navigator.vibrate)navigator.vibrate(18)});
- addEventListener('pointerup',()=>setTimeout(()=>SENSE.touch*=.4,300))};
-document.getElementById('senseAir').onclick=e=>{
- e.target.classList.toggle('on');
- const on=e.target.classList.contains('on');
- e.target.textContent=on?'Air · breathing with you':'Air · ozone breath';
- if(on){const t0=Date.now();e._iv=setInterval(()=>{
-  SENSE.air=.5+.5*Math.sin((Date.now()-t0)/2400)},150)}
- else{clearInterval(e._iv);SENSE.air=.5}};
-document.getElementById('senseTaste').onclick=e=>{
- e.target.classList.toggle('on');
- const notes=['iron rain','ozone sharp','river mineral','gold dust','pine resin'];
- let i=0;const on=e.target.classList.contains('on');
- if(on){e._iv=setInterval(()=>{SENSE.taste=.25+.7*Math.random();
-   e.textContent='Taste · '+notes[i++%notes.length]},2600)}
- else{clearInterval(e._iv);e.textContent='Taste · mineral note';SENSE.taste=.3}};
-// Senses drive the island: sight->capsule glow, sound->spine, touch->bob,
-// air->ozone band, taste->sign warmth. Applied in animate via window hook.
-window.__sense=SENSE;
-
-
-// Emulated life: altitude wind audio, omni-lens field, threshold touch
-let windCtx=null,windOsc=null,windGain=null,windFilter=null;
-document.getElementById('windBtn').onclick=e=>{
- if(!windCtx){windCtx=new AudioContext();
-  windOsc=windCtx.createOscillator();windOsc.type='sawtooth';
-  windFilter=windCtx.createBiquadFilter();windFilter.type='bandpass';
-  windFilter.Q.value=6;windGain=windCtx.createGain();windGain.gain.value=0;
-  windOsc.connect(windFilter).connect(windGain).connect(windCtx.destination);
-  windOsc.start()}
- const on=e.target.classList.toggle('on');
- e.target.textContent='Altitude wind · '+(on?'on':'off');
- windGain.gain.linearRampToValueAtTime(on?.045:0,windCtx.currentTime+.6);
- if(on&&navigator.vibrate)navigator.vibrate([30,60,30])};
-const lensRange=document.getElementById('lensRange');
-lensRange.oninput=()=>{camera.fov=+lensRange.value;camera.updateProjectionMatrix();
- document.getElementById('lensOut').textContent=lensRange.value+'°'};
-document.getElementById('lensBtn').onclick=e=>{
- const wide=camera.fov<90;camera.fov=wide?100:45;lensRange.value=camera.fov;
- camera.updateProjectionMatrix();
- document.getElementById('lensOut').textContent=camera.fov+'°';
- e.target.classList.toggle('on',wide);
- e.target.textContent='Omni-lens · '+(wide?'wide':'normal');
- if(navigator.vibrate)navigator.vibrate(wide?[20,40,60]:40)};
-setInterval(()=>{if(windCtx&&windGain.gain.value>0){
- const alt=Math.max(0,Math.min(1,camera.position.y/62));
- windOsc.frequency.value=55+alt*220;
- windFilter.frequency.value=300+alt*1400}},200);
-
-function resize(){const w=view.clientWidth,h=view.clientHeight;
- renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();
-const clock=new THREE.Clock();let hudT=0;
-function animate(){requestAnimationFrame(animate);
- const t=clock.getElapsedTime();
- bubble.scale.setScalar(S.bubbleR*(1+Math.sin(t*.8)*.006));
- bubbleMat.uniforms.uTime.value=t;
- bubbleMat.uniforms.uGlow.value=S.bubbleGlow*(.55+window.__sense.sight*.9);
- stars.material.opacity=S.stars*.9;stars.rotation.y=t*.004;
- Object.values(winRings).forEach((r,i)=>{r.rotation.z=t*(.03+i*.012)});
- spine.material.color.setHSL(.985,1,.32+.2*S.spine*(.7+.3*Math.sin(t*3)));
- spineLight.intensity=650*S.spine*(.75+.25*Math.sin(t*3))*(1+window.__sense.sound*1.6);
- signGlow.material.opacity=.25+.45*S.sign*(.5+window.__sense.taste);
- seal.rotation.z=t*.6;
- beacon.material.color.setHSL(0,1,.25+.35*Math.abs(Math.sin(t*2.4)));
- const ha=t*.32;heli.position.set(Math.cos(ha)*9,57.5+Math.sin(t*1.3)*.7,Math.sin(ha)*9);
- heli.rotation.y=-ha;rotor.rotation.y=t*28;
- cars.forEach(c=>{c.position.x+=c.userData.v*S.traffic;
-  if(c.position.x>46)c.position.x=-46;if(c.position.x<-46)c.position.x=46});
- island.position.y=Math.sin(t*.45)*.55+window.__sense.touch*.8;
- island.rotation.y=Math.sin(t*.05)*.03;
- capsuleMesh.scale.setScalar(S.bubbleR*1.02);
- capsuleMesh2.scale.setScalar(S.bubbleR*1.09);
- capsuleMesh.rotation.y=t*.05;capsuleMesh.rotation.x=t*.021;
- capsuleMesh2.rotation.y=-t*.034;
- ozoneBand.material.opacity=.06+.22*window.__sense.air*S.bubbleGlow;
- falls.forEach((f,i)=>{f.material.opacity=.28+.18*Math.sin(t*2.2+i*1.7)});
- controls.autoRotate=S.orbit;controls.autoRotateSpeed=.7;controls.update();
- if(t-hudT>.3){hudT=t;
-  $('hud').innerHTML=`Apex 612 m · Roof 540 m<br>Portal span 48 m · Mira Level 63<br>`+
-   `Window ${WIN[S.window].name} · Capsule ${Math.round(S.bubbleR*10)} m · Ozone layer`;
-  $('telemetry').textContent=JSON.stringify(packet(),null,2)}
- renderer.render(scene,camera)}
-animate();
-</script></body></html>
+<section class="panel" aria-labelledby="music-h">
+<h2 id="music-h">𖤐 IN SATANA CONFIDIMUS — Death Metal Loop</h2>
+<p>Death metal, as preferred: original distorted riff and blast-beat drums. Tap play; tap pause any time.</p>
+<audio controls loop preload="none" src="../music/death-metal-loop.mp3"></audio>
+</section>
+</main>
+<footer>
+<p class="sig">ERIK IVAN RIVERA AKA “S𖤐S” · DBA D3M13N 𖤐 CAPSULECRAFT™</p>
+<p>IN SATANA CONFIDIMUS · INTEGRITY BEFORE JUDGEMENT<br>
+<a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p>
+</footer>
+<script>
+(function(){
+"use strict";
+var say=document.querySelectorAll("[data-say]"),welcome=document.getElementById("welcome");
+say.forEach(function(b){b.addEventListener("click",function(){welcome.textContent="“"+b.getAttribute("data-say")+"”";});});
+var cv=document.getElementById("veil"),gl=cv.getContext("webgl",{antialias:true});
+var clarity=document.getElementById("clarity"),wind=document.getElementById("wind"),turn=document.getElementById("turn");
+var pulseAt=-10,held=false,yaw=0,drag=null;
+document.getElementById("pulse").addEventListener("click",function(){pulseAt=performance.now()/1000;});
+document.getElementById("still").addEventListener("click",function(){held=true;});
+document.getElementById("resume").addEventListener("click",function(){held=false;});
+cv.addEventListener("pointerdown",function(e){drag={x:e.clientX,yaw:yaw};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",function(e){if(drag)yaw=drag.yaw+(e.clientX-drag.x)*0.008;});
+cv.addEventListener("pointerup",function(){drag=null;});
+if(!gl){cv.outerHTML='<img src="theme.jpg" alt="Marble library hall" style="width:100%;display:block">';return;}
+/* Original fragment picture, written for this island. */
+var vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+var fs=[
+"precision highp float;",
+"uniform vec2 R;uniform float T,CL,WI,YA,PU;",
+"float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}",
+"float noise(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);",
+" return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
+"void main(){",
+" vec2 uv=(2.*gl_FragCoord.xy-R)/min(R.x,R.y);",
+" float t=T*(0.25+0.75*WI);",
+" vec3 ivory=vec3(0.957,0.937,0.894),gold=vec3(0.788,0.635,0.153),",
+"      burg=vec3(0.361,0.071,0.125),deep=vec3(0.09,0.05,0.11),teal=vec3(0.1,0.55,0.52);",
+" vec3 col=mix(deep,burg*0.85,clamp(uv.y*0.5+0.55,0.,1.));",
+" col=mix(col,ivory*0.55,pow(clamp(1.-abs(uv.y+0.15),0.,1.),3.)*0.35);",
+" float stars=step(0.998,hash(floor(uv*90.)))*(0.5+0.5*sin(T*2.+hash(floor(uv*90.))*40.));",
+" col+=ivory*stars*0.7;",
+" vec2 c=vec2(sin(YA)*0.08,0.08); vec2 q=uv-c;",
+" float shell=length(q*vec2(1.,1.12));",
+" for(int i=0;i<3;i++){float r=0.86-float(i)*0.13;",
+"   float ring=smoothstep(0.012,0.,abs(shell-r));",
+"   float dash=0.55+0.45*sin(atan(q.y,q.x)*24.-t*(2.+float(i)));",
+"   col+=mix(teal,gold,float(i)/2.)*ring*dash*(0.35+0.65*CL);}",
+" float veil=noise(q*4.+vec2(t*0.35,-t*0.2))*noise(q*9.-vec2(t*0.2,0.));",
+" col+=teal*veil*smoothstep(0.9,0.35,shell)*0.35*CL;",
+" float pulse=smoothstep(0.05,0.,abs(shell-fract(PU)*0.95))*step(0.,PU)*step(PU,1.);",
+" col+=gold*pulse*1.4;",
+" vec2 e=uv-vec2(sin(YA)*0.05,0.52); float ed=length(e);",
+" col+=gold*smoothstep(0.30,0.16,ed)*0.55;",
+" col=mix(col,vec3(0.02),smoothstep(0.155,0.145,ed));",
+" col+=gold*smoothstep(0.02,0.,abs(ed-0.165))*1.2;",
+" float eye=smoothstep(0.055,0.02,length(e*vec2(1.,2.6)));",
+" col+=burg*eye*1.3+ivory*smoothstep(0.018,0.008,length(e))*0.9;",
+" vec2 isl=uv-vec2(sin(YA)*0.06,-0.28+0.02*sin(T*0.7));",
+" float rock=smoothstep(0.02,-0.02,isl.y+0.55*abs(isl.x)-0.10+0.05*noise(isl*7.));",
+" rock*=smoothstep(0.62,0.55,abs(isl.x));",
+" col=mix(col,mix(burg*0.7,deep,clamp(-isl.y*2.2,0.,1.)),rock);",
+" float deck=smoothstep(0.015,0.,abs(isl.y-0.10))*smoothstep(0.60,0.52,abs(isl.x));",
+" col+=gold*deck*1.1;",
+" float tower=smoothstep(0.012,0.,abs(isl.x))*smoothstep(0.42,0.10,isl.y)*step(0.10,isl.y);",
+" col+=gold*tower;",
+" float win=smoothstep(0.035,0.02,length(isl-vec2(0.,0.30)));",
+" col+=ivory*win*(0.8+0.2*sin(T*3.));",
+" float sea=noise(vec2(uv.x*7.+t*1.4,uv.y*26.));",
+" col+=mix(teal,gold,0.4)*sea*smoothstep(-0.55,-0.95,uv.y)*0.30;",
+" col*=1.-0.28*dot(uv,uv);",
+" gl_FragColor=vec4(col,1.);}"
+].join("\n");
+function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+var prog=gl.createProgram();
+gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
+gl.linkProgram(prog);gl.useProgram(prog);
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+var loc=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+var U={};["R","T","CL","WI","YA","PU"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n);});
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var start=performance.now()/1000,frozen=0;
+function frame(){
+ var now=performance.now()/1000,elapsed=held?frozen:(now-start);
+ if(!held)frozen=elapsed;
+ var dpr=Math.min(window.devicePixelRatio||1,2);
+ var w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
+ var speed=turn.value/100;
+ gl.uniform2f(U.R,w,h);
+ gl.uniform1f(U.T,reduced?4:elapsed*(0.3+speed*1.4));
+ gl.uniform1f(U.CL,clarity.value/100);
+ gl.uniform1f(U.WI,wind.value/100);
+ gl.uniform1f(U.YA,yaw+(reduced?0:elapsed*0.05*speed));
+ var pu=(now-pulseAt)/1.6;gl.uniform1f(U.PU,pu<1?pu:-1);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script><!-- MARBLE-3D-LINKS-START -->
+<nav class="marble-3d-links" aria-label="3D projects">
+<a href="https://supranode00.github.io/exosphere-os/earth-grid/">Earth Grid</a>
+<a href="https://supranode00.github.io/exosphere-os/ozone-shield/">OZONE Shield</a>
+<a href="https://supranode00.github.io/exosphere-os/projection-tunnel/">Projection Tunnel</a>
+<a href="https://supranode00.github.io/exosphere-os/supratower-island/">Hover-Capsule Island</a>
+<a href="https://supranode00.github.io/exosphere-os/hall/">The Hall</a>
+</nav>
+<!-- MARBLE-3D-LINKS-END -->
+</body></html>
