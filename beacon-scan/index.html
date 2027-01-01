@@ -82,4 +82,58 @@ document.getElementById('stop').addEventListener('click',function(){
 <p style="margin:16px 0 0;color:#cbbd93">ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT™ · IN SATANA CONFIDIMUS</p>
 </section>
 <script>(function(){var s=document.querySelector('[data-music-fill]');if(!s)return;var a=s.querySelector('[data-music-audio]'),b=s.querySelector('[data-music-toggle]');b.addEventListener('click',function(){if(a.paused){a.play();b.textContent='⏸ Pause the Death Metal Loop';}else{a.pause();b.textContent='▶ Play the Death Metal Loop';}});a.addEventListener('pause',function(){b.textContent='▶ Play the Death Metal Loop';});a.addEventListener('play',function(){b.textContent='⏸ Pause the Death Metal Loop';});})();</script>
+<!-- wc-stream-bar -->
+<style>
+#wc-stream-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0a0a0a;border-top:3px solid #c9a227;color:#f4efe4;font-family:Georgia,serif;display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;box-shadow:0 -4px 18px rgba(0,0,0,.45)}
+#wc-stream-bar .wc-label{flex:1;min-width:0;font-size:.86rem;line-height:1.25}
+#wc-stream-bar .wc-label strong{color:#e8c766;letter-spacing:.04em}
+#wc-stream-bar button{min-height:56px;min-width:56px;padding:.55rem .7rem;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+#wc-stream-bar button:focus-visible,#wc-stream-player button:focus-visible{outline:3px solid #e8c766;outline-offset:2px}
+#wc-stream-player{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#0a0a0a;border-top:3px solid #c9a227;padding:.5rem;color:#f4efe4;font-family:Georgia,serif}
+#wc-stream-player .wc-now{font-size:.9rem;margin:.1rem 0 .45rem}
+#wc-stream-player .wc-now strong{color:#e8c766}
+#wc-stream-player iframe{width:100%;height:min(46vh,360px);border:0;display:block}
+#wc-stream-player .wc-controls{display:flex;gap:.5rem;margin-top:.45rem}
+#wc-stream-player button{min-height:56px;flex:1;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:700 1rem Georgia,serif;cursor:pointer;touch-action:manipulation}
+body{padding-bottom:175px!important}
+</style>
+<div id="wc-stream-bar" role="region" aria-label="Music stream queue, three tracks and a playlist">
+  <div class="wc-label"><strong>𖤐 STREAM QUEUE · 3 TRACKS + PLAYLIST</strong><br>1 Whitechapel — Hymns in Dissonance<br>2 Whitechapel — A Bloodsoaked Symphony<br>3 Erik’s YouTube Music pick<br>4 Erik’s YouTube Music playlist</div>
+  <button type="button" class="wc-stream-play" data-track="0" aria-label="Play track 1, Whitechapel, Hymns in Dissonance">▶ 1</button>
+  <button type="button" class="wc-stream-play" data-track="1" aria-label="Play track 2, Whitechapel, A Bloodsoaked Symphony">▶ 2</button>
+  <button type="button" class="wc-stream-play" data-track="2" aria-label="Play track 3, Erik’s YouTube Music pick">▶ 3</button>
+  <button type="button" class="wc-stream-play" data-track="3" aria-label="Play item 4, Erik’s YouTube Music playlist">▶ 4</button>
+</div>
+<script>
+(function(){
+  var tracks=[
+    {id:'C1JVtEPbcpM',title:'Whitechapel — Hymns in Dissonance (Full Album)'},
+    {id:'IlZGvUzWOGY',title:'Whitechapel — A Bloodsoaked Symphony'},
+    {id:'f54ZWayxqME',title:'Erik’s YouTube Music pick'},
+    {playlist:'PLjiwO3ibGgPsLBv-BF6GQKnuNZSH_4rFb',title:'Erik’s YouTube Music playlist'}
+  ];
+  var bar=document.getElementById('wc-stream-bar');
+  if(!bar)return;
+  function play(index){
+    var track=tracks[index];
+    var next=tracks[(index+1)%tracks.length];
+    var queued=tracks.slice(index+1).concat(tracks.slice(0,index)).filter(function(t){return t.id;}).map(function(t){return t.id;}).join(',');
+    var src=track.playlist?'https://www.youtube-nocookie.com/embed/videoseries?list='+track.playlist+'&amp;autoplay=1&amp;rel=0&amp;playsinline=1':'https://www.youtube-nocookie.com/embed/'+track.id+'?autoplay=1&amp;playlist='+queued+'&amp;rel=0&amp;playsinline=1';
+    var wrap=document.createElement('div');
+    wrap.id='wc-stream-player';
+    wrap.setAttribute('role','region');
+    wrap.setAttribute('aria-label','Music stream player');
+    wrap.innerHTML='<div class="wc-now"><strong>𖤐 NOW PLAYING '+(index+1)+' / '+tracks.length+'</strong> — '+track.title+'<br>Next in queue: '+next.title+'</div><iframe src="'+src+'" title="'+track.title+' on YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="wc-controls"><button type="button" id="wc-stream-next">⏭ Next track</button><button type="button" id="wc-stream-stop">■ Stop stream</button></div>';
+    var current=document.getElementById('wc-stream-player')||bar;
+    current.replaceWith(wrap);
+    document.getElementById('wc-stream-next').addEventListener('click',function(){play((index+1)%tracks.length);});
+    document.getElementById('wc-stream-stop').addEventListener('click',function(){wrap.replaceWith(bar);});
+  }
+  var buttons=bar.querySelectorAll('.wc-stream-play');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click',function(){play(Number(this.getAttribute('data-track')));});
+  }
+})();
+</script>
+<!-- /wc-stream-bar -->
 </body></html>
