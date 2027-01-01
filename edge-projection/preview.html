@@ -354,6 +354,39 @@ function drawOmni(){
     octx.fillStyle='#ffd778';octx.font='bold 14px Georgia';
     octx.fillText('⚑ STAKE — ANCHORED ORIGIN',sx+12,sy+22);
   }
+  // duplicated radius sweep + 2D grid, anchored detached at the stake:
+  // the grid stays fixated; your position walks upon it.
+  if(stake){
+    var gx=cx+stake.x*R, gy=cy;
+    for(var gri=1;gri<=4;gri++){
+      octx.beginPath();octx.arc(gx,gy,R*gri/4,0,Math.PI*2);
+      octx.strokeStyle='rgba(255,215,120,'+(0.16+0.1*gri)+')';
+      octx.lineWidth=1.5;octx.stroke();
+      octx.fillStyle='rgba(255,215,120,0.9)';octx.font='bold 12px Georgia';
+      octx.fillText((GRID_FEET*gri/4).toFixed(1)+' ft',gx+R*gri/4+4,gy-6);
+    }
+    for(var gsj=0;gsj<12;gsj++){
+      var ga2=gsj*Math.PI/6;
+      octx.beginPath();octx.moveTo(gx,gy);
+      octx.lineTo(gx+R*Math.cos(ga2),gy+R*Math.sin(ga2));
+      octx.strokeStyle='rgba(255,215,120,0.18)';octx.lineWidth=1;octx.stroke();
+    }
+    // radius sweep rotating around the anchored stake grid
+    var sweepA=state.held?0.6:(state.t/1400)%(Math.PI*2);
+    octx.beginPath();octx.moveTo(gx,gy);
+    octx.lineTo(gx+R*Math.cos(sweepA),gy+R*Math.sin(sweepA));
+    octx.strokeStyle='rgba(0,255,204,0.9)';octx.lineWidth=3;octx.stroke();
+    octx.beginPath();octx.moveTo(gx,gy);
+    octx.arc(gx,gy,R,sweepA-0.5,sweepA);octx.closePath();
+    octx.fillStyle='rgba(0,255,204,0.10)';octx.fill();
+    octx.fillStyle='#00ffcc';octx.font='bold 13px Georgia';
+    octx.fillText('RADIUS SWEEP — ANCHORED GRID',gx+12,gy+R+22);
+    // your walked position plotted on the fixated stake grid
+    var relX=(px-gx)/200*GRID_FEET, relY=(gy-py)/200*GRID_FEET;
+    octx.fillStyle='#ffffff';octx.font='bold 13px Georgia';
+    octx.fillText('YOU ON STAKE GRID: x '+relX.toFixed(1)+' ft · y '+
+      relY.toFixed(1)+' ft',px+14,py+22);
+  }
   // antenna hardwiring virtual extensions from stake or device origin
   var ax=stake?cx+stake.x*R:cx, ay=cy;
   var mastTop=ay-120;
@@ -579,7 +612,7 @@ stakeDrop.addEventListener('click',function(){
   var xyz=presenceXYZ();
   stake={x:xyz[0],z:xyz[2],theta:presence.theta,phi:presence.phi,r:presence.r};
   stakeDrop.disabled=true; stakeLift.disabled=false;
-  stakeStatus.textContent='Stake dropped and anchored at ground level: '+
+  stakeStatus.textContent='Stake dropped: radius sweep and 2D grid duplicated and anchored detached at ground level: '+
     (Math.hypot(stake.x,stake.z)*GRID_FEET).toFixed(1)+' ft from your device origin · '+
     gridAddress()+'. Metrics now anchor to the stake — keep walking; '+
     'the anchored origin stays fixated where you left it.';
