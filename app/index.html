@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505"><title>D3M13N 𖤐 CAPSULECRAFT — Projects</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0;background:#050505;color:#f5efe2;font-family:Georgia,serif;padding:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+h1{text-align:center;font-size:26px;color:#e8c766} .sub{text-align:center;color:#cbbf9f}
+img.logo{display:block;width:160px;height:160px;object-fit:cover;border-radius:50%;margin:8px auto;border:2px solid #6b1420}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+a.card{display:flex;align-items:center;min-height:64px;padding:14px;border:1px solid #6b1420;background:#12060a;color:#f5efe2;text-decoration:none;font-size:16px;border-radius:10px}
+button{min-height:56px;width:100%;font-size:17px;background:#6b1420;color:#fff;border:1px solid #e8c766;border-radius:10px}
+footer{text-align:center;color:#cbbf9f;margin-top:24px;line-height:1.6;font-size:14px}</style></head><body>
+<img class="logo" src="icon-512.png" alt="D3M13N CAPSULECRAFT emblem">
+<h1>D3M13N 𖤐 CAPSULECRAFT™</h1><div class="sub">All my projects · IN SATANA CONFIDIMUS</div>
+<p><button id="install" hidden>Install app on this phone</button></p>
+<div class="grid"><a class="card" href="https://d3m13ncapsulecraft.houstonsataniccouncil.com/">Introduction Site</a>
+<a class="card" href="https://houstonsataniccouncil.com">Houston Satanic Council</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/integrity/">INTEGRITY BEFORE JUDGEMENT</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/erik/">Erik Ivan Rivera</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/showcase/">Showcase</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/hall/">The Hall</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/trademark/">Trademark Sigil</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/one/">O.N.E. Occult Neurological Experts</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/ozone-shield/">OZONE Shield</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/location-sweep/">Location Sweep</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/earth-grid/">Earth Grid</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/beacon-scan/">Beacon Scan</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/flux/">Flux Field</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/sl1th3rl1ngual/">SL1TH3RL1NGUAL</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/mira-vale/">Mira Vale</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/secretary/">Secretary</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/supratower/">Supratower</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/supratower-island/">Supratower Island</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/capsule-earth/">Capsule Earth</a>
+<a class="card" href="https://supranode00.github.io/exosphere-os/city-island/">City Island</a></div>
+<footer>ERIK IVAN RIVERA AKA “S𖤐S” DBA D3M13N 𖤐 CAPSULECRAFT<br>erik@houstonsataniccouncil.com</footer>
+<script>
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('install').hidden=false;});
+document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js');}
+</script></body></html>
