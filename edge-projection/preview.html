@@ -141,6 +141,12 @@
   only — no electrodes, no measurement, no medical claim.</p>
 
 
+
+  <p id="stake-address" aria-live="polite"></p>
+  <div class="row">
+    <button id="stake-copy" class="secondary" disabled>⧉ Copy stake address</button>
+    <button id="stake-link" class="secondary" disabled>⧉ Copy public stake link</button>
+  </div>
   <div class="card"><strong>Antenna hardwiring — virtual extensions.</strong>
     A virtual mast rises from your stake (or device origin), guy-wired to
     ground anchors, with ground-plane radials, a feed line to your signal,
@@ -610,7 +616,15 @@ var stakeDrop=document.getElementById('stake-drop');
 var stakeLift=document.getElementById('stake-lift');
 stakeDrop.addEventListener('click',function(){
   var xyz=presenceXYZ();
-  stake={x:xyz[0],z:xyz[2],theta:presence.theta,phi:presence.phi,r:presence.r};
+  stake={x:xyz[0],z:xyz[2],theta:presence.theta,phi:presence.phi,r:presence.r,
+    uuid:(crypto.randomUUID?crypto.randomUUID():
+      'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+        var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);}))};
+  try{var reg=JSON.parse(localStorage.getItem('stake-registry')||'[]');
+    reg.push({uuid:stake.uuid,hex:hexAddress(stake.uuid),x:stake.x,z:stake.z,
+      dropped:new Date().toISOString()});
+    localStorage.setItem('stake-registry',JSON.stringify(reg));}catch(e){}
+  showStakeAddress('just dropped');
   stakeDrop.disabled=true; stakeLift.disabled=false;
   stakeStatus.textContent='Stake dropped: radius sweep and 2D grid duplicated and anchored detached at ground level: '+
     (Math.hypot(stake.x,stake.z)*GRID_FEET).toFixed(1)+' ft from your device origin · '+
@@ -621,8 +635,50 @@ stakeDrop.addEventListener('click',function(){
 stakeLift.addEventListener('click',function(){
   stake=null; stakeDrop.disabled=false; stakeLift.disabled=true;
   stakeStatus.textContent='Stake lifted. Metrics re-anchored to your device origin.';
+  stakeAddr.textContent='Stake address retired on this device. The public link still resolves its coordinates.';
+  stakeCopy.disabled=true; stakeLink.disabled=true;
   drawOmni();
 });
+
+
+// ---- Stake auto-UUID hexadecimal address ----------------------------
+var stakeAddr=document.getElementById('stake-address');
+var stakeCopy=document.getElementById('stake-copy');
+var stakeLink=document.getElementById('stake-link');
+function hexAddress(uuid){return '0x'+uuid.replace(/-/g,'').toUpperCase();}
+function stakeURL(){
+  var u=new URL(location.href);
+  u.searchParams.set('stake',stake.uuid);
+  u.searchParams.set('x',stake.x.toFixed(3));
+  u.searchParams.set('z',stake.z.toFixed(3));
+  return u.toString();
+}
+function showStakeAddress(source){
+  stakeAddr.textContent='⚑ Stake active · UUID '+stake.uuid+
+    ' · hex address '+hexAddress(stake.uuid)+
+    ' · public and live at this page link ('+source+'). '+
+    'Anyone opening the link sees the anchored grid at these coordinates; '+
+    'your device position is never in the address.';
+  stakeCopy.disabled=false; stakeLink.disabled=false;
+}
+stakeCopy.addEventListener('click',function(){
+  if(stake&&navigator.clipboard)navigator.clipboard.writeText(hexAddress(stake.uuid));
+  stakeAddr.textContent='Copied stake hex address '+hexAddress(stake.uuid);
+});
+stakeLink.addEventListener('click',function(){
+  if(stake&&navigator.clipboard)navigator.clipboard.writeText(stakeURL());
+  stakeAddr.textContent='Copied public stake link: '+stakeURL();
+});
+// arriving via a public stake link re-activates that anchored grid
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('stake')){
+    stake={x:parseFloat(q.get('x')||'0'),z:parseFloat(q.get('z')||'0'),
+      theta:Math.PI/2,phi:0,r:0,uuid:q.get('stake')};
+    stakeDrop.disabled=true; stakeLift.disabled=false;
+    showStakeAddress('opened from public link');
+  }
+})();
 
 // ---- Camera lens receptive input: tap-only, local only -------------
 var lensVideo=document.getElementById('lens');
