@@ -1,0 +1,390 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exhibits — D3M13N 𖤐 CAPSULECRAFT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#2b2118;background:linear-gradient(#f4efe4,#efe7d6,#e9ddc6)}
+header,main,footer{max-width:1100px;margin:auto;padding:20px}h1{color:#5c1220;letter-spacing:.18em;text-align:center}
+.sub{text-align:center;color:#7a1a2e;letter-spacing:.2em}img.hero{width:100%;border:6px ridge #b9974f;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fffaf0;border:2px solid #b9974f;border-radius:12px;padding:18px;box-shadow:0 4px 18px #0002}
+.num{color:#b9974f;letter-spacing:.2em;font-size:.8rem}.cat{color:#7a1a2e;text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}
+a.btn,.card a{display:flex;align-items:center;justify-content:center;min-height:56px;background:#5c1220;color:#f4efe4;border:2px solid #c9a227;border-radius:10px;text-decoration:none;padding:12px}
+footer{text-align:center}audio{width:100%;min-height:56px}
+</style></head><body>
+<header><p class="sub">SATAN · IVORY MARBLE · GOLD · BURGUNDY</p><h1>𖤐 EXHIBITS</h1>
+<p class="sub">INTEGRITY BEFORE JUDGEMENT · IN SATANA CONFIDIMUS</p>
+<img class="hero" src="theme.jpg" alt="Marble library under the name SATAN">
+<p>Finished work, shown as exhibits. What you see is the output. Tap any exhibit to view it.</p></header>
+<main>
+<!-- plasma-projective-screen -->
+<section class="plasma-screen" id="plasma-screen" aria-labelledby="plasma-screen-title">
+<style>
+.plasma-screen{max-width:1100px;margin:16px auto;background:linear-gradient(180deg,#fffaf0,#f4efe4);border:3px ridge #b9974f;border-radius:14px;padding:20px;color:#2b2118;box-shadow:0 6px 24px rgba(43,33,24,.18);font-family:Georgia,serif}
+.plasma-screen h2{color:#5c1220;letter-spacing:.08em;margin:.2em 0}
+.plasma-screen h3{color:#7a1a2e;margin:.2em 0 .6em}
+.plasma-screen .plasma-badge{display:inline-block;border:2px solid #c9a227;background:#5c1220;color:#f4efe4;border-radius:999px;padding:8px 14px;font-size:.9rem}
+.plasma-stage{position:relative;margin-top:16px;aspect-ratio:16/10;min-height:320px;background:#07030a;border:4px ridge #c9a227;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 60px rgba(122,26,46,.55),0 0 28px rgba(201,162,39,.35)}
+.plasma-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.plasma-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,250,240,.045) 0 1px,transparent 1px 4px),radial-gradient(circle at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
+.plasma-label{position:absolute;top:10px;left:12px;z-index:2;color:#e8c766;letter-spacing:.18em;font-size:.78rem;pointer-events:none;text-shadow:0 1px 8px #000}
+.plasma-readout{position:absolute;left:12px;bottom:10px;z-index:2;color:#f4efe4;font-size:.9rem;pointer-events:none;text-shadow:0 1px 8px #000}
+.plasma-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.plasma-controls button{min-height:56px;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:700 1rem Georgia,serif;cursor:pointer;touch-action:manipulation;padding:10px}
+.plasma-controls button:focus-visible,.plasma-screen input:focus-visible{outline:3px solid #7a1a2e;outline-offset:2px}
+.plasma-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.plasma-sliders label{display:block;font-weight:700;color:#5c1220}
+.plasma-sliders input{width:100%;min-height:56px;accent-color:#7a1a2e}
+.plasma-status{min-height:1.5em;color:#7a1a2e;font-weight:700}
+.plasma-screen.is-overlay{position:fixed;inset:0;z-index:9000;max-width:none;margin:0;overflow:auto;border-radius:0;padding:18px 18px 200px}
+.plasma-screen.is-overlay .plasma-stage{height:min(62dvh,720px);aspect-ratio:auto}
+@media (max-width:560px){.plasma-stage{aspect-ratio:4/5;min-height:380px}.plasma-screen{padding:16px}}
+@media (prefers-reduced-motion:reduce){.plasma-screen *{scroll-behavior:auto}}
+</style>
+<p class="plasma-badge">VISUAL ONLY · NOTHING MEASURES, TRACKS, SENDS, OR TRANSMITS</p>
+<h2 id="plasma-screen-title">𖤐 Plasma Projective Screen</h2>
+<h3>A living picture, projected in light</h3>
+<p>Drag across the screen to aim the bright point. Raise the plasma strength, deepen the projection, send a pulse, or open the screen over the whole page. This is a picture made on your phone — not real plasma, and it does not project light beyond your own display.</p>
+<div class="plasma-stage">
+<canvas class="plasma-canvas" role="img" aria-label="Animated plasma projective screen with glowing filaments, a projected grid, and an eclipse ring">Your browser cannot show the plasma projective screen picture.</canvas>
+<div class="plasma-label">PLASMA PROJECTIVE SCREEN</div>
+<div class="plasma-readout" aria-hidden="true">Strength 65 · Depth 65</div>
+</div>
+<div class="plasma-controls">
+<button type="button" class="plasma-toggle">■ Hold still</button>
+<button type="button" class="plasma-pulse">◎ Send pulse</button>
+<button type="button" class="plasma-overlay" aria-pressed="false">⛶ Overlay whole page</button>
+</div>
+<div class="plasma-sliders">
+<label>Plasma strength <span class="plasma-strength-value">65</span><input class="plasma-strength" type="range" min="0" max="100" value="65" step="1"></label>
+<label>Projection depth <span class="plasma-depth-value">65</span><input class="plasma-depth" type="range" min="10" max="120" value="65" step="1"></label>
+</div>
+<p class="plasma-status" aria-live="polite">The plasma screen is lit. Drag to aim it.</p>
+<script>
+(function(){
+var root=document.getElementById('plasma-screen');if(!root)return;
+var canvas=root.querySelector('.plasma-canvas'),ctx=canvas.getContext('2d');
+var toggle=root.querySelector('.plasma-toggle'),pulseBtn=root.querySelector('.plasma-pulse'),overlayBtn=root.querySelector('.plasma-overlay');
+var strengthInput=root.querySelector('.plasma-strength'),depthInput=root.querySelector('.plasma-depth');
+var strengthValue=root.querySelector('.plasma-strength-value'),depthValue=root.querySelector('.plasma-depth-value');
+var readout=root.querySelector('.plasma-readout'),status=root.querySelector('.plasma-status');
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var running=!reduced,visible=true,raf=0,start=performance.now(),pulseAt=-9999;
+var focal={x:.5,y:.68};
+var particles=[];for(var i=0;i<90;i++){particles.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.1,s:.008+Math.random()*.03,p:Math.random()*6.283});}
+function values(){return{strength:Number(strengthInput.value),depth:Number(depthInput.value)};}
+function sync(){var v=values();strengthValue.textContent=v.strength;depthValue.textContent=v.depth;readout.textContent='Strength '+v.strength+' · Depth '+v.depth;}
+function resize(){var r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(320,Math.round(r.width*d));canvas.height=Math.max(320,Math.round(r.height*d));draw(performance.now());}
+function line(x1,y1,x2,y2,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function draw(now){
+ var w=canvas.width,h=canvas.height,t=(now-start)/1000,v=values(),s=v.strength/100;
+ var bg=ctx.createRadialGradient(w*.5,h*.42,10,w*.5,h*.5,Math.max(w,h)*.75);
+ bg.addColorStop(0,'#2a0714');bg.addColorStop(.55,'#12040d');bg.addColorStop(1,'#030207');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ var shrink=.10+(v.depth/120)*.10,sw=w*(1-shrink*2),sh=h*(.72-(v.depth/120)*.10),sx=(w-sw)/2,sy=h*.07;
+ ctx.save();ctx.shadowColor='rgba(232,199,102,.85)';ctx.shadowBlur=18+s*22;
+ ctx.strokeStyle='rgba(232,199,102,.95)';ctx.lineWidth=Math.max(2,w*.003);ctx.strokeRect(sx,sy,sw,sh);ctx.restore();
+ for(var gx=1;gx<12;gx++){var x=sx+sw*gx/12;ctx.strokeStyle='rgba(201,162,39,'+(.12+s*.20)+')';ctx.lineWidth=1;ctx.beginPath();for(var gy=0;gy<=20;gy++){var y=sy+sh*gy/20,xx=x+Math.sin(t*1.7+gy*.55+gx)*w*.004*s;if(gy===0)ctx.moveTo(xx,y);else ctx.lineTo(xx,y);}ctx.stroke();}
+ for(var hy=1;hy<8;hy++){var y2=sy+sh*hy/8;ctx.strokeStyle='rgba(193,18,47,'+(.12+s*.22)+')';ctx.beginPath();for(var hx=0;hx<=24;hx++){var x2=sx+sw*hx/24,yy=y2+Math.cos(t*1.4+hx*.5+hy)*h*.005*s;if(hx===0)ctx.moveTo(x2,yy);else ctx.lineTo(x2,yy);}ctx.stroke();}
+ var px=focal.x*w,py=h*.94,fx=focal.x*w,fy=focal.y*h;
+ var colors=['rgba(255,64,96,','rgba(232,199,102,','rgba(150,90,255,','rgba(80,220,255,'];
+ for(var f=0;f<16;f++){var a=f/16,tx=sx+sw*a,ty=(f%2?sy+sh:sy),cx=(px+tx)/2+Math.sin(t*2.2+f*1.7)*w*.035*s,cy=(py+ty)/2+Math.cos(t*1.8+f)*h*.025*s;
+  ctx.strokeStyle=colors[f%4]+(.16+s*.55)+')';ctx.lineWidth=1+s*2.4;ctx.beginPath();ctx.moveTo(px,py);ctx.quadraticCurveTo(cx,cy,tx,ty);ctx.stroke();}
+ for(var b=0;b<5;b++){var bx=w*(.5+.34*Math.sin(t*.55+b*1.9)),by=h*(.38+.24*Math.cos(t*.43+b*2.4)),br=Math.min(w,h)*(.10+s*.13);
+  var g=ctx.createRadialGradient(bx,by,0,bx,by,br);g.addColorStop(0,colors[b%4]+(.20+s*.30)+')');g.addColorStop(1,colors[b%4]+'0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(bx,by,br,0,6.283);ctx.fill();}
+ particles.forEach(function(p){var yy=((p.y-t*p.s)%1+1)%1,xx=p.x+Math.sin(t+p.p)*.008;ctx.fillStyle='rgba(255,240,200,'+(.25+s*.65)+')';ctx.beginPath();ctx.arc(xx*w,yy*h,p.r*(0.7+s),0,6.283);ctx.fill();});
+ var er=Math.min(w,h)*(.10+s*.035);
+ ctx.save();ctx.shadowColor='rgba(232,199,102,.95)';ctx.shadowBlur=24+s*30;ctx.strokeStyle='#e8c766';ctx.lineWidth=Math.max(3,w*.005);ctx.beginPath();ctx.arc(fx,fy,er,0,6.283);ctx.stroke();ctx.restore();
+ ctx.fillStyle='#050207';ctx.beginPath();ctx.arc(fx,fy,er*.82,0,6.283);ctx.fill();
+ ctx.fillStyle='#fff3cf';ctx.beginPath();ctx.arc(fx,fy,Math.max(3,er*.10),0,6.283);ctx.fill();
+ var pulseAge=(now-pulseAt)/1200;
+ if(pulseAge>=0&&pulseAge<1){ctx.strokeStyle='rgba(232,199,102,'+(1-pulseAge)+')';ctx.lineWidth=4;ctx.beginPath();ctx.arc(fx,fy,er+pulseAge*Math.max(w,h)*.55,0,6.283);ctx.stroke();}
+ line(px,py,fx,fy,'rgba(255,243,207,'+(.35+s*.5)+')',Math.max(2,w*.003));
+ ctx.fillStyle='#e8c766';ctx.beginPath();ctx.arc(px,py,Math.max(5,w*.008),0,6.283);ctx.fill();
+}
+function frame(now){draw(now);if(running&&visible&&!document.hidden)raf=requestAnimationFrame(frame);}
+function setRunning(next,message){running=next;toggle.textContent=running?'■ Hold still':'▶ Ignite plasma';status.textContent=message;cancelAnimationFrame(raf);if(running&&visible)raf=requestAnimationFrame(frame);else draw(performance.now());}
+toggle.addEventListener('click',function(){setRunning(!running,running?'The plasma screen is held still.':'The plasma screen is lit. Drag to aim it.');});
+pulseBtn.addEventListener('click',function(){pulseAt=performance.now();status.textContent='Pulse sent across the picture.';if(!running)draw(pulseAt);});
+overlayBtn.addEventListener('click',function(){var on=root.classList.toggle('is-overlay');overlayBtn.setAttribute('aria-pressed',String(on));overlayBtn.textContent=on?'✕ Close overlay':'⛶ Overlay whole page';status.textContent=on?'Plasma screen opened over the whole page.':'Plasma screen returned to its place on the page.';requestAnimationFrame(resize);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('is-overlay'))overlayBtn.click();});
+[strengthInput,depthInput].forEach(function(input){input.addEventListener('input',function(){sync();if(!running)draw(performance.now());});});
+function aim(e){var r=canvas.getBoundingClientRect();focal.x=Math.min(.92,Math.max(.08,(e.clientX-r.left)/r.width));focal.y=Math.min(.86,Math.max(.14,(e.clientY-r.top)/r.height));if(!running)draw(performance.now());}
+canvas.addEventListener('pointerdown',function(e){canvas.setPointerCapture(e.pointerId);aim(e);status.textContent='Bright point aimed where you touched.';});
+canvas.addEventListener('pointermove',function(e){if(e.buttons)aim(e);});
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
+if('IntersectionObserver' in window)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;cancelAnimationFrame(raf);if(running&&visible)raf=requestAnimationFrame(frame);}).observe(root);
+document.addEventListener('visibilitychange',function(){cancelAnimationFrame(raf);if(running&&visible&&!document.hidden)raf=requestAnimationFrame(frame);});
+sync();resize();
+if(reduced)setRunning(false,'Held still for reduced motion. Tap Ignite plasma when you want it moving.');
+else raf=requestAnimationFrame(frame);
+})();
+</script>
+</section>
+<!-- /plasma-projective-screen -->
+<!-- edge-projection-tunnel -->
+<section class="edge-tunnel" id="edge-projection-tunnel" aria-labelledby="edge-tunnel-title">
+<style>
+.edge-tunnel{max-width:1100px;margin:16px auto;background:linear-gradient(180deg,#fffaf0,#f4efe4);border:3px ridge #b9974f;border-radius:14px;padding:20px;color:#2b2118;box-shadow:0 6px 24px rgba(43,33,24,.18);font-family:Georgia,serif}
+.edge-tunnel h2{color:#5c1220;letter-spacing:.08em;margin:.2em 0}
+.edge-tunnel h3{color:#7a1a2e;margin:.2em 0 .6em}
+.edge-tunnel .edge-badge{display:inline-block;border:2px solid #c9a227;background:#5c1220;color:#f4efe4;border-radius:999px;padding:8px 14px;font-size:.9rem}
+.edge-stage{position:relative;margin-top:16px;aspect-ratio:16/10;min-height:340px;background:#07030a;border:4px ridge #c9a227;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 60px rgba(122,26,46,.55),0 0 28px rgba(201,162,39,.35)}
+.edge-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.edge-stage canvas:active{cursor:grabbing}
+.edge-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,250,240,.04) 0 1px,transparent 1px 4px),radial-gradient(circle at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
+.edge-label{position:absolute;top:10px;left:12px;z-index:2;color:#e8c766;letter-spacing:.18em;font-size:.78rem;pointer-events:none;text-shadow:0 1px 8px #000}
+.edge-readout{position:absolute;left:12px;bottom:10px;z-index:2;color:#f4efe4;font-size:.9rem;pointer-events:none;text-shadow:0 1px 8px #000}
+.edge-ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.edge-end{background:#fffaf0;border:2px solid #b9974f;border-radius:10px;padding:14px}
+.edge-end strong{color:#5c1220}
+.edge-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.edge-controls button,.edge-tunnel a.edge-open{min-height:56px;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:700 1rem Georgia,serif;cursor:pointer;touch-action:manipulation;padding:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.edge-controls button:focus-visible,.edge-tunnel input:focus-visible,.edge-tunnel a.edge-open:focus-visible{outline:3px solid #7a1a2e;outline-offset:2px}
+.edge-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.edge-sliders label{display:block;font-weight:700;color:#5c1220}
+.edge-sliders input{width:100%;min-height:56px;accent-color:#7a1a2e}
+.edge-status{min-height:1.5em;color:#7a1a2e;font-weight:700}
+@media (max-width:560px){.edge-stage{aspect-ratio:4/5;min-height:400px}.edge-tunnel{padding:16px}}
+</style>
+<p class="edge-badge">EDGE TO EDGE · SEALED BACK · DISPLAYED OUTPUT · NOTHING IS SENT OR TRACKED</p>
+<h2 id="edge-tunnel-title">𖤐 Edge Projection Tunnel</h2>
+<h3>An edge on the sealed page, an edge on the picture you see — and the tunnel of light between them</h3>
+<p>Every exhibit has two edges. At the back is the sealed page edge, kept private and never shown. At the front is the displayed output edge — the picture, words, and music you can touch. This tunnel stretches the space between those two edges so you can walk it: drag to tilt your view, deepen the tunnel, brighten its rails, and send a pulse from the sealed edge to the displayed edge.</p>
+<div class="edge-stage">
+<canvas class="edge-canvas" role="img" aria-label="Animated edge projection tunnel: a sealed back rectangle and a displayed front rectangle joined by glowing edge rails and rings">Your browser cannot show the edge projection tunnel picture.</canvas>
+<div class="edge-label">EDGE PROJECTION TUNNEL</div>
+<div class="edge-readout" aria-hidden="true">Depth 65 · Edge glow 70</div>
+</div>
+<div class="edge-ends">
+<div class="edge-end"><strong>Back edge — sealed.</strong><br>The page behind the picture stays sealed. Only its outline and seal marks enter the tunnel; nothing private is displayed.</div>
+<div class="edge-end"><strong>The tunnel — the edge itself.</strong><br>Four glowing rails and turning rings carry the shape forward. Depth is the distance you choose between sealed and shown.</div>
+<div class="edge-end"><strong>Front edge — displayed output.</strong><br>The picture you see and touch. When the pulse arrives, the front edge lights — output received, seal intact.</div>
+</div>
+<div class="edge-controls">
+<button type="button" class="edge-toggle">■ Hold still</button>
+<button type="button" class="edge-pulse">◎ Send edge pulse</button>
+<button type="button" class="edge-reset">↺ Reset view</button>
+<a class="edge-open" href="https://supranode00.github.io/exosphere-os/projection-tunnel/">Open Projection Tunnel exhibit</a>
+</div>
+<div class="edge-sliders">
+<label>Tunnel depth <span class="edge-depth-value">65</span><input class="edge-depth" type="range" min="10" max="120" value="65" step="1"></label>
+<label>Edge glow <span class="edge-glow-value">70</span><input class="edge-glow" type="range" min="0" max="100" value="70" step="1"></label>
+</div>
+<p class="edge-status" aria-live="polite">The edge tunnel is lit. Drag to tilt it, or send a pulse from sealed edge to displayed edge.</p>
+<script>
+(function(){
+var root=document.getElementById('edge-projection-tunnel');if(!root)return;
+var canvas=root.querySelector('.edge-canvas'),ctx=canvas.getContext('2d');
+var toggle=root.querySelector('.edge-toggle'),pulseBtn=root.querySelector('.edge-pulse'),resetBtn=root.querySelector('.edge-reset');
+var depthInput=root.querySelector('.edge-depth'),glowInput=root.querySelector('.edge-glow');
+var depthValue=root.querySelector('.edge-depth-value'),glowValue=root.querySelector('.edge-glow-value');
+var readout=root.querySelector('.edge-readout'),status=root.querySelector('.edge-status');
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var running=!reduced,visible=true,raf=0,W=0,H=0,dpr=1;
+var tiltX=0.32,tiltY=-0.18,dragging=false,lastX=0,lastY=0,pulseStart=-1;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function resize(){var r=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=Math.max(280,r.width);H=Math.max(300,r.height);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(performance.now());}
+function plane(cx,cy,w,h){return[{x:cx-w/2,y:cy-h/2},{x:cx+w/2,y:cy-h/2},{x:cx+w/2,y:cy+h/2},{x:cx-w/2,y:cy+h/2}];}
+function lerpPt(a,b,t){return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};}
+function strokePlane(pts,style,width){ctx.beginPath();pts.forEach(function(pt,i){if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);});ctx.closePath();ctx.strokeStyle=style;ctx.lineWidth=width;ctx.stroke();}
+function draw(now){
+  var depth=+depthInput.value,glow=+glowInput.value;
+  depthValue.textContent=depth;glowValue.textContent=glow;
+  readout.textContent='Depth '+depth+' · Edge glow '+glow;
+  ctx.clearRect(0,0,W,H);
+  var bg=ctx.createRadialGradient(W/2,H*0.45,10,W/2,H/2,Math.max(W,H)*0.75);
+  bg.addColorStop(0,'#2a0a18');bg.addColorStop(0.55,'#12040e');bg.addColorStop(1,'#07030a');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  var t=running?now*0.001:2.4;
+  var sep=depth/120;
+  var frontW=Math.min(W*0.62,520),frontH=frontW*0.62;
+  var backScale=1-sep*0.52;
+  var backW=frontW*backScale,backH=frontH*backScale;
+  var fx=W/2+tiltX*W*0.10,fy=H/2+tiltY*H*0.10;
+  var bx=W/2-tiltX*W*(0.10+sep*0.16),by=H/2-tiltY*H*(0.10+sep*0.16)-sep*H*0.04;
+  var front=plane(fx,fy,frontW,frontH),back=plane(bx,by,backW,backH);
+  var alpha=0.25+glow/100*0.75;
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  // tunnel rings between the two edges
+  for(var i=1;i<=7;i++){var u=i/8;var ring=back.map(function(pt,j){return lerpPt(pt,front[j],u);});
+    var wob=Math.sin(t*1.6+i)*2;
+    strokePlane(ring.map(function(pt){return{x:pt.x,y:pt.y+wob*(u-0.5)};}),'rgba(201,162,39,'+(alpha*(0.16+u*0.30))+')',1.4);}
+  // four edge rails: sealed corner to displayed corner
+  for(var c=0;c<4;c++){ctx.beginPath();ctx.moveTo(back[c].x,back[c].y);ctx.lineTo(front[c].x,front[c].y);
+    ctx.strokeStyle='rgba(232,199,102,'+alpha+')';ctx.lineWidth=2.6;ctx.shadowColor='rgba(201,162,39,.9)';ctx.shadowBlur=glow*0.22;ctx.stroke();ctx.shadowBlur=0;
+    // travelling sparks along each rail
+    for(var s=0;s<3;s++){var su=((t*0.14)+(s/3)+(c*0.11))%1;var sp=lerpPt(back[c],front[c],su);
+      ctx.beginPath();ctx.arc(sp.x,sp.y,2.2+su*2.4,0,Math.PI*2);ctx.fillStyle='rgba(255,240,200,'+(alpha*(0.35+su*0.65))+')';ctx.fill();}}
+  // sealed back plane: dark fill, abstract seal ticks (no private content shown)
+  ctx.beginPath();back.forEach(function(pt,i){if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);});ctx.closePath();
+  ctx.fillStyle='rgba(10,4,14,.88)';ctx.fill();
+  strokePlane(back,'rgba(185,151,79,'+alpha+')',2.4);
+  ctx.strokeStyle='rgba(232,199,102,'+(alpha*0.55)+')';ctx.lineWidth=2;
+  for(var k=0;k<6;k++){var ty=by-backH/2+backH*(0.18+k*0.13);var tw=backW*(0.22+((k*37)%40)/100);
+    ctx.beginPath();ctx.moveTo(bx-tw/2,ty);ctx.lineTo(bx+tw/2,ty);ctx.stroke();}
+  // displayed front plane: lit grid + eclipse
+  ctx.beginPath();front.forEach(function(pt,i){if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);});ctx.closePath();
+  ctx.fillStyle='rgba(92,18,32,.20)';ctx.fill();
+  ctx.strokeStyle='rgba(255,250,240,'+(alpha*0.28)+')';ctx.lineWidth=1;
+  for(var g=1;g<6;g++){ctx.beginPath();ctx.moveTo(fx-frontW/2+frontW*g/6,fy-frontH/2);ctx.lineTo(fx-frontW/2+frontW*g/6,fy+frontH/2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(fx-frontW/2,fy-frontH/2+frontH*g/6);ctx.lineTo(fx+frontW/2,fy-frontH/2+frontH*g/6);ctx.stroke();}
+  var er=Math.min(frontW,frontH)*0.20*(1+Math.sin(t*2)*0.03);
+  ctx.beginPath();ctx.arc(fx,fy,er,0,Math.PI*2);ctx.fillStyle='#07030a';ctx.fill();
+  ctx.strokeStyle='rgba(232,199,102,'+alpha+')';ctx.lineWidth=3;ctx.shadowColor='rgba(201,162,39,.95)';ctx.shadowBlur=glow*0.3;ctx.stroke();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(fx,fy,er*0.34,0,Math.PI*2);ctx.fillStyle='rgba(255,240,200,'+alpha+')';ctx.fill();
+  strokePlane(front,'rgba(255,240,200,'+alpha+')',3.2);
+  // corner nodes on both edges
+  back.concat(front).forEach(function(pt){ctx.beginPath();ctx.arc(pt.x,pt.y,4.5,0,Math.PI*2);ctx.fillStyle='rgba(232,199,102,'+alpha+')';ctx.fill();});
+  // edge pulse: a ring travelling sealed -> displayed
+  if(pulseStart>0){var pu=(now-pulseStart)/1400;
+    if(pu>=1){pulseStart=-1;status.textContent='Pulse arrived at the displayed edge. Seal intact.';}
+    else{var pring=back.map(function(pt,j){return lerpPt(pt,front[j],pu);});
+      strokePlane(pring,'rgba(255,250,240,'+(0.95-pu*0.4)+')',4);
+      ctx.beginPath();ctx.arc(bx+(fx-bx)*pu,by+(fy-by)*pu,6+pu*10,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,240,200,'+(0.9-pu*0.5)+')';ctx.fill();}}
+  ctx.restore();
+  ctx.fillStyle='rgba(232,199,102,.95)';ctx.font='700 12px Georgia,serif';ctx.textAlign='center';
+  ctx.fillText('SEALED BACK EDGE',bx,by-backH/2-12);
+  ctx.fillStyle='rgba(255,250,240,.95)';
+  ctx.fillText('DISPLAYED OUTPUT EDGE',fx,fy+frontH/2+22);
+}
+function frame(now){draw(now);if(running&&visible)raf=requestAnimationFrame(frame);}
+function setRunning(next,message){running=next;toggle.textContent=running?'■ Hold still':'▶ Light the tunnel';status.textContent=message;cancelAnimationFrame(raf);if(running&&visible)raf=requestAnimationFrame(frame);else draw(performance.now());}
+toggle.addEventListener('click',function(){setRunning(!running,running?'The edge tunnel is held still.':'The edge tunnel is lit. Drag to tilt it.');});
+pulseBtn.addEventListener('click',function(){pulseStart=performance.now();status.textContent='Pulse travelling from the sealed edge to the displayed edge…';if(!running)draw(performance.now());});
+resetBtn.addEventListener('click',function(){tiltX=0.32;tiltY=-0.18;depthInput.value=65;glowInput.value=70;status.textContent='View reset. Depth 65, edge glow 70.';draw(performance.now());});
+[depthInput,glowInput].forEach(function(el){el.addEventListener('input',function(){draw(performance.now());});});
+canvas.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',function(e){if(!dragging)return;tiltX=clamp(tiltX+(e.clientX-lastX)/220,-1,1);tiltY=clamp(tiltY+(e.clientY-lastY)/220,-1,1);lastX=e.clientX;lastY=e.clientY;if(!running)draw(performance.now());});
+['pointerup','pointercancel'].forEach(function(ev){canvas.addEventListener(ev,function(){dragging=false;});});
+if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;cancelAnimationFrame(raf);if(running&&visible)raf=requestAnimationFrame(frame);}).observe(root);}
+document.addEventListener('visibilitychange',function(){cancelAnimationFrame(raf);if(running&&visible&&!document.hidden)raf=requestAnimationFrame(frame);});
+window.addEventListener('resize',resize);
+resize();
+if(reduced)setRunning(false,'Held still for reduced motion. Tap Light the tunnel when you want it moving.');
+else raf=requestAnimationFrame(frame);
+})();
+</script>
+</section>
+<!-- /edge-projection-tunnel -->
+<section class="grid"><article class="card"><p class="num">EXHIBIT 1</p><h2>Introduction Site</h2><p class="cat">Domain</p><p>Welcome, music, and the way in.</p><a href="https://d3m13ncapsulecraft.houstonsataniccouncil.com/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 2</p><h2>Houston Satanic Council</h2><p class="cat">Domain</p><p>The Council home, seal, and Our Work.</p><a href="https://houstonsataniccouncil.com">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 3</p><h2>INTEGRITY BEFORE JUDGEMENT</h2><p class="cat">Advocacy</p><p>Integrity before judgement, in plain words.</p><a href="https://supranode00.github.io/exosphere-os/integrity/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 4</p><h2>Erik Ivan Rivera</h2><p class="cat">Advocacy</p><p>The maker, presented plainly.</p><a href="https://supranode00.github.io/exosphere-os/erik/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 5</p><h2>Showcase</h2><p class="cat">Showcase</p><p>Finished work, shown as finished work.</p><a href="https://supranode00.github.io/exosphere-os/showcase/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 6</p><h2>The Hall</h2><p class="cat">Showcase</p><p>Signed paintings, hung in order.</p><a href="https://supranode00.github.io/exosphere-os/hall/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 7</p><h2>Trademark Sigil</h2><p class="cat">Identity</p><p>The double-headed serpent sign.</p><a href="https://supranode00.github.io/exosphere-os/trademark/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 8</p><h2>O.N.E. Occult Neurological Experts</h2><p class="cat">Project</p><p>Occult Neurological Experts.</p><a href="https://supranode00.github.io/exosphere-os/one/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 9</p><h2>OZONE Shield</h2><p class="cat">Project</p><p>Three turning shells around the hover island.</p><a href="https://supranode00.github.io/exosphere-os/ozone-shield/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 10</p><h2>Location Sweep</h2><p class="cat">Project</p><p>A circle you authorize, and can stop.</p><a href="https://supranode00.github.io/exosphere-os/location-sweep/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 11</p><h2>Earth Grid</h2><p class="cat">Project</p><p>Planet Earth inside a spherical grid.</p><a href="https://supranode00.github.io/exosphere-os/earth-grid/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 12</p><h2>Beacon Scan</h2><p class="cat">Project</p><p>Find the beacon when its owner turns it on.</p><a href="https://supranode00.github.io/exosphere-os/beacon-scan/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 13</p><h2>Flux Field</h2><p class="cat">Showcase</p><p>A field of flowing lines.</p><a href="https://supranode00.github.io/exosphere-os/flux/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 14</p><h2>SL1TH3RL1NGUAL</h2><p class="cat">Community</p><p>An adults-only private circle.</p><a href="https://supranode00.github.io/exosphere-os/sl1th3rl1ngual/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 15</p><h2>Mira Vale</h2><p class="cat">Secretary</p><p>Meet the secretary.</p><a href="https://supranode00.github.io/exosphere-os/mira-vale/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 16</p><h2>Secretary</h2><p class="cat">Secretary</p><p>Calendar and correspondence, kept in order.</p><a href="https://supranode00.github.io/exosphere-os/secretary/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 17</p><h2>Supratower</h2><p class="cat">World</p><p>The tower, floor by floor.</p><a href="https://supranode00.github.io/exosphere-os/supratower/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 18</p><h2>Supratower Island</h2><p class="cat">World</p><p>Mira&#x27;s hover-capsule island office.</p><a href="https://supranode00.github.io/exosphere-os/supratower-island/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 19</p><h2>Capsule Earth</h2><p class="cat">World</p><p>A whole planet inside the capsule.</p><a href="https://supranode00.github.io/exosphere-os/capsule-earth/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 20</p><h2>City Island</h2><p class="cat">World</p><p>A city island inside a bubble of time.</p><a href="https://supranode00.github.io/exosphere-os/city-island/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 21</p><h2>Projection Tunnel</h2><p class="cat">World</p><p>A tunnel of light between a sealed picture and the picture you see.</p><a href="https://supranode00.github.io/exosphere-os/projection-tunnel/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 22</p><h2>GlassMAC Mount</h2><p class="cat">Showcase</p><p>The whole complex gathered in one place.</p><a href="https://supranode00.github.io/exosphere-os/glassmac-mount/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 23</p><h2>Bedrock Backplane</h2><p class="cat">Project</p><p>Four bays in a turning frame.</p><a href="https://supranode00.github.io/exosphere-os/bedrock-backplane/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 24</p><h2>Essentials</h2><p class="cat">Advocacy</p><p>The plain rules every exhibit follows, including watts per square metre.</p><a href="https://supranode00.github.io/exosphere-os/essentials/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 25</p><h2>Android App</h2><p class="cat">Showcase</p><p>Install the exhibits on your phone.</p><a href="https://supranode00.github.io/exosphere-os/app/">View exhibit</a></article>
+<article class="card"><p class="num">EXHIBIT 26</p><h2>Project Links</h2><p class="cat">Showcase</p><p>The public list of exhibits.</p><a href="https://supranode00.github.io/exosphere-os/projects/projects.json">View exhibit</a></article>
+</section>
+<section class="card" id="satanic-pov" style="margin-top:16px">
+<p class="num">HEADLINE</p>
+<h2>A Formal Satanic Point of View (POV)</h2>
+<h3>Trespassing Without Consent Contradicts Satanic Ethics</h3>
+<p>Modern Satanism rejects non-consensual boundary violations. Both the rationalist activism associated with The Satanic Temple and the individualism associated with the Church of Satan treat trespass against another person&rsquo;s property, body, or moral boundaries as weakness &mdash; not power. Paraphrased here; no affiliation with, or endorsement by, either organization is claimed.</p>
+<h3>1. The Satanic Temple POV: Bodily Autonomy &amp; Reciprocity</h3>
+<p><strong>Tenet III &mdash; One&rsquo;s Body Is Inviolable:</strong> in paraphrase, a person&rsquo;s body is subject to that person&rsquo;s will alone, and consent extends to personal space and safety.</p>
+<p><strong>Tenet IV &mdash; Respect the Freedoms of Others:</strong> in paraphrase, willfully encroaching on another&rsquo;s freedom undermines one&rsquo;s own claim to respect.</p>
+<h3>2. The Church of Satan POV: Respecting the Lair</h3>
+<p><strong>The Lair:</strong> in paraphrase, in another&rsquo;s lair show respect or do not go there.</p>
+<p><strong>Solipsism:</strong> do not assume others welcome intrusion. <strong>Counterproductive Pride:</strong> risking freedom and standing for a petty intrusion is bad strategy.</p>
+<h3>3. Power Generation vs. Parasitism</h3>
+<p>True power is self-generated. Build your own platform, protect your own domain, and deal through mutual, clear consent &mdash; never by slipping past another&rsquo;s locked barrier.</p>
+<h3>The Houston Blacklight Satanist Verdict</h3>
+<p><strong>Respect the sovereign lair.</strong> Your body and private sanctuary are inviolable. Build your own throne from your own ground.</p>
+<p><a href="https://supranode00.github.io/exosphere-os/integrity/#satanic-pov">Read the full Satanic POV</a></p>
+<p><a href="https://thesatanictemple.com/blogs/the-satanic-temple-tenets/there-are-seven-fundamental-tenets">Source: Seven Fundamental Tenets</a></p>
+<p><a href="https://churchofsatan.com/eleven-rules-of-earth/">Source: Eleven Satanic Rules of the Earth</a></p>
+<p><a href="https://www.ulc.org/ulc-blog/does-satanism-have-commandments">Source: Does Satanism Have Commandments?</a></p>
+</section>
+
+<section class="card" id="protection-children" style="margin-top:16px">
+<p class="num">HEADLINE</p>
+<h2>Protection of Children, Psychodrama &amp; the Lair</h2>
+<h3>Children Are Protected Absolutely</h3>
+<p>From a modern, rationalist Satanic perspective, children stand under the strongest protection. In paraphrase of the ninth of the Eleven Satanic Rules of the Earth: little children are not to be harmed. Any attempt to harm a child, or to assign a child a harmful role without a parent or lawful guardian&rsquo;s consent, is rejected without exception. Paraphrased here; no affiliation with, or endorsement by, The Satanic Temple or the Church of Satan is claimed.</p>
+<h3>Psychodrama Is Symbolic &mdash; Never Literal Harm</h3>
+<p>Ritual is psychodrama: symbolic enactment, journaling, and visualization in private to process emotion and thought. Symbolic words are not instructions, not consent, and not evidence of literal intent &mdash; and misreading them never justifies intrusion, eavesdropping, or threats against a child or family.</p>
+<h3>The Lair: A Family Home Is a Sanctuary</h3>
+<p>In paraphrase: in another&rsquo;s lair, show respect or do not go there. Entering, listening, recording, or watching a family home without consent violates privacy and freedom &mdash; children most of all.</p>
+<h3>Lawful Defense Only</h3>
+<p><strong>Protect the lair by lawful means:</strong> secure the home and accounts, keep a dated record, report trespass or threats to law enforcement, seek protective orders and qualified counsel, and keep the child&rsquo;s safety first in every step.</p>
+<p><a href="https://supranode00.github.io/exosphere-os/integrity/#protection-children">Read the full protection section</a></p>
+<p><a href="https://churchofsatan.com/eleven-rules-of-earth/">Source: Eleven Satanic Rules of the Earth</a></p>
+<p><a href="https://thesatanictemple.com/blogs/the-satanic-temple-tenets/there-are-seven-fundamental-tenets">Source: Seven Fundamental Tenets</a></p>
+</section>
+<section class="card"><h2>𖤐 Death Metal Loop</h2><p>Tap to play. Nothing plays on its own.</p>
+<audio controls loop preload="none" src="../music/death-metal-loop.mp3"></audio></section></main>
+<footer><p>ERIK IVAN RIVERA AKA “S𖤐S” · DBA D3M13N 𖤐 CAPSULECRAFT™</p>
+<p><a href="mailto:erik@houstonsataniccouncil.com">erik@houstonsataniccouncil.com</a></p></footer>
+<!-- wc-stream-bar -->
+<style>
+#wc-stream-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0a0a0a;border-top:3px solid #c9a227;color:#f4efe4;font-family:Georgia,serif;display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;box-shadow:0 -4px 18px rgba(0,0,0,.45)}
+#wc-stream-bar .wc-label{flex:1;min-width:0;font-size:.86rem;line-height:1.25}
+#wc-stream-bar .wc-label strong{color:#e8c766;letter-spacing:.04em}
+#wc-stream-bar button{min-height:56px;min-width:56px;padding:.55rem .7rem;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+#wc-stream-bar button:focus-visible,#wc-stream-player button:focus-visible{outline:3px solid #e8c766;outline-offset:2px}
+#wc-stream-player{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#0a0a0a;border-top:3px solid #c9a227;padding:.5rem;color:#f4efe4;font-family:Georgia,serif}
+#wc-stream-player .wc-now{font-size:.9rem;margin:.1rem 0 .45rem}
+#wc-stream-player .wc-now strong{color:#e8c766}
+#wc-stream-player iframe{width:100%;height:min(46vh,360px);border:0;display:block}
+#wc-stream-player .wc-controls{display:flex;gap:.5rem;margin-top:.45rem}
+#wc-stream-player button{min-height:56px;flex:1;border:2px solid #c9a227;border-radius:10px;background:#5c1220;color:#f4efe4;font:700 1rem Georgia,serif;cursor:pointer;touch-action:manipulation}
+body{padding-bottom:175px!important}
+</style>
+<div id="wc-stream-bar" role="region" aria-label="Music stream queue, three tracks and a playlist">
+  <div class="wc-label"><strong>𖤐 STREAM QUEUE · 3 TRACKS + PLAYLIST</strong><br>1 Whitechapel — Hymns in Dissonance<br>2 Whitechapel — A Bloodsoaked Symphony<br>3 Erik’s YouTube Music pick<br>4 Erik’s YouTube Music playlist</div>
+  <button type="button" class="wc-stream-play" data-track="0" aria-label="Play track 1, Whitechapel, Hymns in Dissonance">▶ 1</button>
+  <button type="button" class="wc-stream-play" data-track="1" aria-label="Play track 2, Whitechapel, A Bloodsoaked Symphony">▶ 2</button>
+  <button type="button" class="wc-stream-play" data-track="2" aria-label="Play track 3, Erik’s YouTube Music pick">▶ 3</button>
+  <button type="button" class="wc-stream-play" data-track="3" aria-label="Play item 4, Erik’s YouTube Music playlist">▶ 4</button>
+</div>
+<script>
+(function(){
+  var tracks=[
+    {id:'C1JVtEPbcpM',title:'Whitechapel — Hymns in Dissonance (Full Album)'},
+    {id:'IlZGvUzWOGY',title:'Whitechapel — A Bloodsoaked Symphony'},
+    {id:'f54ZWayxqME',title:'Erik’s YouTube Music pick'},
+    {playlist:'PLjiwO3ibGgPsLBv-BF6GQKnuNZSH_4rFb',title:'Erik’s YouTube Music playlist'}
+  ];
+  var bar=document.getElementById('wc-stream-bar');
+  if(!bar)return;
+  function play(index){
+    var track=tracks[index];
+    var next=tracks[(index+1)%tracks.length];
+    var queued=tracks.slice(index+1).concat(tracks.slice(0,index)).filter(function(t){return t.id;}).map(function(t){return t.id;}).join(',');
+    var src=track.playlist?'https://www.youtube-nocookie.com/embed/videoseries?list='+track.playlist+'&amp;autoplay=1&amp;rel=0&amp;playsinline=1':'https://www.youtube-nocookie.com/embed/'+track.id+'?autoplay=1&amp;playlist='+queued+'&amp;rel=0&amp;playsinline=1';
+    var wrap=document.createElement('div');
+    wrap.id='wc-stream-player';
+    wrap.setAttribute('role','region');
+    wrap.setAttribute('aria-label','Music stream player');
+    wrap.innerHTML='<div class="wc-now"><strong>𖤐 NOW PLAYING '+(index+1)+' / '+tracks.length+'</strong> — '+track.title+'<br>Next in queue: '+next.title+'</div><iframe src="'+src+'" title="'+track.title+' on YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="wc-controls"><button type="button" id="wc-stream-next">⏭ Next track</button><button type="button" id="wc-stream-stop">■ Stop stream</button></div>';
+    var current=document.getElementById('wc-stream-player')||bar;
+    current.replaceWith(wrap);
+    document.getElementById('wc-stream-next').addEventListener('click',function(){play((index+1)%tracks.length);});
+    document.getElementById('wc-stream-stop').addEventListener('click',function(){wrap.replaceWith(bar);});
+  }
+  var buttons=bar.querySelectorAll('.wc-stream-play');
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener('click',function(){play(Number(this.getAttribute('data-track')));});
+  }
+})();
+</script>
+<!-- /wc-stream-bar -->
+</body></html>
