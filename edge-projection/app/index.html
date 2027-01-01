@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Projection Tunnel — App</title>
+<meta name="description" content="Installable app face for the D3M13N CapsuleCraft Projection Tunnel: live preview, overview, and potential in your pocket.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#040208">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{color:#ece6ff;font-family:Georgia,serif;line-height:1.6;min-height:100dvh;
+    background-color:#040208;background-image:linear-gradient(rgba(4,2,8,.78),rgba(4,2,8,.94)),url('tunnel.png');
+    background-position:center;background-size:cover;background-repeat:no-repeat}
+  main{max-width:760px;margin:0 auto;padding:34px 20px calc(env(safe-area-inset-bottom,0px) + 40px)}
+  .kicker{color:#00ffcc;letter-spacing:3px;font-size:12px;text-transform:uppercase;text-align:center}
+  h1{font-size:clamp(34px,9vw,54px);font-weight:normal;color:#fff;text-align:center;margin:10px 0}
+  .tag{font-style:italic;text-align:center;color:#d8ccff;font-size:18px}
+  .flow{text-align:center;color:#ffb000;letter-spacing:1px;font-size:14px;margin:22px 0;line-height:2}
+  a.btn{display:block;text-align:center;min-height:60px;padding:17px;margin:14px 0;
+    border-radius:14px;text-decoration:none;font-size:18px;letter-spacing:1px}
+  .live{border:1px solid #e0202f;background:rgba(60,4,14,.88);color:#fff}
+  .over{border:1px solid #00ffcc;background:rgba(4,30,28,.85);color:#dffff6}
+  .card{border:1px solid #3a1466;border-radius:14px;padding:20px;background:rgba(10,4,20,.78);margin:16px 0}
+  .card h2{font-size:20px;font-weight:normal;color:#00ffcc;margin-bottom:8px}
+  p{font-size:16px;margin:8px 0}
+  footer{text-align:center;color:#8f7fc9;font-size:13px;letter-spacing:1px;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">D3M13N 𖤐 CapsuleCraft™</div>
+  <h1>The Projection Tunnel</h1>
+  <p class="tag">The tunnel in your pocket — enter it from anywhere.</p>
+  <p class="flow">EDGE SOURCE → HEX SERIALIZATION → COMPILATION →<br>
+  Z-AXIS PROJECTION → RENDERED OUTPUT</p>
+
+  <a class="btn live" href="../preview.html">ENTER THE LIVE TUNNEL</a>
+  <a class="btn over" href="../">DESCRIPTION · OVERVIEW · POTENTIAL</a>
+
+  <div class="card">
+    <h2>Install this app</h2>
+    <p>Open your browser menu and choose <strong>Add to Home screen</strong>
+    (or <strong>Install app</strong>). The tunnel then opens full screen
+    from its own icon, like any app you own.</p>
+  </div>
+  <div class="card">
+    <h2>Honest boundaries</h2>
+    <p>A conceptual visualization and a drawn model. It measures nothing,
+    tracks nothing, and sends nothing; hardware connections and live
+    telemetry are not verified. Entry to immersive viewing is always
+    your tap, and leaving is always your choice.</p>
+  </div>
+</main>
+<footer>ERIK IVAN RIVERA AKA "S𖤐S" DBA D3M13N 𖤐 CAPSULECRAFT™<br>
+IN SATANA CONFIDIMUS</footer>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
